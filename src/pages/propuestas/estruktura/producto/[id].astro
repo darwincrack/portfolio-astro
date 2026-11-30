@@ -1,0 +1,891 @@
+---
+import EstrukturaSwitcher from '../../../../components/propuestas/EstrukturaSwitcher.astro';
+import EstrukturaInteractive from '../../../../components/propuestas/EstrukturaInteractive.astro';
+import {
+  BCV_RATE,
+  COMPANY,
+  DEMO_PRODUCTS,
+  formatBs,
+  formatUsd,
+} from '../../../../data/estruktura-demo';
+
+const { id } = Astro.params;
+const isP2 = Astro.url.searchParams.get('p') === '2';
+const activeProp = isP2 ? 2 : 1;
+const homeUrl = isP2 ? '/propuestas/estruktura/2' : '/propuestas/estruktura/1';
+const qSuffix = isP2 ? '?p=2' : '';
+
+const product = DEMO_PRODUCTS.find((p) => p.id === id) || DEMO_PRODUCTS[0];
+const firstVar = product.variations?.[0];
+const activeSku = firstVar ? firstVar.sku : product.sku;
+const activePrice = firstVar ? firstVar.priceUsd : product.priceUsd;
+const activeImg = firstVar?.imageUrl || product.imageUrl;
+const activeName = firstVar ? `${product.name} (${firstVar.label})` : product.name;
+const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{product.name} — Estruktura 1242</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class={isP2 ? 'theme-p2' : 'theme-p1'}>
+    <EstrukturaSwitcher active={activeProp} />
+
+    <div class="bar">
+      <div class="wrap bar__inner">
+        <span>C.C. Paseo El Hatillo, Caracas · Ventas al Mayor y Detal</span>
+        <a href={`https://wa.me/${COMPANY.whatsappMain}`} target="_blank" rel="noopener noreferrer">
+          WhatsApp Ventas: {COMPANY.whatsappDisplay}
+        </a>
+      </div>
+    </div>
+
+    <header class="hdr">
+      <div class="wrap hdr__inner">
+        <a href={homeUrl} class="hdr__logo">
+          <img src={isP2 ? '/propuestas/estruktura/logo-color.png' : COMPANY.logoWhiteUrl} alt="Estruktura 1242" width="184" height="32" />
+        </a>
+
+        <nav class="hdr__nav">
+          <a href={`${homeUrl}#inicio`}>INICIO</a>
+          <a href={`${homeUrl}#catalogo`} class="is-active">CATÁLOGO</a>
+          <a href={`${homeUrl}#promociones`}>PROMOCIONES</a>
+          <a href={`${homeUrl}#calculadora`}>CALCULADORA</a>
+          <a href={`${homeUrl}#contacto`}>CONTACTO</a>
+        </nav>
+
+        <button type="button" class="hdr__cart" data-open-quote>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span>Carrito</span>
+          <span class="hdr__cart-count" data-quote-count>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap pdp">
+      <nav class="crumb" aria-label="Ruta de navegación">
+        <a href={homeUrl}>Inicio</a>
+        <span>/</span>
+        <a href={`${homeUrl}#catalogo`}>{product.category}</a>
+        <span>/</span>
+        <strong>{product.name}</strong>
+      </nav>
+
+      <section class="pdp__grid" data-product-card data-base-name={product.name}>
+        <div class="pdp__gallery">
+          <img src={activeImg} alt={product.name} data-card-img />
+        </div>
+
+        <div class="pdp__info">
+          <div class="pdp__meta">
+            <span class="pdp__brand">{product.brand}</span>
+            <span class="pdp__sku">SKU: <strong data-card-sku>{activeSku}</strong></span>
+          </div>
+
+          <h1>{product.name}</h1>
+
+          <div class="pdp__price">
+            <strong data-card-price-usd>${formatUsd(activePrice)}</strong>
+            <span class="pdp__iva">+ IVA</span>
+            <small data-card-price-bs>Bs. {formatBs(activePrice)} (Tasa BCV {BCV_RATE.toFixed(2)})</small>
+          </div>
+
+          <p class="pdp__desc">{product.description}</p>
+
+          {product.variations && (
+            <div class="pdp__vars">
+              <span class="pdp__label">Presentación / Medida</span>
+              <div class="pdp__var-row">
+                {product.variations.map((v, i) => (
+                  <button
+                    type="button"
+                    class={`var-btn ${i === 0 ? 'is-selected' : ''}`}
+                    data-variation-btn
+                    data-var-sku={v.sku}
+                    data-var-label={v.label}
+                    data-var-price={v.priceUsd}
+                    data-var-img={v.imageUrl || product.imageUrl}
+                  >
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="pdp__buy">
+            <div class="qty">
+              <button type="button" data-pdp-dec aria-label="Disminuir cantidad">−</button>
+              <input type="number" min="1" value="1" data-pdp-qty aria-label="Cantidad" />
+              <button type="button" data-pdp-inc aria-label="Aumentar cantidad">+</button>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-add-quote
+              data-pdp-add
+              data-sku={activeSku}
+              data-name={activeName}
+              data-price={activePrice}
+              data-qty="1"
+            >
+              Agregar al carrito de cotización
+            </button>
+          </div>
+
+          <a
+            href={`https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent(`Hola Estruktura 1242, deseo cotizar: ${activeName} [${activeSku}]`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--wa"
+          >
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.353.617 4.651 1.787 6.676L2.667 29.333l6.827-1.787A13.26 13.26 0 0 0 16.002 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16.002 2.667zm0 24.444a11.06 11.06 0 0 1-5.643-1.547l-.405-.24-4.053 1.06 1.08-3.947-.264-.42A11.05 11.05 0 0 1 4.889 16c0-6.127 4.987-11.111 11.113-11.111 6.126 0 11.111 4.984 11.111 11.111 0 6.127-4.985 11.111-11.111 11.111zm6.096-8.322c-.334-.168-1.977-.976-2.284-1.087-.306-.111-.529-.167-.752.167-.223.334-.863 1.087-1.058 1.31-.195.222-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.658-.993-.885-1.663-1.978-1.858-2.312-.195-.334-.021-.515.146-.681.15-.15.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.03-2.48-.271-.651-.547-.563-.752-.573-.194-.01-.417-.012-.64-.012-.223 0-.585.083-.891.418-.306.334-1.169 1.142-1.169 2.785 0 1.643 1.197 3.231 1.364 3.454.167.223 2.356 3.597 5.708 5.044.797.344 1.42.55 1.905.704.8.254 1.529.218 2.104.132.642-.096 1.977-.808 2.256-1.589.278-.78.278-1.448.195-1.588-.084-.14-.306-.223-.64-.39z"/>
+            </svg>
+            <span>Cotizar rápido por WhatsApp ({COMPANY.whatsappDisplay})</span>
+          </a>
+
+          <div class="pdp__specs">
+            <h2>Especificaciones clave</h2>
+            <dl>
+              {product.specs.map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Technical Data Sheet Section (Ficha Técnica Completa) -->
+      <section class="sheet" data-sheet-tabs>
+        <div class="sheet__tabs" role="tablist">
+          <button type="button" class="is-active" data-tab-btn="ficha">Ficha Técnica y Aplicación</button>
+          <button type="button" data-tab-btn="ventajas">Ventajas y Recomendaciones</button>
+          <button type="button" data-tab-btn="despacho">Cotización y Despacho</button>
+        </div>
+
+        <div class="sheet__panel" data-tab-panel="ficha">
+          <div class="sheet__grid">
+            <div>
+              <h3>Descripción técnica del producto</h3>
+              <p>
+                {product.description} Este material forma parte del portafolio técnico distribuido por{' '}
+                <strong>{COMPANY.legal}</strong> para obras civiles, remodelaciones y mantenimiento preventivo en
+                Venezuela. Cada lote cuenta con respaldo del fabricante ({product.brand}) y acompañamiento de nuestro
+                equipo técnico para validar cantidades, compatibilidad de sustratos y secuencia correcta de aplicación.
+              </p>
+              <h3>Preparación de superficie y modo de aplicación</h3>
+              <ol>
+                <li>Verificar que la superficie esté limpia, firme, seca y libre de polvo, grasas o material suelto.</li>
+                <li>Homogeneizar el producto o verificar los accesorios/conexiones antes de iniciar la instalación en obra.</li>
+                <li>Aplicar respetando el rendimiento técnico recomendado y los tiempos de secado entre capas o uniones.</li>
+                <li>Ante dudas técnicas en proyectos grandes o superficies críticas, solicitar revisión con nuestros asesores.</li>
+              </ol>
+            </div>
+            <aside class="sheet__side">
+              <h4>¿Necesitas calcular cuánto llevar?</h4>
+              <p>
+                Usa nuestra calculadora de rendimiento por metros cuadrados (m²) para estimar unidades exactas antes de
+                solicitar tu cotización.
+              </p>
+              <a href={`${homeUrl}#calculadora`} class="btn btn--primary" style="width:100%;">
+                Abrir Calculadora de Materiales
+              </a>
+              <div class="sheet__meta">
+                <strong>Asesoría Técnica Estruktura 1242</strong>
+                <span>Teléfonos: {COMPANY.phones}</span>
+                <span>WhatsApp: {COMPANY.whatsappDisplay} / {COMPANY.whatsappAlt}</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="sheet__panel" data-tab-panel="ventajas" hidden>
+          <div class="sheet__grid">
+            <div>
+              <h3>Principales ventajas en obra</h3>
+              <ul>
+                <li>Alta durabilidad y desempeño comprobado en condiciones climáticas tropicales y exposición UV.</li>
+                <li>Producto original con garantía directa de marca ({product.brand}) y trazabilidad por SKU ({activeSku}).</li>
+                <li>Fácil integración con otros sistemas constructivos disponibles en el catálogo de Estruktura 1242.</li>
+                <li>Disponible para suministro al detal y atención especial para constructoras y compras al mayor.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Almacenamiento y seguridad</h3>
+              <p>
+                Almacenar en lugar fresco, techado y ventilado, protegido de la humedad directa y fuentes de calor,
+                manteniendo el envase o empaque original cerrado hasta su uso. Utilizar equipo de protección personal
+                básico durante su manipulación en obra.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet__panel" data-tab-panel="despacho" hidden>
+          <div class="sheet__grid">
+            <div>
+              <h3>Cómo funciona el proceso de cotización</h3>
+              <ol>
+                <li>Agrega los productos y cantidades deseadas a tu carrito de cotización (sin registro obligatorio).</li>
+                <li>Envía la solicitud para recibir el número de orden, copia por correo y enlace directo a WhatsApp.</li>
+                <li>Un asesor confirma disponibilidad, formas de pago (USD o Bs a tasa BCV vigente) y coordinamos el despacho.</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Retiro en oficina y despacho en Caracas</h3>
+              <p>
+                <strong>Sede administrativa:</strong> {COMPANY.address}.<br />
+                Coordinamos entregas directas en obra dentro del Área Metropolitana de Caracas y envíos nacionales a
+                convenir según volumen de pedido.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rel">
+        <h2>Otros productos del catálogo</h2>
+        <div class="rel__grid">
+          {related.map((r) => (
+            <a href={`/propuestas/estruktura/producto/${r.id}${qSuffix}`} class="rel__card">
+              <div class="rel__img">
+                <img src={r.imageUrl} alt={r.name} loading="lazy" />
+              </div>
+              <span class="rel__brand">{r.brand}</span>
+              <h3>{r.name}</h3>
+              <strong>${formatUsd(r.priceUsd)} <span>+ IVA</span></strong>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <EstrukturaInteractive cartPageUrl={isP2 ? '/propuestas/estruktura/carrito' : ''} />
+
+    <script>
+      (() => {
+        const qtyInput = document.querySelector('[data-pdp-qty]');
+        const dec = document.querySelector('[data-pdp-dec]');
+        const inc = document.querySelector('[data-pdp-inc]');
+        const addBtn = document.querySelector('[data-pdp-add]');
+        const sync = () => {
+          const v = Math.max(1, Number(qtyInput?.value || 1));
+          if (qtyInput) qtyInput.value = String(v);
+          if (addBtn) addBtn.setAttribute('data-qty', String(v));
+        };
+        dec?.addEventListener('click', () => {
+          if (qtyInput) qtyInput.value = String(Math.max(1, Number(qtyInput.value || 1) - 1));
+          sync();
+        });
+        inc?.addEventListener('click', () => {
+          if (qtyInput) qtyInput.value = String(Number(qtyInput.value || 1) + 1);
+          sync();
+        });
+        qtyInput?.addEventListener('input', sync);
+
+        // Technical sheet tabs
+        const tabBtns = document.querySelectorAll('[data-tab-btn]');
+        const tabPanels = document.querySelectorAll('[data-tab-panel]');
+        tabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab-btn');
+            tabBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            tabPanels.forEach((p) => {
+              p.hidden = p.getAttribute('data-tab-panel') !== target;
+            });
+          });
+        });
+      })();
+    </script>
+
+    <style>
+      :root {
+        --green: #33714a;
+        --green-dark: #1f4730;
+        --green-deep: #142c1d;
+        --lime: #a9c835;
+        --ink: #141916;
+        --muted: #59655f;
+        --line: #e3e7e4;
+        --soft: #f5f6f4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .bar {
+        background: #234f33;
+        color: #e6f0ea;
+        font-size: 12px;
+        padding: 8px 0;
+      }
+      .bar__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .bar a {
+        color: #f2db5a;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .hdr {
+        position: sticky;
+        top: 0;
+        z-index: 800;
+        background: #33714a;
+        color: #fff;
+        padding: 14px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .hdr__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .hdr__logo img {
+        height: 32px;
+        width: auto;
+      }
+      .hdr__nav {
+        display: flex;
+        gap: 24px;
+      }
+      .hdr__nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .hdr__nav a.is-active,
+      .hdr__nav a:hover {
+        color: #f2db5a;
+      }
+      .hdr__cart {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 6px;
+        padding: 9px 15px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .hdr__cart-count {
+        background: #f2db5a;
+        color: #16260b;
+        font-weight: 800;
+        font-size: 12px;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pdp {
+        padding-top: 28px;
+        padding-bottom: 72px;
+      }
+      .crumb {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      .crumb a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .crumb a:hover {
+        color: var(--green);
+      }
+      .crumb strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .pdp__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .pdp__gallery {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+      }
+      .pdp__gallery img {
+        max-height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+      .pdp__meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .pdp__brand {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--green);
+        text-transform: uppercase;
+      }
+      .pdp__sku {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .pdp__info h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.18;
+        margin: 0 0 18px;
+      }
+      .pdp__price {
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 18px;
+      }
+      .pdp__price strong {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 30px;
+      }
+      .pdp__iva {
+        font-size: 14px;
+        color: var(--muted);
+        margin-left: 6px;
+      }
+      .pdp__price small {
+        display: block;
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .pdp__desc {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #36413b;
+        margin: 0 0 22px;
+      }
+      .pdp__vars {
+        margin-bottom: 22px;
+      }
+      .pdp__label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .pdp__var-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .var-btn {
+        border: 1px solid #cfd6d1;
+        background: #fff;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .var-btn.is-selected {
+        background: #eaf3ec;
+        border-color: var(--green);
+        color: var(--green-dark);
+      }
+      .pdp__buy {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .qty {
+        display: grid;
+        grid-template-columns: 36px 1fr 36px;
+        border: 1px solid #cfd6d1;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .qty button {
+        border: 0;
+        background: var(--soft);
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .qty input {
+        border: 0;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+        width: 100%;
+        outline: none;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 20px;
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn--primary {
+        background: var(--green);
+        color: #fff;
+      }
+      .btn--primary:hover {
+        background: var(--green-dark);
+      }
+      .btn--wa {
+        width: 100%;
+        gap: 10px;
+        background: #25d366;
+        color: #fff;
+        border: 0;
+        margin-bottom: 28px;
+        transition: background 0.15s ease;
+      }
+      .btn--wa:hover {
+        background: #1ebe5d;
+      }
+      .sheet {
+        margin-top: 52px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .sheet__tabs {
+        display: flex;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        background: var(--soft);
+        padding: 0 18px;
+        overflow-x: auto;
+      }
+      .sheet__tabs button {
+        border: 0;
+        background: transparent;
+        padding: 15px 18px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        font-family: inherit;
+        white-space: nowrap;
+      }
+      .sheet__tabs button.is-active,
+      .sheet__tabs button:hover {
+        color: var(--green);
+      }
+      .sheet__tabs button.is-active {
+        border-bottom-color: var(--green);
+      }
+      .sheet__panel {
+        padding: 28px 32px;
+      }
+      .sheet__grid {
+        display: grid;
+        grid-template-columns: 1.55fr 0.85fr;
+        gap: 36px;
+        align-items: start;
+      }
+      .sheet h3 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 17px;
+        margin: 0 0 10px;
+      }
+      .sheet h3:not(:first-child) {
+        margin-top: 22px;
+      }
+      .sheet p,
+      .sheet li {
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #36413b;
+      }
+      .sheet ol,
+      .sheet ul {
+        padding-left: 20px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .sheet__side {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 22px;
+      }
+      .sheet__side h4 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .sheet__side p {
+        margin: 0 0 16px;
+        font-size: 13.5px;
+      }
+      .sheet__meta {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 12.5px;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .sheet__meta strong {
+        color: var(--ink);
+      }
+      .pdp__specs h2 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      .pdp__specs dl {
+        margin: 0;
+        border-top: 1px solid var(--line);
+      }
+      .pdp__specs dl div {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .pdp__specs dt {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .pdp__specs dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .rel {
+        margin-top: 64px;
+        padding-top: 40px;
+        border-top: 1px solid var(--line);
+      }
+      .rel h2 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 24px;
+        margin: 0 0 22px;
+      }
+      .rel__grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .rel__card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.15s;
+      }
+      .rel__card:hover {
+        transform: translateY(-2px);
+      }
+      .rel__img {
+        background: var(--soft);
+        border-radius: 10px;
+        aspect-ratio: 1 / 1;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+      .rel__img img {
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .rel__brand {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--green);
+        text-transform: uppercase;
+      }
+      .rel__card h3 {
+        font-size: 14px;
+        line-height: 1.35;
+        margin: 4px 0 8px;
+      }
+      .rel__card strong {
+        font-size: 16px;
+      }
+      .rel__card strong span {
+        font-size: 11.5px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      /* Propuesta 2 Theme Override (Yellow #FFD000 + Black #111315 + Poppins) */
+      body.theme-p2 {
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      }
+      body.theme-p2 h1,
+      body.theme-p2 h2,
+      body.theme-p2 h3,
+      body.theme-p2 .pdp__price strong {
+        font-family: 'Poppins', sans-serif;
+      }
+      body.theme-p2 .bar {
+        background: #111315;
+        color: #e5e7eb;
+      }
+      body.theme-p2 .bar a {
+        color: #ffd000;
+      }
+      body.theme-p2 .hdr {
+        background: #ffd000;
+        color: #111315;
+      }
+      body.theme-p2 .hdr__logo--pill {
+        background: #fff;
+        padding: 6px 14px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+      }
+      body.theme-p2 .hdr__logo--pill img {
+        height: 28px;
+      }
+      body.theme-p2 .hdr__nav a {
+        color: #111315;
+      }
+      body.theme-p2 .hdr__nav a.is-active,
+      body.theme-p2 .hdr__nav a:hover {
+        color: #111315;
+        text-decoration: underline;
+      }
+      body.theme-p2 .hdr__cart {
+        background: #111315;
+        color: #ffd000;
+        border-color: #111315;
+      }
+      body.theme-p2 .hdr__cart-count {
+        background: #ffd000;
+        color: #111315;
+      }
+      body.theme-p2 .pdp__brand,
+      body.theme-p2 .rel__brand {
+        color: #111315;
+      }
+      body.theme-p2 .var-btn.is-selected {
+        background: #111315;
+        border-color: #111315;
+        color: #ffd000;
+      }
+      body.theme-p2 .btn--primary {
+        background: #111315;
+        color: #ffd000;
+      }
+      body.theme-p2 .btn--primary:hover {
+        background: #272c31;
+      }
+      body.theme-p2 .sheet__tabs button.is-active,
+      body.theme-p2 .sheet__tabs button:hover {
+        color: #111315;
+      }
+      body.theme-p2 .sheet__tabs button.is-active {
+        border-bottom-color: #ffd000;
+      }
+      body.theme-p2 .sheet__side {
+        background: #fff2a6;
+        border-color: #f0d75c;
+      }
+
+      @media (max-width: 900px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .hdr__nav {
+          display: none;
+        }
+        .pdp__grid,
+        .sheet__grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .pdp__gallery {
+          padding: 24px;
+        }
+        .pdp__buy {
+          grid-template-columns: 1fr;
+        }
+        .pdp__specs dl div {
+          grid-template-columns: 120px 1fr;
+          gap: 10px;
+        }
+        .sheet__panel {
+          padding: 20px;
+        }
+        .rel__grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+      }
+    </style>
+  </body>
+</html>

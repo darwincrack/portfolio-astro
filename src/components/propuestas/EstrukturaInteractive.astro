@@ -1,0 +1,687 @@
+---
+import { BCV_RATE, COMPANY } from '../../data/estruktura-demo';
+
+interface Props {
+  cartPageUrl?: string;
+}
+const { cartPageUrl = '' } = Astro.props;
+---
+
+<div class="est-drawer-backdrop" data-quote-backdrop hidden></div>
+<aside class="est-drawer" data-quote-drawer aria-hidden="true" aria-label="Solicitud de cotización">
+  <div class="est-drawer__head">
+    <div>
+      <span class="est-drawer__kicker">ESTRUKTURA 1242</span>
+      <h3>Tu Solicitud de Cotización</h3>
+    </div>
+    <button type="button" class="est-drawer__close" data-close-quote aria-label="Cerrar">&times;</button>
+  </div>
+
+  <div class="est-drawer__body" data-quote-items>
+    <p class="est-drawer__empty">
+      Aún no has agregado productos. Haz clic en <strong>Agregar al carrito</strong> en cualquier producto o desde la calculadora.
+    </p>
+  </div>
+
+  <div class="est-drawer__footer" data-quote-footer hidden>
+    <div class="est-drawer__totals">
+      <div>
+        <span>Total referencial USD</span>
+        <strong data-quote-total-usd>$0.00</strong>
+      </div>
+      <div>
+        <span>Total referencial Bs</span>
+        <strong data-quote-total-bs>Bs. 0,00</strong>
+      </div>
+    </div>
+
+    <form class="est-drawer__form" data-quote-form>
+      <p class="est-drawer__form-note">Déjanos tus datos para enviarte la cotización (sin registro obligatorio):</p>
+      <input type="text" name="name" placeholder="Tu nombre o empresa" required />
+      <div class="est-drawer__row">
+        <input type="tel" name="phone" placeholder="WhatsApp (ej. 0412...)" required />
+        <input type="email" name="email" placeholder="Correo (opcional)" />
+      </div>
+      <button type="submit" class="est-drawer__submit">Solicitar Cotización</button>
+    </form>
+
+    <div class="est-drawer__success" data-quote-success hidden>
+      <div class="est-drawer__success-badge">Orden #EST-2026-<span data-quote-number>0418</span> registrada</div>
+      <p>
+        <strong>Triple salida simulada:</strong> guardada en WooCommerce como <em>Cotización</em> y notificada por correo a ventas.
+      </p>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="est-drawer__wa" data-quote-wa>
+        Enviar cotización por WhatsApp ({COMPANY.whatsappDisplay})
+      </a>
+      <button type="button" class="est-drawer__reset" data-quote-reset>Hacer otra cotización</button>
+    </div>
+  </div>
+</aside>
+
+<div class="est-toast" data-quote-toast hidden>
+  <span data-toast-text>Producto agregado a tu cotización</span>
+  {cartPageUrl && <a href={cartPageUrl} class="est-toast__link">Ver carrito &rarr;</a>}
+</div>
+
+<!-- Floating Official WhatsApp Button -->
+<a
+  href={`https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, necesito asesoría técnica o una cotización.')}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="est-wa-float"
+  aria-label="Contactar por WhatsApp"
+>
+  <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.353.617 4.651 1.787 6.676L2.667 29.333l6.827-1.787A13.26 13.26 0 0 0 16.002 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16.002 2.667zm0 24.444a11.06 11.06 0 0 1-5.643-1.547l-.405-.24-4.053 1.06 1.08-3.947-.264-.42A11.05 11.05 0 0 1 4.889 16c0-6.127 4.987-11.111 11.113-11.111 6.126 0 11.111 4.984 11.111 11.111 0 6.127-4.985 11.111-11.111 11.111zm6.096-8.322c-.334-.168-1.977-.976-2.284-1.087-.306-.111-.529-.167-.752.167-.223.334-.863 1.087-1.058 1.31-.195.222-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.658-.993-.885-1.663-1.978-1.858-2.312-.195-.334-.021-.515.146-.681.15-.15.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.03-2.48-.271-.651-.547-.563-.752-.573-.194-.01-.417-.012-.64-.012-.223 0-.585.083-.891.418-.306.334-1.169 1.142-1.169 2.785 0 1.643 1.197 3.231 1.364 3.454.167.223 2.356 3.597 5.708 5.044.797.344 1.42.55 1.905.704.8.254 1.529.218 2.104.132.642-.096 1.977-.808 2.256-1.589.278-.78.278-1.448.195-1.588-.084-.14-.306-.223-.64-.39z"/>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+<script define:vars={{ bcvRate: BCV_RATE, waPhone: COMPANY.whatsappMain, cartPageUrl }}>
+  (() => {
+    const STORAGE_KEY = 'estruktura_demo_quote_v1';
+    let items = [];
+    try {
+      items = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+    } catch {
+      items = [];
+    }
+
+    const backdrop = document.querySelector('[data-quote-backdrop]');
+    const drawer = document.querySelector('[data-quote-drawer]');
+    const itemsBox = document.querySelector('[data-quote-items]');
+    const footer = document.querySelector('[data-quote-footer]');
+    const totalUsdEl = document.querySelector('[data-quote-total-usd]');
+    const totalBsEl = document.querySelector('[data-quote-total-bs]');
+    const form = document.querySelector('[data-quote-form]');
+    const successBox = document.querySelector('[data-quote-success]');
+    const quoteNumEl = document.querySelector('[data-quote-number]');
+    const waLink = document.querySelector('[data-quote-wa]');
+    const toast = document.querySelector('[data-quote-toast]');
+    let toastTimer;
+
+    const fmtUsd = (n) =>
+      '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtBs = (n) =>
+      'Bs. ' + (Number(n) * bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function save() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {}
+    }
+
+    function showToast(msg) {
+      if (!toast) return;
+      const txtEl = toast.querySelector('[data-toast-text]');
+      if (txtEl) txtEl.textContent = msg;
+      else toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, cartPageUrl ? 4200 : 2200);
+    }
+
+    function updateBadges() {
+      const count = items.reduce((acc, it) => acc + it.qty, 0);
+      document.querySelectorAll('[data-quote-count]').forEach((el) => {
+        el.textContent = String(count);
+      });
+    }
+
+    function renderDrawer() {
+      updateBadges();
+      if (!itemsBox || !footer) return;
+      if (items.length === 0) {
+        itemsBox.innerHTML =
+          '<p class="est-drawer__empty">Aún no has agregado productos. Haz clic en <strong>Cotizar</strong> en cualquier producto o desde la calculadora.</p>';
+        footer.hidden = true;
+        return;
+      }
+      footer.hidden = false;
+      const totalUsd = items.reduce((acc, it) => acc + it.priceUsd * it.qty, 0);
+      if (totalUsdEl) totalUsdEl.textContent = fmtUsd(totalUsd);
+      if (totalBsEl) totalBsEl.textContent = fmtBs(totalUsd);
+
+      itemsBox.innerHTML = items
+        .map(
+          (it, idx) => `
+          <div class="est-drawer__item">
+            <div class="est-drawer__item-info">
+              <div class="est-drawer__item-sku">${it.sku}</div>
+              <div class="est-drawer__item-name">${it.name}</div>
+              <div class="est-drawer__item-price">${fmtUsd(it.priceUsd)} c/u · ${fmtBs(it.priceUsd)}</div>
+            </div>
+            <div class="est-drawer__item-qty">
+              <button type="button" data-qty-dec="${idx}" aria-label="Restar">-</button>
+              <span>${it.qty}</span>
+              <button type="button" data-qty-inc="${idx}" aria-label="Sumar">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      itemsBox.querySelectorAll('[data-qty-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-qty-dec'));
+          items[idx].qty -= 1;
+          if (items[idx].qty <= 0) items.splice(idx, 1);
+          save();
+          renderDrawer();
+        });
+      });
+      itemsBox.querySelectorAll('[data-qty-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-qty-inc'));
+          items[idx].qty += 1;
+          save();
+          renderDrawer();
+        });
+      });
+    }
+
+    function openDrawer() {
+      if (!drawer || !backdrop) return;
+      backdrop.hidden = false;
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      if (!drawer || !backdrop) return;
+      backdrop.hidden = true;
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    function addItem(sku, name, priceUsd, qty = 1, img = '') {
+      const existing = items.find((i) => i.sku === sku);
+      if (existing) {
+        existing.qty += qty;
+        if (img && !existing.img) existing.img = img;
+      } else {
+        items.push({ sku, name, priceUsd: Number(priceUsd), qty, img });
+      }
+      if (form) form.hidden = false;
+      if (successBox) successBox.hidden = true;
+      save();
+      renderDrawer();
+      showToast(`Agregado (${qty}): ${name.slice(0, 34)}...`);
+    }
+
+    // Wire open/close triggers (navigate to standalone cart page if cartPageUrl is set)
+    document.querySelectorAll('[data-open-quote]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        if (cartPageUrl) {
+          window.location.href = cartPageUrl;
+        } else {
+          openDrawer();
+        }
+      })
+    );
+    document.querySelectorAll('[data-close-quote]').forEach((btn) => btn.addEventListener('click', closeDrawer));
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+    // Wire variation buttons on product cards
+    document.querySelectorAll('[data-variation-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('[data-product-card]');
+        if (!card) return;
+        card.querySelectorAll('[data-variation-btn]').forEach((b) => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        const sku = btn.getAttribute('data-var-sku');
+        const label = btn.getAttribute('data-var-label');
+        const price = Number(btn.getAttribute('data-var-price'));
+        const varImg = btn.getAttribute('data-var-img');
+        const baseName = card.getAttribute('data-base-name');
+
+        const priceUsdEl = card.querySelector('[data-card-price-usd]');
+        const priceBsEl = card.querySelector('[data-card-price-bs]');
+        const skuEl = card.querySelector('[data-card-sku]');
+        const imgEl = card.querySelector('[data-card-img]');
+        const addBtn = card.querySelector('[data-add-quote]');
+
+        if (priceUsdEl) priceUsdEl.textContent = fmtUsd(price);
+        if (priceBsEl) priceBsEl.textContent = fmtBs(price);
+        if (skuEl) skuEl.textContent = sku;
+        if (imgEl && varImg) imgEl.setAttribute('src', varImg);
+        if (addBtn) {
+          addBtn.setAttribute('data-sku', sku || '');
+          addBtn.setAttribute('data-name', `${baseName} (${label})`);
+          addBtn.setAttribute('data-price', String(price));
+        }
+      });
+    });
+
+    // Wire add-to-quote buttons (drawer in Propuesta 1, toast + cart page link in Propuesta 2)
+    document.querySelectorAll('[data-add-quote]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sku = btn.getAttribute('data-sku') || 'SKU';
+        const name = btn.getAttribute('data-name') || 'Producto';
+        const price = Number(btn.getAttribute('data-price') || 0);
+        const qty = Number(btn.getAttribute('data-qty') || 1);
+        const card = btn.closest('[data-product-card]');
+        const img = card?.querySelector('[data-card-img]')?.getAttribute('src') || btn.getAttribute('data-img') || '';
+        addItem(sku, name, price, qty, img);
+        if (!cartPageUrl) {
+          openDrawer();
+        }
+      });
+    });
+
+    // Wire interactive Calculator (works across all 3 proposals)
+    const calcRoot = document.querySelector('[data-calc-root]');
+    if (calcRoot) {
+      const sel = calcRoot.querySelector('[data-calc-product]');
+      const areaInput = calcRoot.querySelector('[data-calc-area]');
+      const lenInput = calcRoot.querySelector('[data-calc-length]');
+      const widInput = calcRoot.querySelector('[data-calc-width]');
+      const outUnits = calcRoot.querySelector('[data-calc-units]');
+      const outCost = calcRoot.querySelector('[data-calc-cost]');
+      const outNote = calcRoot.querySelector('[data-calc-note]');
+      const calcImg = calcRoot.querySelector('[data-calc-img]');
+      const calcAddBtn = calcRoot.querySelector('[data-calc-add]');
+
+      const compute = () => {
+        if (!sel) return;
+        const opt = sel.options[sel.selectedIndex];
+        const cov = Number(opt.getAttribute('data-cov') || 10);
+        const unit = opt.getAttribute('data-unit') || 'unidades';
+        const price = Number(opt.getAttribute('data-price') || 0);
+        const sku = opt.getAttribute('data-sku') || 'CALC';
+        const note = opt.getAttribute('data-note') || '';
+        const img = opt.getAttribute('data-img') || '';
+        const name = opt.textContent || 'Material';
+
+        if (calcImg && img) calcImg.setAttribute('src', img);
+
+        let area = Number(areaInput?.value || 0);
+        if ((!area || area <= 0) && lenInput && widInput) {
+          area = Number(lenInput.value || 0) * Number(widInput.value || 0);
+        }
+        if (area <= 0) area = 45;
+
+        const exactUnits = area / cov;
+        const recommended = Math.max(1, Math.ceil(exactUnits));
+        const totalUsd = recommended * price;
+
+        if (outUnits) outUnits.textContent = `${recommended} ${unit} (exacto: ${exactUnits.toFixed(1)})`;
+        if (outCost) outCost.textContent = `${fmtUsd(totalUsd)} · ${fmtBs(totalUsd)}`;
+        if (outNote) outNote.textContent = note;
+        if (calcAddBtn) {
+          calcAddBtn.setAttribute('data-sku', sku);
+          calcAddBtn.setAttribute('data-name', name);
+          calcAddBtn.setAttribute('data-price', String(price));
+          calcAddBtn.setAttribute('data-qty', String(recommended));
+        }
+      };
+
+      [sel, areaInput, lenInput, widInput].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', () => {
+          if (el === lenInput || el === widInput) {
+            const l = Number(lenInput?.value || 0);
+            const w = Number(widInput?.value || 0);
+            if (l > 0 && w > 0 && areaInput) areaInput.value = String(Math.round(l * w));
+          }
+          compute();
+        });
+        el.addEventListener('change', compute);
+      });
+      if (calcAddBtn) {
+        calcAddBtn.addEventListener('click', () => {
+          const sku = calcAddBtn.getAttribute('data-sku') || 'CALC';
+          const name = calcAddBtn.getAttribute('data-name') || 'Material';
+          const price = Number(calcAddBtn.getAttribute('data-price') || 0);
+          const qty = Number(calcAddBtn.getAttribute('data-qty') || 1);
+          const img = calcImg?.getAttribute('src') || '';
+          addItem(sku, name, price, qty, img);
+          if (cartPageUrl) {
+            window.location.href = cartPageUrl;
+          } else {
+            openDrawer();
+          }
+        });
+      }
+      compute();
+    }
+
+    // Wire instant search & category filter (Propuesta 2 and any page with filter controls)
+    const searchInput = document.querySelector('[data-catalog-search]');
+    const catBtns = document.querySelectorAll('[data-cat-filter]');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      document.querySelectorAll('[data-product-card]').forEach((card) => {
+        const cat = card.getAttribute('data-category') || '';
+        const text = (card.textContent || '').toLowerCase();
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchQ = !q || text.includes(q);
+        card.style.display = matchCat && matchQ ? '' : 'none';
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', applyFilter);
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat-filter') || 'all';
+        catBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        applyFilter();
+      });
+    });
+
+    // Wire quote submission -> Triple output preview + pre-filled WhatsApp
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const clientName = String(fd.get('name') || 'Cliente');
+        const num = String(Math.floor(1000 + Math.random() * 9000));
+        if (quoteNumEl) quoteNumEl.textContent = num;
+        const totalUsd = items.reduce((acc, it) => acc + it.priceUsd * it.qty, 0);
+        const lines = items.map((it) => `• ${it.qty}x ${it.name} [${it.sku}] (${fmtUsd(it.priceUsd * it.qty)})`).join('\n');
+        const msg = `Hola Estruktura 1242, soy ${clientName}. Solicito la Cotización #EST-2026-${num}:\n\n${lines}\n\nTotal referencial: ${fmtUsd(totalUsd)} (${fmtBs(totalUsd)})`;
+        if (waLink) waLink.setAttribute('href', `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`);
+        form.hidden = true;
+        if (successBox) successBox.hidden = false;
+      });
+    }
+
+    document.querySelector('[data-quote-reset]')?.addEventListener('click', () => {
+      items = [];
+      save();
+      if (form) {
+        form.reset();
+        form.hidden = false;
+      }
+      if (successBox) successBox.hidden = true;
+      renderDrawer();
+    });
+
+    renderDrawer();
+  })();
+</script>
+
+<style is:global>
+  .est-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 950;
+  }
+  .est-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, 94vw);
+    background: #fff;
+    color: #0f172a;
+    z-index: 960;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    box-shadow: -12px 0 36px rgba(15, 23, 42, 0.2);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+  .est-drawer.is-open {
+    transform: translateX(0);
+  }
+  .est-drawer__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .est-drawer__kicker {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #15803d;
+    margin-bottom: 3px;
+  }
+  .est-drawer__head h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .est-drawer__close {
+    background: #f1f5f9;
+    border: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    color: #334155;
+  }
+  .est-drawer__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+  .est-drawer__empty {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.55;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .est-drawer__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .est-drawer__item-sku {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .est-drawer__item-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 2px 0;
+  }
+  .est-drawer__item-price {
+    font-size: 12px;
+    color: #475569;
+  }
+  .est-drawer__item-qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .est-drawer__item-qty button {
+    border: 0;
+    background: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .est-drawer__footer {
+    border-top: 1px solid #e2e8f0;
+    padding: 16px 20px 20px;
+    background: #f8fafc;
+  }
+  .est-drawer__totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .est-drawer__totals div {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .est-drawer__totals span {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+  }
+  .est-drawer__totals strong {
+    font-size: 15px;
+    color: #0f172a;
+  }
+  .est-drawer__form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .est-drawer__form-note {
+    margin: 0 0 2px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .est-drawer__form input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    box-sizing: border-box;
+  }
+  .est-drawer__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .est-drawer__submit {
+    margin-top: 4px;
+    background: #33714a;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .est-drawer__submit:hover {
+    background: #285b3b;
+  }
+  .est-drawer__success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+  }
+  .est-drawer__success-badge {
+    display: inline-block;
+    background: #15803d;
+    color: #fff;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .est-drawer__wa {
+    display: block;
+    text-align: center;
+    background: #16a34a;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 9px;
+    margin: 10px 0 8px;
+  }
+  .est-drawer__reset {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px;
+    font-size: 12.5px;
+    cursor: pointer;
+    color: #334155;
+  }
+  .est-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111315;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 970;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 92vw;
+  }
+  .est-toast[hidden] {
+    display: none;
+  }
+  .est-toast__link {
+    background: #ffd000;
+    color: #111315;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .est-wa-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 940;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+    transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .est-wa-float:hover {
+    background: #1ebe5d;
+    transform: translateY(-2px);
+  }
+  @media (max-width: 600px) {
+    .est-wa-float span {
+      display: none;
+    }
+    .est-wa-float {
+      padding: 14px;
+    }
+  }
+</style>

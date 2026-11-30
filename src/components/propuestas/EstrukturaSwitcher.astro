@@ -1,0 +1,114 @@
+---
+interface Props {
+  active: 1 | 2;
+}
+const { active } = Astro.props;
+---
+
+<div class="est-switcher" role="region" aria-label="Selector de propuestas visuales">
+  <div class="est-switcher__inner">
+    <a href="/propuestas/estruktura/" class="est-switcher__brand" title="Ver comparativa de propuestas">
+      <span class="est-switcher__dot">DC</span>
+      <span class="est-switcher__label">Propuestas Estruktura 1242</span>
+    </a>
+    <nav class="est-switcher__tabs" aria-label="Cambiar propuesta visual">
+      <a href="/propuestas/estruktura/1" class={active === 1 ? 'is-active' : ''}>
+        <strong>1</strong> <span>Catálogo Industrial Pro</span>
+      </a>
+      <a href="/propuestas/estruktura/2" class={active === 2 ? 'is-active' : ''}>
+        <strong>2</strong> <span>Impacto Comercial (Amarillo &amp; Negro)</span>
+      </a>
+    </nav>
+    <a href="/propuestas/estruktura/" class="est-switcher__back">Ver concepto</a>
+  </div>
+</div>
+
+<style>
+  .est-switcher {
+    position: relative;
+    z-index: 900;
+    background: #0b1220;
+    color: #e2e8f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+  }
+  .est-switcher__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .est-switcher__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .est-switcher__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #156592;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .est-switcher__tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .est-switcher__tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .est-switcher__tabs a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .est-switcher__tabs a.is-active {
+    background: #33714a;
+    color: #fff;
+    font-weight: 600;
+  }
+  .est-switcher__back {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .est-switcher__back:hover {
+    color: #fff;
+  }
+  @media (max-width: 680px) {
+    .est-switcher__label,
+    .est-switcher__back {
+      display: none;
+    }
+    .est-switcher__tabs a {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+  }
+</style>

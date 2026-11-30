@@ -1,0 +1,357 @@
+---
+import { COMPANY } from '../../../data/estruktura-demo';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Propuestas Visuales · Estruktura 1242 — Darwin Cedeño</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="hub">
+      <header class="hub__head">
+        <div class="hub__brand">
+          <span class="hub__dc">DC</span>
+          <span>Darwin Cedeño · darwincd.com</span>
+        </div>
+        <span class="hub__kicker">PROPUESTAS VISUALES INTERACTIVAS</span>
+        <h1>Rediseño Web · {COMPANY.name}</h1>
+        <p class="hub__sub">
+          Presentamos <strong>2 prototipos visuales</strong> que muestran la dirección gráfica propuesta para la
+          <strong>página de inicio (Home)</strong> y la <strong>ficha de detalle de producto</strong> de
+          <strong>{COMPANY.legal}</strong>, para validar el estilo visual antes de pasar a la implementación en
+          WordPress.
+        </p>
+      </header>
+
+      <!-- Concepto Estratégico -->
+      <section class="concept">
+        <div class="concept__head">
+          <span class="hub__kicker">EL CONCEPTO DETRÁS DEL REDISEÑO</span>
+          <h2>De tienda lenta y genérica a catálogo profesional listo para cotizar</h2>
+        </div>
+        <div class="concept__grid">
+          <div class="concept__item">
+            <strong>1. Catálogo con Carrito Cotizador</strong>
+            <p>
+              Eliminamos la fricción del pago en línea y el registro obligatorio. El cliente arma su carrito (USD y Bs),
+              solicita cotización y la orden queda registrada en WooCommerce, llega por correo y abre WhatsApp con el
+              pedido prellenado.
+            </p>
+          </div>
+          <div class="concept__item">
+            <strong>2. Variaciones y Ficha Técnica</strong>
+            <p>
+              Cada producto tiene su ficha de detalle con especificaciones y soporte para variaciones (ej. galón /
+              cuñete o medidas 1/2" y 3/4"), lista para sincronizarse automáticamente con su sistema administrativo vía
+              API REST.
+            </p>
+          </div>
+          <div class="concept__item">
+            <strong>3. Promociones, Calculadora y Reels</strong>
+            <p>
+              Integramos espacios autoadministrables para promociones temporales, una calculadora determinística por
+              rendimiento (sin costos de IA) y sus últimos Reels de Instagram actualizados automáticamente.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 Propuestas Comparadas -->
+      <section class="hub__grid">
+        <article class="card">
+          <div class="card__preview">
+            <img src="/propuestas/estruktura/hero-1.jpg" alt="Vista previa Propuesta 1" />
+            <span class="card__badge">Opción 1</span>
+          </div>
+          <div class="card__body">
+            <div class="card__swatches">
+              <span style="background:#33714a" title="Verde Corporativo #33714a"></span>
+              <span style="background:#f5c533" title="Amarillo CTA"></span>
+              <span style="background:#141816" title="Grafito"></span>
+              <span style="background:#ffffff;border:1px solid #cbd5e1" title="Blanco"></span>
+            </div>
+            <h2>Catálogo Industrial Pro</h2>
+            <p>
+              Inspirada en grandes distribuidores industriales y ferreterías profesionales. Mantiene el
+              <strong>verde corporativo `#33714a`</strong> como protagonista en la cabecera fija, con buscador central
+              ancho, mega menú de categorías, hero a pantalla completa y botones llamativos de alta conversión.
+            </p>
+            <ul>
+              <li>Cabecera sticky verde `#33714a` + barra blanca con Mega Menú</li>
+              <li>Hero Slider imponente de pantalla completa con promociones</li>
+              <li>Mosaico 1+2 de ofertas, Slider de Categorías y Más Populares</li>
+            </ul>
+            <a href="/propuestas/estruktura/1" class="card__cta card__cta--1">Abrir Propuesta 1 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__preview">
+            <img src="/propuestas/estruktura/hero-2.jpg" alt="Vista previa Propuesta 2" />
+            <span class="card__badge card__badge--2">Opción 2</span>
+          </div>
+          <div class="card__body">
+            <div class="card__swatches">
+              <span style="background:#ffd000" title="Amarillo Impacto"></span>
+              <span style="background:#111315;border:1px solid #475569" title="Negro"></span>
+              <span style="background:#fff2a6" title="Amarillo Suave"></span>
+              <span style="background:#ffffff;border:1px solid #cbd5e1" title="Blanco"></span>
+            </div>
+            <h2>Impacto Comercial (Amarillo &amp; Negro)</h2>
+            <p>
+              Estética retail moderna de alto contraste en <strong>amarillo y negro con tipografía Poppins</strong>.
+              El Hero Slider es más compacto para que <strong>desde la primera visual sin hacer scroll</strong> ya
+              destaquen 4 tarjetas de productos/categorías listas para explorar.
+            </p>
+            <ul>
+              <li>Cabecera sticky amarilla con buscador píldora y botones negros</li>
+              <li>Hero Slider contenido + 4 tarjetas de producto superpuestas en primer plano</li>
+              <li>Alto impacto visual para promociones semanales, calculadora y Reels</li>
+            </ul>
+            <a href="/propuestas/estruktura/2" class="card__cta card__cta--2">Abrir Propuesta 2 &rarr;</a>
+          </div>
+        </article>
+      </section>
+
+      <footer class="hub__foot">
+        Preparado exclusivamente para <strong>{COMPANY.legal}</strong> · Diego Ortega y Presidencia
+      </footer>
+    </main>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Poppins', system-ui, sans-serif;
+        background: #0d1310;
+        color: #f8fafc;
+        min-height: 100vh;
+      }
+      .hub {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 44px 20px 60px;
+      }
+      .hub__head {
+        text-align: center;
+        max-width: 780px;
+        margin: 0 auto 36px;
+      }
+      .hub__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: #cbd5e1;
+        margin-bottom: 18px;
+      }
+      .hub__dc {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: #156592;
+        color: #fff;
+        font-weight: 800;
+        font-size: 11px;
+      }
+      .hub__kicker {
+        display: block;
+        font-family: 'Archivo', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #ffd000;
+        margin-bottom: 8px;
+      }
+      .hub__head h1 {
+        font-family: 'Archivo', sans-serif;
+        font-size: clamp(30px, 5vw, 44px);
+        margin: 0 0 12px;
+        line-height: 1.08;
+      }
+      .hub__sub {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      /* Concept Box */
+      .concept {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 28px 30px;
+        margin-bottom: 32px;
+      }
+      .concept__head {
+        margin-bottom: 20px;
+      }
+      .concept__head h2 {
+        font-family: 'Archivo', sans-serif;
+        font-size: clamp(20px, 2.5vw, 26px);
+        margin: 0;
+      }
+      .concept__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .concept__item {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .concept__item strong {
+        display: block;
+        font-size: 14.5px;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .concept__item p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #b8c4be;
+      }
+
+      /* Cards */
+      .hub__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .card {
+        background: #141c18;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: #ffd000;
+      }
+      .card__preview {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+      }
+      .card__preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .card__badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: #33714a;
+        color: #fff;
+        font-family: 'Archivo', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 6px;
+      }
+      .card__badge--2 {
+        background: #ffd000;
+        color: #111315;
+      }
+      .card__body {
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .card__swatches {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .card__swatches span {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+      .card h2 {
+        font-family: 'Archivo', sans-serif;
+        font-size: 23px;
+        margin: 0 0 10px;
+      }
+      .card p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #cbd5e1;
+      }
+      .card ul {
+        margin: 0 0 24px;
+        padding-left: 18px;
+        color: #9fb2a8;
+        font-size: 13.5px;
+        line-height: 1.7;
+        flex: 1;
+      }
+      .card__cta {
+        display: block;
+        text-align: center;
+        padding: 13px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-family: 'Archivo', sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        transition: filter 0.15s;
+      }
+      .card__cta--1 {
+        background: #33714a;
+        color: #fff;
+      }
+      .card__cta--2 {
+        background: #ffd000;
+        color: #111315;
+      }
+      .card__cta:hover {
+        filter: brightness(1.08);
+      }
+      .hub__foot {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 13px;
+        color: #94a3b8;
+      }
+      @media (max-width: 860px) {
+        .concept__grid,
+        .hub__grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>

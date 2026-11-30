@@ -1,0 +1,700 @@
+---
+import EstrukturaSwitcher from '../../../components/propuestas/EstrukturaSwitcher.astro';
+import { BCV_RATE, COMPANY, DEMO_PRODUCTS } from '../../../data/estruktura-demo';
+
+const imgMap = Object.fromEntries(
+  DEMO_PRODUCTS.flatMap((p) => {
+    const pairs: [string, string][] = [[p.sku, p.imageUrl]];
+    if (p.variations) {
+      for (const v of p.variations) {
+        pairs.push([v.sku, v.imageUrl || p.imageUrl]);
+      }
+    }
+    return pairs;
+  })
+);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Carrito de Cotización — Estruktura 1242</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <EstrukturaSwitcher active={2} />
+
+    <!-- Sticky Yellow + Black Header -->
+    <header class="dk-header">
+      <div class="dk-header__main">
+        <div class="dk-wrap dk-header__row">
+          <a href="/propuestas/estruktura/2" class="dk-logo" aria-label="Estruktura 1242">
+            <img src="/propuestas/estruktura/logo-color.png" alt="Estruktura 1242" width="184" height="32" />
+          </a>
+
+          <nav class="dk-top-links">
+            <a href="/propuestas/estruktura/2">Inicio</a>
+            <a href="/propuestas/estruktura/2#catalogo">Productos</a>
+            <a href="/propuestas/estruktura/2#promociones">Promociones</a>
+            <a href="/propuestas/estruktura/2#calculadora">Calculadora</a>
+          </nav>
+
+          <a href="/propuestas/estruktura/carrito" class="dk-cart-btn" aria-label="Carrito de cotización">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+            </svg>
+            <span class="dk-cart-badge" data-page-count>0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="dk-wrap cart-page">
+      <nav class="crumb" aria-label="Ruta">
+        <a href="/propuestas/estruktura/2">Inicio</a>
+        <span>/</span>
+        <strong>Carrito de Cotización</strong>
+      </nav>
+
+      <div class="cart-head">
+        <h1>Tu Carrito de Cotización</h1>
+        <a href="/propuestas/estruktura/2#catalogo" class="cart-back">&larr; Seguir explorando productos</a>
+      </div>
+
+      <!-- Empty State -->
+      <div class="cart-empty" data-empty hidden>
+        <h2>Tu carrito de cotización está vacío</h2>
+        <p>Agrega los materiales que necesitas para tu obra desde el catálogo o la calculadora de rendimiento.</p>
+        <a href="/propuestas/estruktura/2#catalogo" class="btn btn--black">Explorar catálogo &rarr;</a>
+      </div>
+
+      <!-- Full 2-Column Cart + Summary Layout -->
+      <div class="cart-layout" data-layout hidden>
+        <section class="cart-list">
+          <div class="cart-list__head">
+            <span>Producto</span>
+            <span>Cantidad</span>
+            <span>Subtotal</span>
+          </div>
+          <div data-cart-rows></div>
+        </section>
+
+        <aside class="cart-summary">
+          <h2>Resumen de Cotización</h2>
+
+          <div class="sum-row">
+            <span>Artículos seleccionados</span>
+            <strong data-sum-items>0</strong>
+          </div>
+          <div class="sum-row sum-row--total">
+            <span>Total referencial USD (+ IVA)</span>
+            <strong data-sum-usd>$0.00</strong>
+          </div>
+          <div class="sum-row">
+            <span>Total referencial Bs</span>
+            <strong data-sum-bs>Bs. 0,00</strong>
+          </div>
+
+          <form class="cart-form" data-page-form>
+            <p class="cart-form__note">
+              Sin registro obligatorio. Déjanos tus datos para enviarte la cotización formal por correo y WhatsApp:
+            </p>
+            <label>
+              <span>Nombre o empresa *</span>
+              <input type="text" name="name" placeholder="Ej. Constructora El Hatillo" required />
+            </label>
+            <label>
+              <span>Teléfono / WhatsApp *</span>
+              <input type="tel" name="phone" placeholder="Ej. 0412-5550000" required />
+            </label>
+            <label>
+              <span>Correo electrónico (opcional)</span>
+              <input type="email" name="email" placeholder="nombre@empresa.com" />
+            </label>
+            <label>
+              <span>Notas o dirección de despacho (opcional)</span>
+              <textarea name="notes" rows="2" placeholder="Ej. Despacho en Las Mercedes / Cotización al mayor"></textarea>
+            </label>
+            <button type="submit" class="btn btn--black btn--full">Solicitar Cotización</button>
+          </form>
+
+          <div class="cart-success" data-page-success hidden>
+            <span class="cart-success__badge">Cotización #EST-2026-<span data-page-num>0418</span></span>
+            <h3>¡Solicitud registrada!</h3>
+            <p>
+              Tu solicitud quedó guardada en WooCommerce y enviada al correo de ventas. Haz clic abajo para agilizar la
+              atención directa con un asesor por WhatsApp:
+            </p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn--full" data-page-wa>
+              <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.353.617 4.651 1.787 6.676L2.667 29.333l6.827-1.787A13.26 13.26 0 0 0 16.002 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16.002 2.667zm0 24.444a11.06 11.06 0 0 1-5.643-1.547l-.405-.24-4.053 1.06 1.08-3.947-.264-.42A11.05 11.05 0 0 1 4.889 16c0-6.127 4.987-11.111 11.113-11.111 6.126 0 11.111 4.984 11.111 11.111 0 6.127-4.985 11.111-11.111 11.111zm6.096-8.322c-.334-.168-1.977-.976-2.284-1.087-.306-.111-.529-.167-.752.167-.223.334-.863 1.087-1.058 1.31-.195.222-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.658-.993-.885-1.663-1.978-1.858-2.312-.195-.334-.021-.515.146-.681.15-.15.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.03-2.48-.271-.651-.547-.563-.752-.573-.194-.01-.417-.012-.64-.012-.223 0-.585.083-.891.418-.306.334-1.169 1.142-1.169 2.785 0 1.643 1.197 3.231 1.364 3.454.167.223 2.356 3.597 5.708 5.044.797.344 1.42.55 1.905.704.8.254 1.529.218 2.104.132.642-.096 1.977-.808 2.256-1.589.278-.78.278-1.448.195-1.588-.084-.14-.306-.223-.64-.39z"/>
+              </svg>
+              <span>Enviar cotización por WhatsApp</span>
+            </a>
+            <button type="button" class="btn btn--ghost btn--full" data-page-reset>Vaciar e iniciar otra cotización</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Floating Official WhatsApp Button -->
+    <a
+      href={`https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, necesito asesoría técnica o una cotización.')}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="wa-float"
+      aria-label="Contactar por WhatsApp"
+    >
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.353.617 4.651 1.787 6.676L2.667 29.333l6.827-1.787A13.26 13.26 0 0 0 16.002 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16.002 2.667zm0 24.444a11.06 11.06 0 0 1-5.643-1.547l-.405-.24-4.053 1.06 1.08-3.947-.264-.42A11.05 11.05 0 0 1 4.889 16c0-6.127 4.987-11.111 11.113-11.111 6.126 0 11.111 4.984 11.111 11.111 0 6.127-4.985 11.111-11.111 11.111zm6.096-8.322c-.334-.168-1.977-.976-2.284-1.087-.306-.111-.529-.167-.752.167-.223.334-.863 1.087-1.058 1.31-.195.222-.39.25-.724.083-.334-.167-1.41-.52-2.686-1.658-.993-.885-1.663-1.978-1.858-2.312-.195-.334-.021-.515.146-.681.15-.15.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.03-2.48-.271-.651-.547-.563-.752-.573-.194-.01-.417-.012-.64-.012-.223 0-.585.083-.891.418-.306.334-1.169 1.142-1.169 2.785 0 1.643 1.197 3.231 1.364 3.454.167.223 2.356 3.597 5.708 5.044.797.344 1.42.55 1.905.704.8.254 1.529.218 2.104.132.642-.096 1.977-.808 2.256-1.589.278-.78.278-1.448.195-1.588-.084-.14-.306-.223-.64-.39z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <script define:vars={{ bcvRate: BCV_RATE, waPhone: COMPANY.whatsappMain, imgMap }}>
+      (() => {
+        const STORAGE_KEY = 'estruktura_demo_quote_v1';
+        let items = [];
+        try {
+          items = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+        } catch {
+          items = [];
+        }
+
+        const emptyEl = document.querySelector('[data-empty]');
+        const layoutEl = document.querySelector('[data-layout]');
+        const rowsEl = document.querySelector('[data-cart-rows]');
+        const countBadge = document.querySelector('[data-page-count]');
+        const sumItems = document.querySelector('[data-sum-items]');
+        const sumUsd = document.querySelector('[data-sum-usd]');
+        const sumBs = document.querySelector('[data-sum-bs]');
+        const form = document.querySelector('[data-page-form]');
+        const successBox = document.querySelector('[data-page-success]');
+        const numEl = document.querySelector('[data-page-num]');
+        const waBtn = document.querySelector('[data-page-wa]');
+
+        const fmtUsd = (n) =>
+          '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmtBs = (n) =>
+          'Bs. ' + (Number(n) * bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const save = () => {
+          try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          } catch {}
+        };
+
+        const render = () => {
+          const totalQty = items.reduce((a, b) => a + b.qty, 0);
+          if (countBadge) countBadge.textContent = String(totalQty);
+          if (items.length === 0) {
+            if (emptyEl) emptyEl.hidden = false;
+            if (layoutEl) layoutEl.hidden = true;
+            return;
+          }
+          if (emptyEl) emptyEl.hidden = true;
+          if (layoutEl) layoutEl.hidden = false;
+
+          const totalUsd = items.reduce((a, b) => a + b.priceUsd * b.qty, 0);
+          if (sumItems) sumItems.textContent = String(totalQty);
+          if (sumUsd) sumUsd.textContent = fmtUsd(totalUsd);
+          if (sumBs) sumBs.textContent = fmtBs(totalUsd);
+
+          if (rowsEl) {
+            rowsEl.innerHTML = items
+              .map((it, idx) => {
+                const img = it.img || imgMap[it.sku] || 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png';
+                return `
+                  <div class="cart-row">
+                    <div class="cart-row__prod">
+                      <img src="${img}" alt="${it.name}" />
+                      <div>
+                        <span class="cart-row__sku">${it.sku}</span>
+                        <h3>${it.name}</h3>
+                        <small>${fmtUsd(it.priceUsd)} c/u · ${fmtBs(it.priceUsd)}</small>
+                        <button type="button" class="cart-row__del" data-del="${idx}">Eliminar</button>
+                      </div>
+                    </div>
+                    <div class="cart-row__qty">
+                      <button type="button" data-dec="${idx}" aria-label="Restar">−</button>
+                      <span>${it.qty}</span>
+                      <button type="button" data-inc="${idx}" aria-label="Sumar">+</button>
+                    </div>
+                    <div class="cart-row__sub">
+                      <strong>${fmtUsd(it.priceUsd * it.qty)}</strong>
+                      <small>${fmtBs(it.priceUsd * it.qty)}</small>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+
+            rowsEl.querySelectorAll('[data-dec]').forEach((b) =>
+              b.addEventListener('click', () => {
+                const i = Number(b.getAttribute('data-dec'));
+                items[i].qty -= 1;
+                if (items[i].qty <= 0) items.splice(i, 1);
+                save();
+                render();
+              })
+            );
+            rowsEl.querySelectorAll('[data-inc]').forEach((b) =>
+              b.addEventListener('click', () => {
+                const i = Number(b.getAttribute('data-inc'));
+                items[i].qty += 1;
+                save();
+                render();
+              })
+            );
+            rowsEl.querySelectorAll('[data-del]').forEach((b) =>
+              b.addEventListener('click', () => {
+                const i = Number(b.getAttribute('data-del'));
+                items.splice(i, 1);
+                save();
+                render();
+              })
+            );
+          }
+        };
+
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const name = String(fd.get('name') || 'Cliente');
+          const notes = String(fd.get('notes') || '').trim();
+          const num = String(Math.floor(1000 + Math.random() * 9000));
+          if (numEl) numEl.textContent = num;
+          const totalUsd = items.reduce((a, b) => a + b.priceUsd * b.qty, 0);
+          const lines = items.map((it) => `• ${it.qty}x ${it.name} [${it.sku}] (${fmtUsd(it.priceUsd * it.qty)})`).join('\n');
+          const msg = `Hola Estruktura 1242, soy ${name}. Solicito la Cotización #EST-2026-${num}:\n\n${lines}\n\nTotal referencial: ${fmtUsd(totalUsd)} (${fmtBs(totalUsd)})${notes ? `\nNotas: ${notes}` : ''}`;
+          if (waBtn) waBtn.setAttribute('href', `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`);
+          form.hidden = true;
+          if (successBox) successBox.hidden = false;
+        });
+
+        document.querySelector('[data-page-reset]')?.addEventListener('click', () => {
+          items = [];
+          save();
+          if (form) {
+            form.reset();
+            form.hidden = false;
+          }
+          if (successBox) successBox.hidden = true;
+          render();
+        });
+
+        render();
+      })();
+    </script>
+
+    <style>
+      :root {
+        --yellow: #ffd000;
+        --yellow-soft: #fff2a6;
+        --black: #111315;
+        --ink: #141618;
+        --muted: #5b636a;
+        --line: #e5e7eb;
+        --soft: #f5f6f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: #f7f8fa;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .dk-wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .dk-header {
+        position: sticky;
+        top: 0;
+        z-index: 800;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .dk-header__main {
+        background: var(--yellow);
+        padding: 12px 0;
+      }
+      .dk-header__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .dk-logo img {
+        height: 32px;
+        width: auto;
+      }
+      .dk-top-links {
+        display: flex;
+        gap: 26px;
+      }
+      .dk-top-links a {
+        color: var(--black);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .dk-top-links a:hover {
+        text-decoration: underline;
+      }
+      .dk-cart-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--black);
+        color: var(--yellow);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+      }
+      .dk-cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: #fff;
+        color: var(--black);
+        border: 2px solid var(--black);
+        font-size: 11px;
+        font-weight: 800;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cart-page {
+        padding-top: 28px;
+        padding-bottom: 90px;
+      }
+      .crumb {
+        display: flex;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .crumb a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .crumb strong {
+        color: var(--black);
+      }
+      .cart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .cart-head h1 {
+        margin: 0;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 800;
+      }
+      .cart-back {
+        color: var(--black);
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .cart-empty {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 56px 24px;
+        text-align: center;
+      }
+      .cart-empty h2 {
+        margin: 0 0 8px;
+      }
+      .cart-empty p {
+        color: var(--muted);
+        margin: 0 0 22px;
+      }
+      .cart-layout {
+        display: grid;
+        grid-template-columns: 1.45fr 0.85fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .cart-list {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .cart-list__head {
+        display: grid;
+        grid-template-columns: 1fr 140px 150px;
+        gap: 16px;
+        padding: 14px 22px;
+        background: var(--black);
+        color: var(--yellow);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      :global(.cart-row) {
+        display: grid;
+        grid-template-columns: 1fr 140px 150px;
+        gap: 16px;
+        align-items: center;
+        padding: 20px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      :global(.cart-row__prod) {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      :global(.cart-row__prod img) {
+        width: 82px;
+        height: 82px;
+        object-fit: contain;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 6px;
+        flex-shrink: 0;
+      }
+      :global(.cart-row__sku) {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      :global(.cart-row__prod h3) {
+        margin: 2px 0 4px;
+        font-size: 14.5px;
+        line-height: 1.35;
+      }
+      :global(.cart-row__prod small) {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      :global(.cart-row__del) {
+        margin-top: 6px;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: #dc2626;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      :global(.cart-row__qty) {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 4px 8px;
+        width: fit-content;
+        font-weight: 700;
+      }
+      :global(.cart-row__qty button) {
+        width: 28px;
+        height: 28px;
+        border: 0;
+        background: #fff;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      :global(.cart-row__sub strong) {
+        display: block;
+        font-size: 17px;
+      }
+      :global(.cart-row__sub small) {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cart-summary {
+        background: #fff;
+        border: 2px solid var(--black);
+        border-radius: 16px;
+        padding: 24px;
+        position: sticky;
+        top: 84px;
+      }
+      .cart-summary h2 {
+        margin: 0 0 16px;
+        font-size: 19px;
+      }
+      .sum-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13.5px;
+      }
+      .sum-row--total strong {
+        font-size: 20px;
+        color: var(--black);
+      }
+      .cart-form {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .cart-form__note {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cart-form label span {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .cart-form input,
+      .cart-form textarea {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13.5px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+      }
+      .btn--full {
+        width: 100%;
+      }
+      .btn--black {
+        background: var(--black);
+        color: var(--yellow);
+      }
+      .btn--black:hover {
+        background: #272c31;
+      }
+      .btn--wa {
+        background: #25d366;
+        color: #fff;
+        margin: 12px 0 8px;
+      }
+      .btn--wa:hover {
+        background: #1ebe5d;
+      }
+      .btn--ghost {
+        background: transparent;
+        border: 1px solid #d1d5db;
+        color: var(--ink);
+      }
+      .cart-success {
+        margin-top: 16px;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .cart-success__badge {
+        display: inline-block;
+        background: #15803d;
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+      .cart-success h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .cart-success p {
+        margin: 0;
+        font-size: 13px;
+        color: #374151;
+      }
+      .wa-float {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 940;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: #25d366;
+        color: #fff;
+        text-decoration: none;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+      }
+      @media (max-width: 960px) {
+        .dk-wrap {
+          padding: 0 16px;
+        }
+        .dk-top-links {
+          display: none;
+        }
+        .cart-layout {
+          grid-template-columns: 1fr;
+        }
+        .cart-list__head {
+          display: none;
+        }
+        :global(.cart-row) {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .wa-float span {
+          display: none;
+        }
+        .wa-float {
+          padding: 14px;
+        }
+      }
+    </style>
+  </body>
+</html>
