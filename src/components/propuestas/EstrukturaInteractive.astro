@@ -1,5 +1,5 @@
 ---
-import { BCV_RATE, COMPANY } from '../../data/estruktura-demo';
+import { BCV_DATE, BCV_RATE, COMPANY, formatRate } from '../../data/estruktura-demo';
 
 interface Props {
   cartPageUrl?: string;
@@ -8,47 +8,53 @@ const { cartPageUrl = '' } = Astro.props;
 ---
 
 <div class="est-drawer-backdrop" data-quote-backdrop hidden></div>
-<aside class="est-drawer" data-quote-drawer aria-hidden="true" aria-label="Solicitud de cotización">
+<aside class="est-drawer" data-quote-drawer aria-hidden="true" aria-label="Mi cotización">
   <div class="est-drawer__head">
     <div>
       <span class="est-drawer__kicker">ESTRUKTURA 1242</span>
-      <h3>Tu Solicitud de Cotización</h3>
+      <h3>Mi cotización</h3>
     </div>
     <button type="button" class="est-drawer__close" data-close-quote aria-label="Cerrar">&times;</button>
   </div>
 
   <div class="est-drawer__body" data-quote-items>
     <p class="est-drawer__empty">
-      Aún no has agregado productos. Haz clic en <strong>Agregar al carrito</strong> en cualquier producto o desde la calculadora.
+      Aún no has agregado productos. Usa <strong>Agregar a cotización</strong> en cualquier producto, promoción o en la calculadora.
     </p>
   </div>
 
   <div class="est-drawer__footer" data-quote-footer hidden>
     <div class="est-drawer__totals">
       <div>
-        <span>Total referencial USD</span>
-        <strong data-quote-total-usd>$0.00</strong>
+        <span>Total referencial USD (+ IVA)</span>
+        <strong data-quote-total-usd>$0,00</strong>
       </div>
       <div>
         <span>Total referencial Bs</span>
         <strong data-quote-total-bs>Bs. 0,00</strong>
       </div>
     </div>
+    <p class="est-drawer__rate">Tasa BCV {formatRate()} · actualizada {BCV_DATE}. Precios referenciales sujetos a confirmación.</p>
 
     <form class="est-drawer__form" data-quote-form>
-      <p class="est-drawer__form-note">Déjanos tus datos para enviarte la cotización (sin registro obligatorio):</p>
-      <input type="text" name="name" placeholder="Tu nombre o empresa" required />
+      <p class="est-drawer__form-note">Sin registro obligatorio. Déjanos tus datos y te enviamos la cotización:</p>
+      <input type="text" name="name" placeholder="Nombre o empresa *" required />
       <div class="est-drawer__row">
-        <input type="tel" name="phone" placeholder="WhatsApp (ej. 0412...)" required />
+        <input type="tel" name="phone" placeholder="WhatsApp * (ej. 0412...)" required />
         <input type="email" name="email" placeholder="Correo (opcional)" />
       </div>
-      <button type="submit" class="est-drawer__submit">Solicitar Cotización</button>
+      <label class="est-drawer__consent">
+        <input type="checkbox" name="consent" required />
+        <span>Acepto la <a href="#privacidad">política de privacidad</a> para que me contacten sobre esta cotización.</span>
+      </label>
+      <button type="submit" class="est-drawer__submit">Solicitar cotización</button>
     </form>
 
     <div class="est-drawer__success" data-quote-success hidden>
-      <div class="est-drawer__success-badge">Orden #EST-2026-<span data-quote-number>0418</span> registrada</div>
+      <div class="est-drawer__success-badge">Cotización #EST-2026-<span data-quote-number>0418</span> registrada</div>
       <p>
-        <strong>Triple salida simulada:</strong> guardada en WooCommerce como <em>Cotización</em> y notificada por correo a ventas.
+        <strong>Triple salida (simulada):</strong> guardada en WooCommerce como <em>Cotización</em>, enviada por correo
+        a ventas y lista para continuar por WhatsApp.
       </p>
       <a href="#" target="_blank" rel="noopener noreferrer" class="est-drawer__wa" data-quote-wa>
         Enviar cotización por WhatsApp ({COMPANY.whatsappDisplay})
@@ -60,7 +66,7 @@ const { cartPageUrl = '' } = Astro.props;
 
 <div class="est-toast" data-quote-toast hidden>
   <span data-toast-text>Producto agregado a tu cotización</span>
-  {cartPageUrl && <a href={cartPageUrl} class="est-toast__link">Ver carrito &rarr;</a>}
+  {cartPageUrl && <a href={cartPageUrl} class="est-toast__link">Ver mi cotización &rarr;</a>}
 </div>
 
 <!-- Floating Official WhatsApp Button -->
@@ -101,7 +107,7 @@ const { cartPageUrl = '' } = Astro.props;
     let toastTimer;
 
     const fmtUsd = (n) =>
-      '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      '$' + Number(n).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtBs = (n) =>
       'Bs. ' + (Number(n) * bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -135,7 +141,7 @@ const { cartPageUrl = '' } = Astro.props;
       if (!itemsBox || !footer) return;
       if (items.length === 0) {
         itemsBox.innerHTML =
-          '<p class="est-drawer__empty">Aún no has agregado productos. Haz clic en <strong>Cotizar</strong> en cualquier producto o desde la calculadora.</p>';
+          '<p class="est-drawer__empty">Aún no has agregado productos. Usa <strong>Agregar a cotización</strong> en cualquier producto, promoción o en la calculadora.</p>';
         footer.hidden = true;
         return;
       }
@@ -196,7 +202,7 @@ const { cartPageUrl = '' } = Astro.props;
       drawer.setAttribute('aria-hidden', 'true');
     }
 
-    function addItem(sku, name, priceUsd, qty = 1, img = '') {
+    function pushItem(sku, name, priceUsd, qty = 1, img = '') {
       const existing = items.find((i) => i.sku === sku);
       if (existing) {
         existing.qty += qty;
@@ -204,12 +210,35 @@ const { cartPageUrl = '' } = Astro.props;
       } else {
         items.push({ sku, name, priceUsd: Number(priceUsd), qty, img });
       }
+    }
+
+    function afterAdd(msg) {
       if (form) form.hidden = false;
       if (successBox) successBox.hidden = true;
       save();
       renderDrawer();
-      showToast(`Agregado (${qty}): ${name.slice(0, 34)}...`);
+      showToast(msg);
     }
+
+    function addItem(sku, name, priceUsd, qty = 1, img = '') {
+      pushItem(sku, name, priceUsd, qty, img);
+      afterAdd(`Agregado a tu cotización (${qty}): ${name.length > 34 ? name.slice(0, 34) + '…' : name}`);
+    }
+
+    document.querySelectorAll('[data-add-promo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        let promoItems = [];
+        try {
+          promoItems = JSON.parse(btn.getAttribute('data-add-promo') || '[]');
+        } catch {
+          promoItems = [];
+        }
+        if (!promoItems.length) return;
+        promoItems.forEach((it) => pushItem(it.sku, it.name, it.priceUsd, it.qty, it.img || ''));
+        afterAdd(`Promoción agregada a tu cotización (${promoItems.length} producto${promoItems.length > 1 ? 's' : ''})`);
+        if (!cartPageUrl) openDrawer();
+      });
+    });
 
     // Wire open/close triggers (navigate to standalone cart page if cartPageUrl is set)
     document.querySelectorAll('[data-open-quote]').forEach((btn) =>
@@ -278,6 +307,7 @@ const { cartPageUrl = '' } = Astro.props;
       const areaInput = calcRoot.querySelector('[data-calc-area]');
       const lenInput = calcRoot.querySelector('[data-calc-length]');
       const widInput = calcRoot.querySelector('[data-calc-width]');
+      const wasteInput = calcRoot.querySelector('[data-calc-waste]');
       const outUnits = calcRoot.querySelector('[data-calc-units]');
       const outCost = calcRoot.querySelector('[data-calc-cost]');
       const outNote = calcRoot.querySelector('[data-calc-note]');
@@ -303,11 +333,13 @@ const { cartPageUrl = '' } = Astro.props;
         }
         if (area <= 0) area = 45;
 
-        const exactUnits = area / cov;
+        const wasteFactor = wasteInput?.checked ? 1.1 : 1;
+        const exactUnits = (area * wasteFactor) / cov;
         const recommended = Math.max(1, Math.ceil(exactUnits));
         const totalUsd = recommended * price;
+        const exactLabel = exactUnits.toLocaleString('es-VE', { maximumFractionDigits: 1 });
 
-        if (outUnits) outUnits.textContent = `${recommended} ${unit} (exacto: ${exactUnits.toFixed(1)})`;
+        if (outUnits) outUnits.textContent = `${recommended} ${unit} (exacto: ${exactLabel})`;
         if (outCost) outCost.textContent = `${fmtUsd(totalUsd)} · ${fmtBs(totalUsd)}`;
         if (outNote) outNote.textContent = note;
         if (calcAddBtn) {
@@ -318,7 +350,7 @@ const { cartPageUrl = '' } = Astro.props;
         }
       };
 
-      [sel, areaInput, lenInput, widInput].forEach((el) => {
+      [sel, areaInput, lenInput, widInput, wasteInput].forEach((el) => {
         if (!el) return;
         el.addEventListener('input', () => {
           if (el === lenInput || el === widInput) {
@@ -365,6 +397,12 @@ const { cartPageUrl = '' } = Astro.props;
     }
 
     if (searchInput) searchInput.addEventListener('input', applyFilter);
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (searchInput && initialQuery) {
+      searchInput.value = initialQuery;
+      applyFilter();
+      document.getElementById('catalogo')?.scrollIntoView();
+    }
     catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCat = btn.getAttribute('data-cat-filter') || 'all';
@@ -384,7 +422,7 @@ const { cartPageUrl = '' } = Astro.props;
         if (quoteNumEl) quoteNumEl.textContent = num;
         const totalUsd = items.reduce((acc, it) => acc + it.priceUsd * it.qty, 0);
         const lines = items.map((it) => `• ${it.qty}x ${it.name} [${it.sku}] (${fmtUsd(it.priceUsd * it.qty)})`).join('\n');
-        const msg = `Hola Estruktura 1242, soy ${clientName}. Solicito la Cotización #EST-2026-${num}:\n\n${lines}\n\nTotal referencial: ${fmtUsd(totalUsd)} (${fmtBs(totalUsd)})`;
+        const msg = `Hola Estruktura 1242, soy ${clientName}. Solicito la Cotización #EST-2026-${num}:\n\n${lines}\n\nTotal referencial: ${fmtUsd(totalUsd)} + IVA (${fmtBs(totalUsd)})`;
         if (waLink) waLink.setAttribute('href', `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`);
         form.hidden = true;
         if (successBox) successBox.hidden = false;
@@ -445,7 +483,7 @@ const { cartPageUrl = '' } = Astro.props;
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #15803d;
+    color: #009e40;
     margin-bottom: 3px;
   }
   .est-drawer__head h3 {
@@ -556,13 +594,37 @@ const { cartPageUrl = '' } = Astro.props;
     font-size: 12px;
     color: #475569;
   }
-  .est-drawer__form input {
+  .est-drawer__form input:not([type='checkbox']),
+  .est-drawer__form select {
     width: 100%;
     padding: 9px 11px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 13.5px;
+    font-family: inherit;
+    background: #fff;
     box-sizing: border-box;
+  }
+  .est-drawer__rate {
+    margin: -6px 0 12px;
+    font-size: 11px;
+    color: #64748b;
+  }
+  .est-drawer__consent {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #475569;
+  }
+  .est-drawer__consent input {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .est-drawer__consent a {
+    color: inherit;
+    font-weight: 600;
   }
   .est-drawer__row {
     display: grid;
@@ -571,8 +633,8 @@ const { cartPageUrl = '' } = Astro.props;
   }
   .est-drawer__submit {
     margin-top: 4px;
-    background: #33714a;
-    color: #fff;
+    background: var(--est-submit-bg, #141816);
+    color: var(--est-submit-fg, #fff);
     border: 0;
     border-radius: 6px;
     padding: 12px 14px;
@@ -581,7 +643,7 @@ const { cartPageUrl = '' } = Astro.props;
     cursor: pointer;
   }
   .est-drawer__submit:hover {
-    background: #285b3b;
+    filter: brightness(0.94);
   }
   .est-drawer__success {
     background: #f0fdf4;

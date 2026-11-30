@@ -1,8 +1,9 @@
 ---
 import EstrukturaSwitcher from '../../../components/propuestas/EstrukturaSwitcher.astro';
 import EstrukturaInteractive from '../../../components/propuestas/EstrukturaInteractive.astro';
+import EstrukturaPromos from '../../../components/propuestas/EstrukturaPromos.astro';
 import {
-  BCV_RATE,
+  BCV_DATE,
   BRAND_LOGOS,
   CALC_PRODUCTS,
   CATEGORIES,
@@ -11,10 +12,38 @@ import {
   DEMO_REELS,
   SLIDER_CATEGORIES,
   formatBs,
+  formatRate,
   formatUsd,
 } from '../../../data/estruktura-demo';
 
-const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
+const featured = DEMO_PRODUCTS[0];
+const byId = (id: string) => DEMO_PRODUCTS.find((p) => p.id === id)!;
+const heroSlides = [
+  {
+    product: byId('sikafill-5'),
+    kicker: 'Promoción vigente · Línea Sika',
+    title: 'Techos secos esta temporada de lluvias',
+    text: 'SikaFill 5 Blanco con fibras: rinde 16 m² por cuñete en sistema completo.',
+    priceFrom: false,
+  },
+  {
+    product: byId('asfalto-liquido-bituplast'),
+    kicker: 'Oferta temporal · Bituplast',
+    title: 'Asfalto Líquido en cuñete o galón',
+    text: 'Imprimación y sellado de juntas con despacho coordinado en Caracas.',
+    priceFrom: true,
+  },
+  {
+    product: byId('tanque-conico-1200'),
+    kicker: 'Almacenamiento de agua',
+    title: "Tanques Q'Tanque de 1.000 L y 1.200 L",
+    text: 'Protección UV para viviendas, edificios y comercios. Precio por volumen para constructoras.',
+    priceFrom: true,
+  },
+];
+const minPrice = (p: (typeof DEMO_PRODUCTS)[number]) =>
+  p.variations ? Math.min(...p.variations.map((v) => v.priceUsd)) : p.priceUsd;
+const bulkQuoteUrl = `https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, soy constructor/contratista y quiero cotizar esta lista de materiales:')}`;
 ---
 
 <!doctype html>
@@ -34,12 +63,12 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
   <body>
     <EstrukturaSwitcher active={1} />
 
-    <!-- 1. Empire Depot Utility Bar (Dark Neutral — avoids too much green) -->
     <div class="dp-util">
       <div class="dp-wrap dp-util__row">
         <div class="dp-util__links">
+          <span class="dp-util__bcv">Tasa BCV {formatRate()} · {BCV_DATE}</span>
           <a href="#calculadora">Calculadora</a>
-          <a href="#nosotros">Despacho en Caracas</a>
+          <a href="#contacto">Despacho en Caracas</a>
           <a href="#contacto">Contacto</a>
         </div>
         <div class="dp-util__social">
@@ -65,11 +94,10 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       </div>
     </div>
 
-    <!-- 2. Main Header (#33714a Corporate Green) + Crisp White Depot Mega Menu Bar -->
     <header class="dp-header">
       <div class="dp-wrap dp-header__top">
         <a href="/propuestas/estruktura/1" class="dp-logo" aria-label="Estruktura 1242">
-          <img src={COMPANY.logoWhiteUrl} alt="Estruktura 1242" width="200" height="33" />
+          <img src="/propuestas/estruktura/logo-color.png" alt="Estruktura 1242" width="200" height="33" />
         </a>
 
         <!-- Wide Integrated Search Bar (Depot Signature) -->
@@ -91,20 +119,21 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         </div>
 
         <div class="dp-header__right">
-          <div class="dp-trust-mini">
-            <span class="dp-trust-mini__star">★</span>
+          <a href={`https://wa.me/${COMPANY.whatsappMain}`} target="_blank" rel="noopener noreferrer" class="dp-trust-mini">
+            <span class="dp-trust-mini__icon" aria-hidden="true">✓</span>
             <div>
-              <strong>Asesoría Técnica</strong>
-              <span>Ventas al Mayor y Detal</span>
+              <strong>Asesoría técnica</strong>
+              <span>{COMPANY.whatsappDisplay}</span>
             </div>
-          </div>
+          </a>
 
-          <button type="button" class="dp-cart-trigger" data-open-quote aria-label="Abrir carrito de cotización">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button type="button" class="dp-cart-trigger" data-open-quote aria-label="Abrir mi cotización">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="8" cy="21" r="1"></circle>
               <circle cx="19" cy="21" r="1"></circle>
               <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
             </svg>
+            <span class="dp-cart-trigger__label">Mi cotización</span>
             <span class="dp-cart-badge" data-quote-count>0</span>
           </button>
         </div>
@@ -147,7 +176,7 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
                   <a href="/propuestas/estruktura/producto/sikafill-5">SikaFill 5 Blanco (4 GL)</a>
                   <a href="/propuestas/estruktura/producto/sika-acril-techo-3">Sika Acril Techo Hogar 3</a>
                   <a href="/propuestas/estruktura/producto/sika-1-cunete">Sika®-1 Aditivo Impermeabilizante</a>
-                  <a href="/propuestas/estruktura/producto/asfalto-plastico-bituplast">Asfalto Plástico Bituplast</a>
+                  <a href="/propuestas/estruktura/producto/asfalto-liquido-bituplast">Asfalto Líquido Bituplast</a>
                   <a href="#catalogo" data-cat-filter="Impermeabilización">Mantos Asfálticos 3 mm y 4 mm</a>
                 </div>
                 <div class="dp-mega__col">
@@ -222,81 +251,178 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       </nav>
     </header>
 
-    <!-- 3. Full-Bleed Depot Hero Slideshow (Centered Copy + Dual CTAs) -->
-    <section id="inicio" class="dp-hero" data-hero-slider>
-      <div class="dp-hero__track">
-        <!-- Slide 1 -->
-        <article
-          class="dp-slide is-active"
-          data-slide="0"
-          style="background-image: linear-gradient(rgba(16, 30, 22, 0.52), rgba(16, 30, 22, 0.62)), url('/propuestas/estruktura/hero-1.jpg');"
-        >
-          <div class="dp-wrap dp-slide__inner">
-            <h1>Materiales de construcción de alta resistencia</h1>
-            <p>
-              Distribuidores de Sika, Bituplast, Manpica y Mapei con asesoría técnica en Caracas. Arma tu carrito y
-              cotiza al instante en USD y Bolívares BCV.
-            </p>
-            <div class="dp-slide__ctas">
-              <a href="#catalogo" class="dp-btn dp-btn--accent">Ver Catálogo</a>
-              <a href="#calculadora" class="dp-btn dp-btn--white">Calculadora de Materiales</a>
-            </div>
-          </div>
-        </article>
+    <h1 class="dp-sr-only">Estruktura 1242: materiales de construcción con asesoría técnica en Caracas</h1>
 
-        <!-- Slide 2 -->
-        <article
-          class="dp-slide"
-          data-slide="1"
-          style="background-image: linear-gradient(rgba(16, 30, 22, 0.52), rgba(16, 30, 22, 0.62)), url('/propuestas/estruktura/hero-2.jpg');"
-        >
-          <div class="dp-wrap dp-slide__inner">
-            <h1>Promoción semanal en impermeabilización</h1>
-            <p>
-              SikaFill 5 Blanco, Sika Acril Techo Hogar 3 y Asfalto Plástico Bituplast listos para despacho inmediato en
-              tu obra.
-            </p>
-            <div class="dp-slide__ctas">
-              <a href="/propuestas/estruktura/producto/sikafill-5" class="dp-btn dp-btn--accent">Ver SikaFill 5</a>
-              <a href="/propuestas/estruktura/producto/asfalto-plastico-bituplast" class="dp-btn dp-btn--white">Ver Bituplast</a>
-            </div>
+    <section id="inicio" class="dp-hero">
+      <div class="dp-wrap dp-hero__grid">
+        <div class="dp-promo-slider" data-hero-slider>
+          {heroSlides.map((s, i) => {
+            const firstVar = s.product.variations?.[0];
+            const price = s.priceFrom ? minPrice(s.product) : s.product.priceUsd;
+            const addSku = firstVar ? firstVar.sku : s.product.sku;
+            const addPrice = firstVar ? firstVar.priceUsd : s.product.priceUsd;
+            const addName = firstVar ? `${s.product.name} (${firstVar.label})` : s.product.name;
+            return (
+              <article class={`dp-slide ${i === 0 ? 'is-active' : ''}`} data-slide={i}>
+                <div class="dp-slide__copy">
+                  <span class="dp-slide__kicker">{s.kicker}</span>
+                  <h2>{s.title}</h2>
+                  <p>{s.text}</p>
+                  <div class="dp-slide__price">
+                    <strong>{s.priceFrom ? 'Desde ' : ''}${formatUsd(price)}</strong>
+                    <span>+ IVA · Bs. {formatBs(price)}</span>
+                  </div>
+                  <div class="dp-slide__ctas">
+                    <button
+                      type="button"
+                      class="dp-btn dp-btn--accent"
+                      data-add-quote
+                      data-sku={addSku}
+                      data-name={addName}
+                      data-price={addPrice}
+                      data-img={firstVar?.imageUrl || s.product.imageUrl}
+                    >
+                      Agregar a cotización
+                    </button>
+                    <a href={`/propuestas/estruktura/producto/${s.product.id}`} class="dp-btn dp-btn--outline">Ver producto</a>
+                  </div>
+                </div>
+                <div class="dp-slide__img">
+                  <img src={s.product.imageUrl} alt={s.product.name} />
+                </div>
+              </article>
+            );
+          })}
+          <div class="dp-hero__dots">
+            {heroSlides.map((_, i) => (
+              <button type="button" class={i === 0 ? 'is-active' : ''} data-slide-to={i} aria-label={`Promoción ${i + 1}`}></button>
+            ))}
           </div>
-        </article>
+          <button type="button" class="dp-hero__arrow dp-hero__arrow--prev" data-slide-prev aria-label="Anterior">&#10094;</button>
+          <button type="button" class="dp-hero__arrow dp-hero__arrow--next" data-slide-next aria-label="Siguiente">&#10095;</button>
+        </div>
 
-        <!-- Slide 3 -->
-        <article
-          class="dp-slide"
-          data-slide="2"
-          style="background-image: linear-gradient(rgba(16, 30, 22, 0.54), rgba(16, 30, 22, 0.64)), url('/propuestas/estruktura/hero-3.jpg');"
-        >
-          <div class="dp-wrap dp-slide__inner">
-            <h1>Tanques Q'Tanque y plomería por termofusión</h1>
-            <p>
-              Almacenamiento en 1.000 L y 1.200 L y conexiones PP-R en medidas 1/2" y 3/4" para proyectos residenciales
-              y comerciales.
-            </p>
-            <div class="dp-slide__ctas">
-              <a href="/propuestas/estruktura/producto/tanque-conico-1200" class="dp-btn dp-btn--accent">Ver Tanques</a>
-              <a href="#catalogo" class="dp-btn dp-btn--white">Explorar Catálogo</a>
-            </div>
-          </div>
-        </article>
+        <div class="dp-quick">
+          <a href="#calculadora" class="dp-quick__tile dp-quick__tile--calc">
+            <span class="dp-quick__kicker">Calculadora de materiales</span>
+            <strong>¿Cuántos cuñetes necesitas?</strong>
+            <span>Ingresa los m² y agrega la cantidad exacta a tu cotización.</span>
+            <span class="dp-quick__link">Calcular ahora &rarr;</span>
+          </a>
+          <a href={bulkQuoteUrl} target="_blank" rel="noopener noreferrer" class="dp-quick__tile dp-quick__tile--bulk">
+            <span class="dp-quick__kicker">Constructoras y contratistas</span>
+            <strong>Cotiza tu lista de materiales al mayor</strong>
+            <span>Envíanos la lista de la obra y un asesor te responde con precio por volumen.</span>
+            <span class="dp-quick__link">Enviar lista por WhatsApp &rarr;</span>
+          </a>
+        </div>
       </div>
+    </section>
 
-      <button type="button" class="dp-hero__arrow dp-hero__arrow--prev" data-slide-prev aria-label="Anterior">&#10094;</button>
-      <button type="button" class="dp-hero__arrow dp-hero__arrow--next" data-slide-next aria-label="Siguiente">&#10095;</button>
+    <section class="dp-assist" aria-label="Servicio">
+      <div class="dp-wrap dp-assist__row">
+        <a href={`https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, necesito asesoría técnica.')}`} target="_blank" rel="noopener noreferrer">
+          <strong>Asesoría técnica gratis</strong>
+          <span>Te ayudamos a elegir el sistema correcto por WhatsApp</span>
+        </a>
+        <a href={bulkQuoteUrl} target="_blank" rel="noopener noreferrer">
+          <strong>Ventas al mayor y al detal</strong>
+          <span>Precio por volumen para constructoras y condominios</span>
+        </a>
+        <a href="#contacto">
+          <strong>Despacho en obra o retiro</strong>
+          <span>Entregas coordinadas en Caracas · Sede El Hatillo</span>
+        </a>
+      </div>
+    </section>
 
-      <div class="dp-hero__dots">
-        <button type="button" class="is-active" data-slide-to="0" aria-label="Slide 1"></button>
-        <button type="button" data-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-slide-to="2" aria-label="Slide 3"></button>
+    <!-- 6. Interactive Category Slider (10 Categories with Prev/Next + Auto-scroll) -->
+    <section id="categorias" class="dp-sec">
+      <div class="dp-wrap">
+        <div class="dp-slider-head">
+          <h2 class="dp-title" style="margin:0;">CATEGORÍAS PRINCIPALES</h2>
+          <div class="dp-slider-nav">
+            <button type="button" data-cat-prev aria-label="Categorías anteriores">&#10094;</button>
+            <button type="button" data-cat-next aria-label="Siguientes categorías">&#10095;</button>
+          </div>
+        </div>
+        <div class="dp-cat-slider" data-cat-slider>
+          {SLIDER_CATEGORIES.map((cat) => (
+            <a href="#catalogo" class="dp-circle" data-cat-filter={cat.filterId}>
+              <div class="dp-circle__img">
+                <img src={cat.imageUrl} alt={cat.name} loading="lazy" />
+              </div>
+              <strong>{cat.name}</strong>
+              <span>{cat.count} productos</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Interactive Calculator -->
+    <section id="calculadora" class="dp-sec">
+      <div class="dp-wrap">
+        <h2 class="dp-title">CALCULADORA DE RENDIMIENTO</h2>
+        <div class="dp-calc" data-calc-root>
+          <div class="dp-calc__form">
+            <label>
+              <span>1. Selecciona el producto</span>
+              <select data-calc-product>
+                {CALC_PRODUCTS.map((cp) => (
+                  <option
+                    value={cp.id}
+                    data-cov={cp.coverageSqmPerUnit}
+                    data-unit={cp.unitLabel}
+                    data-price={cp.priceUsd}
+                    data-sku={cp.sku}
+                    data-img={cp.imageUrl}
+                    data-note={cp.note}
+                  >
+                    {cp.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>2. Superficie a cubrir (m²)</span>
+              <input type="number" min="1" value="65" data-calc-area />
+            </label>
+            <div class="dp-calc__dims">
+              <span>¿No tienes el área? Ingresa largo × ancho:</span>
+              <div>
+                <input type="number" min="1" placeholder="Largo (m)" aria-label="Largo en metros" data-calc-length />
+                <span aria-hidden="true">×</span>
+                <input type="number" min="1" placeholder="Ancho (m)" aria-label="Ancho en metros" data-calc-width />
+              </div>
+            </div>
+            <label class="dp-calc__check">
+              <input type="checkbox" checked data-calc-waste />
+              <span>Sumar 10 % por desperdicio y solapes</span>
+            </label>
+          </div>
+
+          <div class="dp-calc__result">
+            <img src={CALC_PRODUCTS[0].imageUrl} alt="Producto" data-calc-img />
+            <div class="dp-calc__out">
+              <span>Cantidad estimada requerida</span>
+              <strong data-calc-units>—</strong>
+              <span style="margin-top:8px">Presupuesto referencial (+ IVA)</span>
+              <strong class="dp-calc__cost" data-calc-cost>—</strong>
+              <p data-calc-note></p>
+              <button type="button" class="dp-btn dp-btn--accent" data-calc-add>
+                Agregar cantidad a cotización
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 4. Featured Products Grid (Depot 4-Column Clean Bordered Cards) -->
     <section id="catalogo" class="dp-sec">
       <div class="dp-wrap">
-        <h2 class="dp-title">PRODUCTOS DESTACADOS</h2>
+        <h2 class="dp-title">LOS MÁS POPULARES</h2>
 
         <div class="dp-filter-bar">
           {CATEGORIES.map((cat, idx) => (
@@ -370,130 +496,7 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
                     data-name={activeName}
                     data-price={activePrice}
                   >
-                    Agregar al carrito
-                  </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Promociones de la Semana (Asymmetric 1 + 2 Depot Promo Mosaic) -->
-    <section id="promociones" class="dp-sec dp-sec--compact">
-      <div class="dp-wrap">
-        <h2 class="dp-title">PROMOCIONES DE LA SEMANA</h2>
-        <div class="dp-mosaic">
-          <article
-            class="dp-mosaic__big"
-            style="background-image: linear-gradient(180deg, rgba(16,28,20,0.18) 0%, rgba(16,28,20,0.84) 100%), url('/propuestas/estruktura/hero-2.jpg');"
-          >
-            <div>
-              <span>PROMOCIÓN VIGENTE · LÍNEA SIKA</span>
-              <h3>Impermeabilización SikaFill 5 y Acril Techo</h3>
-              <p>Protección profesional contra filtraciones en techos y platabandas con asesoría técnica incluida.</p>
-              <a href="/propuestas/estruktura/producto/sikafill-5" class="dp-btn dp-btn--accent">Cotizar promoción</a>
-            </div>
-          </article>
-
-          <div class="dp-mosaic__stack">
-            <article
-              class="dp-mosaic__small"
-              style="background-image: linear-gradient(180deg, rgba(16,28,20,0.22) 0%, rgba(16,28,20,0.84) 100%), url('/propuestas/estruktura/hero-1.jpg');"
-            >
-              <div>
-                <span>OFERTA TEMPORAL · BITUPLAST</span>
-                <h3>Asfalto Plástico Bituplast</h3>
-                <p>Desde $16.35 + IVA en Galón y Cuñete de 4 GL.</p>
-                <a href="/propuestas/estruktura/producto/asfalto-plastico-bituplast" class="dp-btn dp-btn--accent dp-btn--sm">Ver oferta</a>
-              </div>
-            </article>
-
-            <article
-              class="dp-mosaic__small"
-              style="background-image: linear-gradient(180deg, rgba(16,28,20,0.22) 0%, rgba(16,28,20,0.86) 100%), url('/propuestas/estruktura/hero-3.jpg');"
-            >
-              <div>
-                <span>PLOMERÍA Y ALMACENAMIENTO</span>
-                <h3>Tanques Q'Tanque y Termofusión</h3>
-                <p>Descuentos por volumen para proyectos y constructoras.</p>
-                <a href="/propuestas/estruktura/producto/tanque-conico-1200" class="dp-btn dp-btn--accent dp-btn--sm">Cotizar ahora</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Interactive Category Slider (10 Categories with Prev/Next + Auto-scroll) -->
-    <section id="categorias" class="dp-sec">
-      <div class="dp-wrap">
-        <div class="dp-slider-head">
-          <h2 class="dp-title" style="margin:0;">CATEGORÍAS PRINCIPALES</h2>
-          <div class="dp-slider-nav">
-            <button type="button" data-cat-prev aria-label="Categorías anteriores">&#10094;</button>
-            <button type="button" data-cat-next aria-label="Siguientes categorías">&#10095;</button>
-          </div>
-        </div>
-        <div class="dp-cat-slider" data-cat-slider>
-          {SLIDER_CATEGORIES.map((cat) => (
-            <a href="#catalogo" class="dp-circle" data-cat-filter={cat.filterId}>
-              <div class="dp-circle__img">
-                <img src={cat.imageUrl} alt={cat.name} loading="lazy" />
-              </div>
-              <strong>{cat.name}</strong>
-              <span>{cat.count} productos</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Depot Signature "Más Populares" (Editorial Banner Tile + Product Cards) -->
-    <section class="dp-sec dp-sec--soft">
-      <div class="dp-wrap">
-        <h2 class="dp-title">LOS MÁS POPULARES</h2>
-        <div class="dp-popular">
-          <article
-            class="dp-popular__hero"
-            style="background-image: linear-gradient(180deg, rgba(16,28,20,0.22) 0%, rgba(16,28,20,0.88) 100%), url('/propuestas/estruktura/hero-1.jpg');"
-          >
-            <div>
-              <span>ALTA ROTACIÓN EN OBRA</span>
-              <h3>Los materiales más cotizados esta semana</h3>
-              <p>Productos de entrega inmediata recomendados por nuestro equipo técnico para obra gris y acabados.</p>
-              <a href="#catalogo" class="dp-btn dp-btn--accent dp-btn--sm">Ver catálogo completo</a>
-            </div>
-          </article>
-
-          {DEMO_PRODUCTS.slice(1, 7).map((p) => {
-            const detailUrl = `/propuestas/estruktura/producto/${p.id}`;
-            return (
-              <article class="dp-card">
-                <a href={detailUrl} class="dp-card__img">
-                  <span class="dp-card__badge dp-card__badge--pop">Popular</span>
-                  <img src={p.imageUrl} alt={p.name} loading="lazy" />
-                </a>
-                <div class="dp-card__body">
-                  <div class="dp-card__price">
-                    <strong>${formatUsd(p.priceUsd)}</strong>
-                    <span class="dp-iva">+ IVA</span>
-                    <small>Bs. {formatBs(p.priceUsd)}</small>
-                  </div>
-                  <h3>
-                    <a href={detailUrl}>{p.name}</a>
-                  </h3>
-                  <div class="dp-card__vendor">{p.brand} · {p.sku}</div>
-                  <button
-                    type="button"
-                    class="dp-card__add"
-                    data-add-quote
-                    data-sku={p.sku}
-                    data-name={p.name}
-                    data-price={p.priceUsd}
-                  >
-                    Agregar al carrito
+                    Agregar a cotización
                   </button>
                 </div>
               </article>
@@ -516,20 +519,21 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
             <div class="dp-spotlight__sku">SKU: {featured.sku} · Marca: {featured.brand}</div>
             <div class="dp-spotlight__price">
               <strong>${formatUsd(featured.priceUsd)} <span>+ IVA</span></strong>
-              <small>Bs. {formatBs(featured.priceUsd)} (Tasa BCV {BCV_RATE.toFixed(2)})</small>
+              <small>Bs. {formatBs(featured.priceUsd)} (Tasa BCV {formatRate()} · {BCV_DATE})</small>
             </div>
             <div class="dp-spotlight__stock">✓ Disponible para cotización y despacho en Caracas</div>
             <p>{featured.description}</p>
             <div class="dp-spotlight__actions">
               <button
                 type="button"
-                class="dp-btn dp-btn--green"
+                class="dp-btn dp-btn--accent"
                 data-add-quote
                 data-sku={featured.sku}
                 data-name={featured.name}
                 data-price={featured.priceUsd}
+                data-img={featured.imageUrl}
               >
-                Agregar al carrito de cotización
+                Agregar a cotización
               </button>
               <a href={`/propuestas/estruktura/producto/${featured.id}`} class="dp-btn dp-btn--outline">
                 Ver ficha completa
@@ -540,59 +544,23 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       </div>
     </section>
 
-    <!-- 8. Interactive Calculator -->
-    <section id="calculadora" class="dp-sec">
+    <section id="promociones" class="dp-sec dp-sec--compact">
       <div class="dp-wrap">
-        <h2 class="dp-title">CALCULADORA DE RENDIMIENTO</h2>
-        <div class="dp-calc" data-calc-root>
-          <div class="dp-calc__form">
-            <label>
-              <span>1. Selecciona el producto</span>
-              <select data-calc-product>
-                {CALC_PRODUCTS.map((cp) => (
-                  <option
-                    value={cp.id}
-                    data-cov={cp.coverageSqmPerUnit}
-                    data-unit={cp.unitLabel}
-                    data-price={cp.priceUsd}
-                    data-sku={cp.sku}
-                    data-img={cp.imageUrl}
-                    data-note={cp.note}
-                  >
-                    {cp.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div class="dp-calc__row3">
-              <label>
-                <span>Área total (m²)</span>
-                <input type="number" min="1" value="65" data-calc-area />
-              </label>
-              <label>
-                <span>Largo (m)</span>
-                <input type="number" min="1" placeholder="10" data-calc-length />
-              </label>
-              <label>
-                <span>Ancho (m)</span>
-                <input type="number" min="1" placeholder="6.5" data-calc-width />
-              </label>
-            </div>
-          </div>
+        <h2 class="dp-title">PROMOCIONES DE LA SEMANA</h2>
+        <EstrukturaPromos variant={1} />
+      </div>
+    </section>
 
-          <div class="dp-calc__result">
-            <img src={CALC_PRODUCTS[0].imageUrl} alt="Producto" data-calc-img />
-            <div class="dp-calc__out">
-              <span>Cantidad estimada requerida</span>
-              <strong data-calc-units>—</strong>
-              <span style="margin-top:8px">Presupuesto referencial</span>
-              <strong class="dp-calc__cost" data-calc-cost>—</strong>
-              <p data-calc-note></p>
-              <button type="button" class="dp-btn dp-btn--green" data-calc-add>
-                Agregar cantidad al carrito
-              </button>
+    <!-- 10. Real Brand Logos -->
+    <section id="nosotros" class="dp-sec">
+      <div class="dp-wrap">
+        <h2 class="dp-title">MARCAS DISPONIBLES</h2>
+        <div class="dp-brands">
+          {BRAND_LOGOS.map((b) => (
+            <div class="dp-brand" title={b.name}>
+              {b.logoUrl ? <img src={b.logoUrl} alt={b.name} loading="lazy" /> : <span class="dp-brand__word">{b.name}</span>}
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -621,64 +589,6 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       </div>
     </section>
 
-    <!-- 10. Real Brand Logos -->
-    <section id="nosotros" class="dp-sec">
-      <div class="dp-wrap">
-        <h2 class="dp-title">MARCAS DISPONIBLES</h2>
-        <div class="dp-brands">
-          {BRAND_LOGOS.map((b) => (
-            <div class="dp-brand" title={b.name}>
-              <img src={b.logoUrl} alt={b.name} loading="lazy" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. Depot Signature 4-Column Highlights / Trust Bar (#F5F5F5) -->
-    <section class="dp-trust">
-      <div class="dp-wrap dp-trust__grid">
-        <div>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="1" y="3" width="15" height="13"></rect>
-            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-            <circle cx="5.5" cy="18.5" r="2.5"></circle>
-            <circle cx="18.5" cy="18.5" r="2.5"></circle>
-          </svg>
-          <strong>Despacho en Caracas</strong>
-          <span>Entrega coordinada en obra o retiro</span>
-        </div>
-        <div>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <strong>Asesoría Técnica</strong>
-          <span>Atención directa por WhatsApp</span>
-        </div>
-        <div>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M3 21h18"></path>
-            <path d="M5 21V7l8-4v18"></path>
-            <path d="M19 21V11l-6-4"></path>
-            <path d="M9 9v.01"></path>
-            <path d="M9 12v.01"></path>
-            <path d="M9 15v.01"></path>
-            <path d="M9 18v.01"></path>
-          </svg>
-          <strong>Ventas al Mayor y al Detal</strong>
-          <span>Atención a constructoras y particulares</span>
-        </div>
-        <div>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          <strong>Sede El Hatillo</strong>
-          <span>C.C. Paseo El Hatillo, Piso 8</span>
-        </div>
-      </div>
-    </section>
-
     <!-- 12. Dark Executive Corporate Footer -->
     <footer id="contacto" class="dp-footer">
       <div class="dp-wrap dp-footer__grid">
@@ -699,6 +609,7 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         <div>
           <h4>Atención al Cliente</h4>
           <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
             <li><a href="#calculadora">Calculadora de Materiales</a></li>
             <li>WhatsApp: <a href={`https://wa.me/${COMPANY.whatsappMain}`} target="_blank" rel="noopener noreferrer">{COMPANY.whatsappDisplay}</a></li>
             <li>Teléfonos: {COMPANY.phones}</li>
@@ -723,6 +634,11 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       </div>
       <div class="dp-wrap dp-footer__bottom">
         <span>&copy; 2026 {COMPANY.legal}. Todos los derechos reservados.</span>
+        <nav class="dp-footer__legal" aria-label="Información legal">
+          <a href="#privacidad" id="privacidad">Política de privacidad</a>
+          <a href="#terminos">Términos y condiciones</a>
+          <a href="#despacho">Despacho y retiro</a>
+        </nav>
         <span>Propuesta Visual #1 · darwincd.com</span>
       </div>
     </footer>
@@ -785,27 +701,57 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
           megaToggle.setAttribute('aria-expanded', 'false');
         };
 
+        const megaCols = megaPanel?.querySelector('.dp-mega__cols');
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const megaMobile = window.matchMedia('(max-width: 860px)');
+
+        const showPane = (key) => {
+          megaCatBtns.forEach((b) => {
+            const on = b.getAttribute('data-mega-cat') === key;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-expanded', String(on));
+          });
+          megaPanes.forEach((p) => {
+            p.hidden = p.getAttribute('data-mega-pane') !== key;
+          });
+        };
+        // Mobile: each pane lives inside its category <li> (accordion); desktop: in the right column.
+        const placePanes = () => {
+          megaPanes.forEach((p) => {
+            const key = p.getAttribute('data-mega-pane');
+            const li = megaPanel?.querySelector(`[data-mega-cat="${key}"]`)?.parentElement;
+            if (megaMobile.matches) li?.appendChild(p);
+            else megaCols?.appendChild(p);
+          });
+          showPane(megaMobile.matches ? null : megaCatBtns[0]?.getAttribute('data-mega-cat'));
+        };
+        placePanes();
+        megaMobile.addEventListener('change', placePanes);
+
         megaToggle?.addEventListener('click', (e) => {
           e.stopPropagation();
           if (megaPanel?.hidden) openMega();
           else closeMega();
         });
-        megaToggle?.addEventListener('mouseenter', openMega);
-        megaRoot?.addEventListener('mouseleave', closeMega);
+        megaToggle?.addEventListener('mouseenter', () => {
+          if (canHover.matches) openMega();
+        });
+        megaRoot?.addEventListener('mouseleave', () => {
+          if (canHover.matches) closeMega();
+        });
         document.addEventListener('click', (e) => {
           if (megaRoot && !megaRoot.contains(e.target)) closeMega();
         });
 
         megaCatBtns.forEach((btn) => {
-          const activate = () => {
-            const key = btn.getAttribute('data-mega-cat');
-            megaCatBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-            megaPanes.forEach((p) => {
-              p.hidden = p.getAttribute('data-mega-pane') !== key;
-            });
-          };
-          btn.addEventListener('mouseenter', activate);
-          btn.addEventListener('click', activate);
+          const key = btn.getAttribute('data-mega-cat');
+          btn.addEventListener('mouseenter', () => {
+            if (canHover.matches && !megaMobile.matches) showPane(key);
+          });
+          btn.addEventListener('click', () => {
+            if (megaMobile.matches && btn.classList.contains('is-active')) showPane(null);
+            else showPane(key);
+          });
         });
 
         megaPanel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMega));
@@ -843,17 +789,33 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
 
     <style>
       :root {
-        --green: #33714a;
-        --green-hover: #285b3b;
-        --dark-top: #141816;
+        --green: #009e40;
+        --green-hover: #008737;
+        --green-deep: #32714e;
+        --graphite: #141816;
+        --green-ui: #00843a;
+        --green-ui-hover: #006f31;
         --accent: #f5c533;
-        --accent-hover: #e5b320;
-        --lime: #a9c835;
+        --accent-hover: #e8b71f;
+        --lime: #aac935;
         --yellow: #f5c533;
         --ink: #161a18;
         --muted: #5c6660;
         --border: #e5e7eb;
-        --soft: #f5f5f5;
+        --soft: #f5f6f5;
+        --est-submit-bg: #f5c533;
+        --est-submit-fg: #141816;
+      }
+      .dp-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
       * {
         box-sizing: border-box;
@@ -880,10 +842,11 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
 
       /* 1. Utility Bar (Dark Neutral like Empire Depot) */
       .dp-util {
-        background: var(--dark-top);
-        color: #d1d5db;
+        background: var(--soft);
+        color: #374151;
         font-size: 12px;
-        padding: 8px 0;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border);
       }
       .dp-util__row {
         display: flex;
@@ -900,26 +863,26 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         flex-wrap: wrap;
       }
       .dp-util a {
-        color: #e5e7eb;
+        color: #374151;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
       }
       .dp-util a:hover {
-        color: var(--accent);
+        color: var(--green);
       }
       .dp-util__bcv {
-        color: var(--accent);
+        font-weight: 700;
+        color: var(--green-deep);
       }
 
-      /* 2. Main Depot Header (#33714a) — Sticky on scroll */
       .dp-header {
         position: sticky;
         top: 0;
         z-index: 800;
-        background: var(--green);
-        color: #fff;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
       }
       .dp-header__top {
         display: grid;
@@ -941,7 +904,7 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         border-radius: 4px;
         overflow: hidden;
         background: #fff;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+        border: 2px solid var(--green-ui);
       }
       .dp-search select {
         border: 0;
@@ -984,40 +947,52 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         gap: 8px;
         font-size: 12px;
         line-height: 1.25;
+        color: var(--ink);
+        text-decoration: none;
       }
-      .dp-trust-mini__star {
-        font-size: 20px;
-        color: var(--yellow);
+      .dp-trust-mini__icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #e6f6ec;
+        color: var(--green);
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
       .dp-trust-mini strong {
         display: block;
         font-size: 12.5px;
       }
       .dp-trust-mini span {
-        color: #d7e7dd;
+        color: var(--muted);
       }
       .dp-cart-trigger {
         position: relative;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: var(--green-ui);
+        border: 0;
         color: #fff;
         border-radius: 6px;
-        width: 48px;
         height: 44px;
+        padding: 0 16px;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
+        gap: 8px;
         cursor: pointer;
+        font-family: 'Archivo', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
       }
       .dp-cart-trigger:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: var(--green-ui-hover);
       }
       .dp-cart-badge {
         position: absolute;
-        top: -6px;
-        right: -6px;
+        top: -7px;
+        right: -7px;
         background: var(--yellow);
-        color: #16260b;
+        color: var(--graphite);
         font-size: 11px;
         font-weight: 800;
         min-width: 20px;
@@ -1032,9 +1007,9 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       /* Secondary White Nav Row + Depot Mega Menu */
       .dp-nav {
         position: relative;
-        background: #fff;
-        color: var(--ink);
-        border-bottom: 1px solid var(--border);
+        background: var(--green-ui);
+        color: #fff;
+        border-bottom: 3px solid var(--lime);
       }
       .dp-nav__row {
         display: flex;
@@ -1050,7 +1025,7 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       }
       .dp-nav a,
       .dp-mega-trigger {
-        color: #1f2937;
+        color: #f3f4f3;
         text-decoration: none;
         font-family: 'Archivo', sans-serif;
         font-size: 12.5px;
@@ -1067,7 +1042,11 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       .dp-nav a:hover,
       .dp-mega-trigger:hover,
       .dp-mega-trigger[aria-expanded='true'] {
-        color: var(--green);
+        color: var(--yellow);
+      }
+      .dp-mega a,
+      .dp-mega a:hover {
+        color: #374151;
       }
       .dp-mega {
         position: absolute;
@@ -1138,6 +1117,68 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         color: var(--green);
         text-decoration: underline;
       }
+      @media (max-width: 860px) {
+        .dp-mega {
+          max-height: calc(100vh - 170px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+        .dp-mega__grid {
+          display: block;
+          min-height: 0;
+          padding: 0;
+        }
+        .dp-mega__cols {
+          display: none;
+        }
+        .dp-mega__cats {
+          border-right: 0;
+          padding: 0;
+        }
+        .dp-mega__cats > li {
+          border-bottom: 1px solid var(--border);
+        }
+        .dp-mega__cats > li:last-child {
+          border-bottom: 0;
+        }
+        .dp-mega__cats button {
+          padding: 15px 16px;
+          font-size: 15px;
+        }
+        .dp-mega__cats button.is-active {
+          background: #eef7f1;
+        }
+        .dp-mega__cats button span {
+          font-size: 18px;
+          transition: transform 0.2s ease;
+        }
+        .dp-mega__cats button.is-active span {
+          transform: rotate(90deg);
+        }
+        .dp-mega__cats .dp-mega__pane {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          padding: 2px 16px 10px 28px;
+          background: #f8f9f8;
+        }
+        .dp-mega__cats .dp-mega__pane[hidden] {
+          display: none;
+        }
+        .dp-mega__col {
+          gap: 0;
+        }
+        .dp-nav .dp-mega__col a {
+          display: block;
+          white-space: normal;
+          padding: 12px 0;
+          font-size: 14.5px;
+          border-bottom: 1px solid #e8ebe9;
+        }
+        .dp-mega__col:last-child a:last-child {
+          border-bottom: 0;
+        }
+      }
 
       /* Buttons */
       .dp-btn {
@@ -1189,98 +1230,220 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         color: var(--green);
       }
 
-      /* 3. Full-Bleed Depot Hero Slideshow */
+      /* Catalog hero: promo slider + quick access */
       .dp-hero {
-        position: relative;
-        overflow: hidden;
-        background: #1b2820;
+        background: var(--soft);
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
       }
-      .dp-hero__track {
+      .dp-hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .dp-promo-slider {
         position: relative;
-        height: clamp(500px, 64vh, 620px);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        min-height: 380px;
       }
       .dp-slide {
         position: absolute;
         inset: 0;
-        background-size: cover;
-        background-position: center;
-        display: flex;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
         align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: #fff;
+        gap: 12px;
+        padding: 28px 56px 40px 44px;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.45s ease;
+        transition: opacity 0.4s ease;
+        background: linear-gradient(110deg, #ffffff 0%, #ffffff 52%, #fff6d6 52%, #ffe99a 100%);
       }
       .dp-slide.is-active {
         opacity: 1;
         pointer-events: auto;
       }
-      .dp-slide__inner {
-        max-width: 760px;
+      .dp-slide__kicker {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 8px;
       }
-      .dp-slide h1 {
-        font-size: clamp(30px, 4.2vw, 46px);
+      .dp-slide h2 {
+        font-size: clamp(24px, 2.6vw, 34px);
         font-weight: 800;
         line-height: 1.12;
-        margin: 0 0 14px;
+        margin: 0 0 10px;
       }
       .dp-slide p {
-        font-size: 16.5px;
-        line-height: 1.55;
-        color: #edf2ee;
-        margin: 0 0 26px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #4b5563;
+        margin: 0 0 16px;
+        max-width: 420px;
+      }
+      .dp-slide__price {
+        margin-bottom: 18px;
+      }
+      .dp-slide__price strong {
+        display: block;
+        font-family: 'Archivo', sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .dp-slide__price span {
+        font-size: 13px;
+        color: var(--muted);
       }
       .dp-slide__ctas {
         display: flex;
-        gap: 12px;
-        justify-content: center;
+        gap: 10px;
         flex-wrap: wrap;
+      }
+      .dp-slide__img {
+        height: 100%;
+        max-height: 290px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dp-slide__img img {
+        max-height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.18));
       }
       .dp-hero__arrow {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
-        border: 0;
-        background: rgba(0, 0, 0, 0.38);
-        color: #fff;
-        font-size: 16px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--ink);
+        font-size: 13px;
         cursor: pointer;
         z-index: 4;
       }
       .dp-hero__arrow:hover {
-        background: var(--green);
+        background: var(--green-ui);
+        color: #fff;
       }
       .dp-hero__arrow--prev {
-        left: 18px;
+        left: 8px;
       }
       .dp-hero__arrow--next {
-        right: 18px;
+        right: 8px;
       }
       .dp-hero__dots {
         position: absolute;
-        left: 50%;
-        bottom: 18px;
-        transform: translateX(-50%);
+        left: 44px;
+        bottom: 14px;
         display: flex;
-        gap: 8px;
+        gap: 6px;
         z-index: 4;
       }
       .dp-hero__dots button {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
+        width: 22px;
+        height: 4px;
+        border-radius: 2px;
         border: 0;
-        background: rgba(255, 255, 255, 0.45);
+        background: #d1d5db;
         cursor: pointer;
         padding: 0;
       }
       .dp-hero__dots button.is-active {
+        background: var(--green);
+      }
+      .dp-quick {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 16px;
+      }
+      .dp-quick__tile {
+        border-radius: 4px;
+        padding: 18px;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .dp-quick__tile strong {
+        font-family: 'Archivo', sans-serif;
+        font-size: 17px;
+        line-height: 1.2;
+      }
+      .dp-quick__tile--calc {
         background: #fff;
+        border: 1px solid var(--border);
+        color: var(--ink);
+      }
+      .dp-quick__tile--bulk {
+        background: var(--green-deep);
+        color: #e5e7eb;
+      }
+      .dp-quick__tile--bulk strong {
+        color: #fff;
+      }
+      .dp-quick__kicker {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      .dp-quick__tile--bulk .dp-quick__kicker {
+        color: var(--lime);
+      }
+      .dp-quick__link {
+        margin-top: auto;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .dp-quick__tile--bulk .dp-quick__link {
+        color: var(--yellow);
+      }
+      .dp-assist {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+      }
+      .dp-assist__row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .dp-assist a {
+        padding: 14px 18px;
+        text-decoration: none;
+        color: var(--ink);
+        border-left: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .dp-assist a:first-child {
+        border-left: 0;
+      }
+      .dp-assist strong {
+        font-size: 14px;
+        color: var(--green-deep);
+      }
+      .dp-assist span {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .dp-assist a:hover strong {
+        color: var(--green);
       }
 
       /* Sections */
@@ -1447,8 +1610,8 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
       }
       .dp-card__add {
         width: 100%;
-        background: var(--green);
-        color: #fff;
+        background: var(--accent);
+        color: var(--graphite);
         border: 0;
         border-radius: 4px;
         padding: 11px 12px;
@@ -1460,107 +1623,12 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         transition: background 0.15s, transform 0.1s;
       }
       .dp-card__add:hover {
-        background: var(--green-hover);
+        background: var(--accent-hover);
       }
       .dp-card__add:active {
         transform: scale(0.98);
       }
 
-      /* 5. Asymmetric 1 + 2 Promo Mosaic */
-      .dp-mosaic {
-        display: grid;
-        grid-template-columns: 1.55fr 1fr;
-        gap: 18px;
-      }
-      .dp-mosaic__big,
-      .dp-mosaic__small {
-        background-size: cover;
-        background-position: center;
-        border-radius: 4px;
-        color: #fff;
-        display: flex;
-        align-items: flex-end;
-        padding: 28px;
-      }
-      .dp-mosaic__big {
-        min-height: 420px;
-      }
-      .dp-mosaic__stack {
-        display: grid;
-        grid-template-rows: 1fr 1fr;
-        gap: 18px;
-      }
-      .dp-mosaic__small {
-        min-height: 200px;
-        padding: 22px;
-      }
-      .dp-mosaic__big span {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: var(--yellow);
-        margin-bottom: 6px;
-      }
-      .dp-mosaic__small span {
-        display: inline-block;
-        font-size: 10.5px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: var(--yellow);
-        margin-bottom: 5px;
-      }
-      .dp-mosaic h3 {
-        font-size: 22px;
-        margin: 0 0 8px;
-      }
-      .dp-mosaic__small h3 {
-        font-size: 19px;
-      }
-      .dp-mosaic p {
-        margin: 0 0 16px;
-        font-size: 14px;
-        color: #e5ece8;
-        max-width: 420px;
-      }
-
-      /* 7. Depot Popular Grid (2-col editorial card + 6 products) */
-      .dp-popular {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px;
-      }
-      .dp-popular__hero {
-        grid-column: span 2;
-        background-size: cover;
-        background-position: center;
-        border-radius: 4px;
-        color: #fff;
-        padding: 32px;
-        display: flex;
-        align-items: flex-end;
-        min-height: 360px;
-      }
-      .dp-popular__hero span {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: var(--yellow);
-        margin-bottom: 6px;
-      }
-      .dp-popular__hero h3 {
-        font-size: 26px;
-        line-height: 1.2;
-        margin: 0 0 10px;
-      }
-      .dp-popular__hero p {
-        font-size: 14.5px;
-        color: #e5ece8;
-        margin: 0 0 18px;
-        max-width: 460px;
-        line-height: 1.55;
-      }
       .dp-card__badge--pop {
         background: #234f33;
       }
@@ -1749,10 +1817,37 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         font-size: 14px;
         font-family: inherit;
       }
-      .dp-calc__row3 {
+      .dp-calc__dims > span,
+      .dp-calc__check span {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+      .dp-calc__dims div {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px;
+        align-items: center;
+      }
+      .dp-calc__dims input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+      .dp-calc__check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dp-calc__check input {
+        width: auto !important;
+      }
+      .dp-calc__check span {
+        margin: 0;
       }
       .dp-calc__result {
         display: flex;
@@ -1887,32 +1982,12 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         filter: grayscale(0%);
         opacity: 1;
       }
-
-      /* 11. Depot Trust Band */
-      .dp-trust {
-        background: var(--soft);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        padding: 40px 0;
-      }
-      .dp-trust__grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-        text-align: center;
-      }
-      .dp-trust svg {
-        margin: 0 auto 10px;
-        color: var(--green);
-      }
-      .dp-trust strong {
-        display: block;
-        font-size: 15px;
-        margin-bottom: 4px;
-      }
-      .dp-trust span {
-        font-size: 13px;
-        color: var(--muted);
+      .dp-brand__word {
+        font-family: 'Archivo', sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: #3f4741;
       }
 
       /* 12. Dark Executive Corporate Footer */
@@ -1978,7 +2053,17 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         font-size: 12px;
         color: #8c9991;
       }
+      .dp-footer__legal {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
 
+      @media (max-width: 1240px) {
+        .dp-hero__grid {
+          grid-template-columns: minmax(0, 1fr) 270px;
+        }
+      }
       @media (max-width: 1040px) {
         .dp-wrap {
           padding: 0 16px;
@@ -1992,7 +2077,7 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         .dp-search {
           grid-column: 1 / -1;
           order: 3;
-          height: 40px;
+          height: 42px;
         }
         .dp-trust-mini {
           display: none;
@@ -2013,16 +2098,32 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
           white-space: nowrap;
           font-size: 12px;
         }
+        .dp-hero {
+          padding: 12px 0;
+        }
+        .dp-hero__grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .dp-quick {
+          grid-template-rows: none;
+          grid-template-columns: 1fr 1fr;
+        }
+        .dp-assist__row {
+          grid-template-columns: 1fr;
+        }
+        .dp-assist a {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+          padding: 10px 0;
+        }
+        .dp-assist a:first-child {
+          border-top: 0;
+        }
         .dp-grid,
-        .dp-popular,
-        .dp-reels,
-        .dp-trust__grid {
+        .dp-reels {
           grid-template-columns: repeat(2, 1fr);
         }
-        .dp-popular__hero {
-          grid-column: span 2;
-        }
-        .dp-mosaic,
         .dp-spotlight,
         .dp-calc,
         .dp-footer__grid {
@@ -2036,18 +2137,66 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         .dp-logo img {
           height: 26px;
         }
-        .dp-hero__track {
-          height: 360px;
+        .dp-cart-trigger {
+          padding: 0 12px;
         }
-        .dp-slide h1 {
-          font-size: 26px;
+        .dp-cart-trigger__label {
+          display: none;
+        }
+        .dp-promo-slider {
+          min-height: 250px;
+        }
+        .dp-slide {
+          grid-template-columns: 1.3fr 0.7fr;
+          padding: 16px 14px 28px 16px;
+          gap: 6px;
+          background: linear-gradient(110deg, #ffffff 0%, #ffffff 58%, #fff6d6 58%, #ffe99a 100%);
+        }
+        .dp-slide h2 {
+          font-size: 19px;
+          margin-bottom: 6px;
         }
         .dp-slide p {
-          font-size: 13.5px;
-          margin-bottom: 18px;
+          display: none;
+        }
+        .dp-slide__price {
+          margin-bottom: 12px;
+        }
+        .dp-slide__price strong {
+          font-size: 24px;
+        }
+        .dp-slide__price span {
+          font-size: 11.5px;
+        }
+        .dp-slide__ctas .dp-btn {
+          padding: 9px 12px;
+          font-size: 12.5px;
+        }
+        .dp-slide__ctas .dp-btn--outline {
+          display: none;
+        }
+        .dp-slide__img {
+          max-height: 170px;
+        }
+        .dp-hero__dots {
+          left: 16px;
+          bottom: 10px;
         }
         .dp-hero__arrow {
           display: none;
+        }
+        .dp-quick {
+          gap: 10px;
+        }
+        .dp-quick__tile {
+          padding: 12px;
+          font-size: 12px;
+        }
+        .dp-quick__tile > span:not(.dp-quick__kicker):not(.dp-quick__link) {
+          display: none;
+        }
+        .dp-quick__tile strong {
+          font-size: 14.5px;
         }
         .dp-sec {
           padding: 36px 0;
@@ -2056,15 +2205,9 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
           font-size: 20px;
           margin-bottom: 20px;
         }
-        .dp-grid,
-        .dp-popular {
+        .dp-grid {
           grid-template-columns: repeat(2, 1fr);
           gap: 10px;
-        }
-        .dp-popular__hero {
-          grid-column: span 2;
-          min-height: 240px;
-          padding: 20px;
         }
         .dp-card__img {
           padding: 12px;
@@ -2082,14 +2225,6 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
           padding: 8px 6px;
           font-size: 12px;
         }
-        .dp-mosaic__big {
-          min-height: 260px;
-          padding: 20px;
-        }
-        .dp-mosaic__small {
-          min-height: 170px;
-          padding: 18px;
-        }
         .dp-spotlight {
           padding: 20px;
         }
@@ -2100,16 +2235,12 @@ const featured = DEMO_PRODUCTS[0]; // SikaFill 5 Blanco
         .dp-calc {
           padding: 18px;
         }
-        .dp-calc__row3 {
-          grid-template-columns: 1fr;
-        }
         .dp-calc__result {
           flex-direction: column;
           text-align: center;
         }
         .dp-reels,
-        .dp-brands,
-        .dp-trust__grid {
+        .dp-brands {
           grid-template-columns: repeat(2, 1fr);
           gap: 10px;
         }

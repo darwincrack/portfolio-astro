@@ -31,7 +31,26 @@ export interface DemoProduct {
 
 export interface BrandLogo {
   name: string;
-  logoUrl: string;
+  logoUrl?: string;
+}
+
+export interface PromoItem {
+  sku: string;
+  name: string;
+  priceUsd: number;
+  qty: number;
+}
+
+export interface DemoPromo {
+  id: string;
+  kicker: string;
+  title: string;
+  priceLabel: string;
+  validUntil: string;
+  format: 'imagen' | 'video';
+  theme: 'yellow' | 'dark' | 'green' | 'white';
+  imageUrls: string[];
+  items: PromoItem[];
 }
 
 export interface CalcProduct {
@@ -55,6 +74,7 @@ export interface DemoReel {
 }
 
 export const BCV_RATE = 928.54;
+export const BCV_DATE = '30/11/2026';
 
 export const COMPANY = {
   name: 'Estruktura 1242',
@@ -75,6 +95,10 @@ export const COMPANY = {
 };
 
 export const BRAND_LOGOS: BrandLogo[] = [
+  { name: 'Sika' },
+  { name: 'Mapei' },
+  { name: 'Bituplast' },
+  { name: 'Manpica' },
   {
     name: '3M',
     logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/3m-300x150-1-1-qdfpnpghflju5b1af9k36m9onkyr9i2jzvjy6t0zj0.jpg',
@@ -98,22 +122,6 @@ export const BRAND_LOGOS: BrandLogo[] = [
   {
     name: 'CISA',
     logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/cisa-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
-  },
-  {
-    name: 'Dremel',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/dremel-300x150-1-1-qdfpnpghflju5b1af9k36m9onkyr9i2jzvjy6t0zj0.jpg',
-  },
-  {
-    name: 'Pega-Sold',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/Pega-sold-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
-  },
-  {
-    name: 'Sanifer',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/sanifer-300x150-1-1-qdfpnpghflju5b1af9k36m9onkyr9i2jzvjy6t0zj0.jpg',
-  },
-  {
-    name: 'Pickens',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/Pickens-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
   },
 ];
 
@@ -271,9 +279,9 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     ],
   },
   {
-    id: 'asfalto-plastico-bituplast',
+    id: 'asfalto-liquido-bituplast',
     sku: 'BIT-ASP-4GL',
-    name: 'Asfalto Plástico Bituplast',
+    name: 'Asfalto Líquido Bituplast',
     brand: 'Bituplast',
     category: 'Impermeabilización',
     unit: 'Cuñete 4 GL / Galón',
@@ -282,7 +290,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
     productUrl: 'https://estruktura1242.net/producto/asfalto-liquido-4-gl-bituplast/',
     description:
-      'Compuesto asfáltico de consistencia plástica para imprimación, sellado de juntas, solapes de mantos asfálticos y reparación de filtraciones en cubiertas.',
+      'Asfalto líquido de secado rápido para imprimación de superficies, sellado de juntas, solapes de mantos asfálticos y reparación de filtraciones en cubiertas.',
     specs: [
       { label: 'Marca', value: 'Bituplast' },
       { label: 'Presentaciones', value: 'Cuñete 4 GL y Galón 1 GL' },
@@ -446,7 +454,7 @@ export const CALC_PRODUCTS: CalcProduct[] = [
   },
   {
     id: 'calc-asfalto',
-    name: 'Asfalto Plástico Bituplast (Cuñete 4 GL)',
+    name: 'Asfalto Líquido Bituplast (Cuñete 4 GL)',
     brand: 'Bituplast',
     sku: 'BIT-ASP-4GL',
     unitLabel: 'cuñetes',
@@ -499,16 +507,77 @@ export const DEMO_REELS: DemoReel[] = [
   },
 ];
 
+export const PROMOS: DemoPromo[] = [
+  {
+    id: 'promo-techo-seco',
+    kicker: 'Combo techo seco',
+    title: 'SikaFill 5 + Asfalto Líquido Bituplast',
+    priceLabel: '$266,03',
+    validUntil: '07/12/2026',
+    format: 'imagen',
+    theme: 'yellow',
+    imageUrls: [
+      'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
+      'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
+    ],
+    items: [
+      { sku: 'SIK-F5-4GL', name: 'Pintura Impermeabilizante SikaFill 5 Blanco (4 GL)', priceUsd: 220.29, qty: 1 },
+      { sku: 'BIT-ASP-4GL', name: 'Asfalto Líquido Bituplast (Cuñete 4 GL)', priceUsd: 45.74, qty: 1 },
+    ],
+  },
+  {
+    id: 'promo-acril-video',
+    kicker: 'Llegó a tienda',
+    title: 'Sika Acril Techo Hogar 3 Blanco',
+    priceLabel: '$125,00',
+    validUntil: '10/12/2026',
+    format: 'video',
+    theme: 'dark',
+    imageUrls: ['https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-ACRIL-TECHO-3-300x300.png'],
+    items: [
+      { sku: 'SIK-AT3-4GL', name: 'Pintura Impermeabilizante Sika Acril Techo Hogar 3 Blanco (4 GL)', priceUsd: 125, qty: 1 },
+    ],
+  },
+  {
+    id: 'promo-asfalto-galon',
+    kicker: 'Oferta de la semana',
+    title: 'Asfalto Líquido Bituplast en galón',
+    priceLabel: 'Desde $16,35',
+    validUntil: '07/12/2026',
+    format: 'imagen',
+    theme: 'green',
+    imageUrls: ['https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-galon-300x300.png'],
+    items: [{ sku: 'BIT-ASP-1GL', name: 'Asfalto Líquido Bituplast (Galón 1 GL)', priceUsd: 16.35, qty: 1 }],
+  },
+  {
+    id: 'promo-tanques-volumen',
+    kicker: 'Constructoras y condominios',
+    title: "Tanques Q'Tanque con precio por volumen",
+    priceLabel: 'Desde $156,00',
+    validUntil: '14/12/2026',
+    format: 'imagen',
+    theme: 'white',
+    imageUrls: [
+      'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-DE-AGUA-CILINDRICO-1000-LTS-AZUL-300x300.png',
+    ],
+    items: [{ sku: 'TNQ-CIL-1000', name: "Tanque de Agua Q'Tanque (Cilíndrico 1000 L)", priceUsd: 156, qty: 1 }],
+  },
+];
+
+export function promoTotal(promo: DemoPromo): number {
+  return promo.items.reduce((acc, it) => acc + it.priceUsd * it.qty, 0);
+}
+
+const MONEY = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+
 export function formatBs(usd: number): string {
-  return (usd * BCV_RATE).toLocaleString('es-VE', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  return (usd * BCV_RATE).toLocaleString('es-VE', MONEY);
 }
 
 export function formatUsd(usd: number): string {
-  return usd.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  return usd.toLocaleString('es-VE', MONEY);
+}
+
+export function formatRate(): string {
+  return BCV_RATE.toLocaleString('es-VE', MONEY);
 }

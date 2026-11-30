@@ -1,0 +1,233 @@
+---
+import { PROMOS, formatBs, promoTotal } from '../../data/estruktura-demo';
+
+interface Props {
+  variant: 1 | 2;
+}
+const { variant } = Astro.props;
+---
+
+<div class={`est-promos est-promos--p${variant}`}>
+  <div class="est-promos__track">
+    {
+      PROMOS.map((promo) => {
+        const payload = JSON.stringify(
+          promo.items.map((it, i) => ({ ...it, img: promo.imageUrls[i] || promo.imageUrls[0] }))
+        );
+        const total = promoTotal(promo);
+        return (
+          <article class={`est-promo est-promo--${promo.theme}`}>
+            <div class="est-promo__piece">
+              <span class="est-promo__format">{promo.format === 'video' ? '▶ Video 0:24' : 'Post 4:5'}</span>
+              <span class="est-promo__kicker">{promo.kicker}</span>
+              <h3>{promo.title}</h3>
+              <div class={`est-promo__imgs est-promo__imgs--${promo.imageUrls.length}`}>
+                {promo.imageUrls.map((src) => (
+                  <img src={src} alt="" loading="lazy" />
+                ))}
+              </div>
+              {promo.format === 'video' && <span class="est-promo__play" aria-hidden="true">▶</span>}
+              <div class="est-promo__price">
+                <strong>{promo.priceLabel}</strong>
+                <span>+ IVA · Bs. {formatBs(total)}</span>
+              </div>
+            </div>
+            <div class="est-promo__foot">
+              <span>Vigente hasta {promo.validUntil}</span>
+              <button type="button" class="est-promo__cta" data-add-promo={payload}>
+                Cotizar esta promo
+              </button>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</div>
+
+<style>
+  .est-promos {
+    --promo-yellow: #f5c533;
+    --promo-dark: #141816;
+    --promo-green: #009e40;
+    --promo-radius: 6px;
+    --promo-cta-bg: #f5c533;
+    --promo-cta-fg: #141816;
+    --promo-cta-radius: 4px;
+  }
+  .est-promos--p2 {
+    --promo-yellow: #ffd000;
+    --promo-dark: #111315;
+    --promo-radius: 16px;
+    --promo-cta-bg: #111315;
+    --promo-cta-fg: #ffd000;
+    --promo-cta-radius: 999px;
+  }
+  .est-promos__track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .est-promo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .est-promo__piece {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--promo-radius);
+    overflow: hidden;
+    padding: 20px 18px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .est-promo--yellow .est-promo__piece {
+    background: var(--promo-yellow);
+    color: var(--promo-dark);
+  }
+  .est-promo--dark .est-promo__piece {
+    background: var(--promo-dark);
+    color: #fff;
+  }
+  .est-promo--green .est-promo__piece {
+    background: var(--promo-green);
+    color: #fff;
+  }
+  .est-promo--white .est-promo__piece {
+    background: #fff;
+    color: var(--promo-dark);
+    border: 1px solid #e5e7eb;
+  }
+  .est-promo__format {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+  }
+  .est-promo__kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    padding-right: 72px;
+  }
+  .est-promo--dark .est-promo__kicker {
+    color: var(--promo-yellow);
+    opacity: 1;
+  }
+  .est-promo h3 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.15;
+    font-weight: 800;
+  }
+  .est-promo__imgs {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .est-promo__imgs img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
+  }
+  .est-promo__imgs--2 img {
+    max-width: 50%;
+  }
+  .est-promo__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--promo-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+  .est-promo__price strong {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--promo-dark);
+    color: var(--promo-yellow);
+  }
+  .est-promo--dark .est-promo__price strong {
+    background: var(--promo-yellow);
+    color: var(--promo-dark);
+  }
+  .est-promo__price span {
+    display: block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    opacity: 0.85;
+  }
+  .est-promo__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .est-promo__foot > span {
+    font-size: 12px;
+    color: #4b5563;
+  }
+  .est-promo__cta {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 11px 12px;
+    border-radius: var(--promo-cta-radius);
+    background: var(--promo-cta-bg);
+    color: var(--promo-cta-fg);
+  }
+  .est-promo__cta:hover {
+    filter: brightness(0.95);
+  }
+  @media (max-width: 1040px) {
+    .est-promos__track {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 580px) {
+    .est-promos__track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 12px;
+      margin: 0 -16px;
+      padding: 0 16px 4px;
+    }
+    .est-promos__track::-webkit-scrollbar {
+      display: none;
+    }
+    .est-promo {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+    }
+  }
+</style>

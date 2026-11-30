@@ -1,6 +1,6 @@
 ---
 import EstrukturaSwitcher from '../../../components/propuestas/EstrukturaSwitcher.astro';
-import { BCV_RATE, COMPANY, DEMO_PRODUCTS } from '../../../data/estruktura-demo';
+import { BCV_DATE, BCV_RATE, COMPANY, DEMO_PRODUCTS, formatRate } from '../../../data/estruktura-demo';
 
 const imgMap = Object.fromEntries(
   DEMO_PRODUCTS.flatMap((p) => {
@@ -21,7 +21,7 @@ const imgMap = Object.fromEntries(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Carrito de Cotización — Estruktura 1242</title>
+    <title>Mi cotización — Estruktura 1242</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,48 +32,61 @@ const imgMap = Object.fromEntries(
   <body>
     <EstrukturaSwitcher active={2} />
 
-    <!-- Sticky Yellow + Black Header -->
     <header class="dk-header">
       <div class="dk-header__main">
         <div class="dk-wrap dk-header__row">
           <a href="/propuestas/estruktura/2" class="dk-logo" aria-label="Estruktura 1242">
-            <img src="/propuestas/estruktura/logo-color.png" alt="Estruktura 1242" width="184" height="32" />
+            <img src="/propuestas/estruktura/logo-color.png" alt="Estruktura 1242" width="172" height="30" />
           </a>
 
-          <nav class="dk-top-links">
-            <a href="/propuestas/estruktura/2">Inicio</a>
-            <a href="/propuestas/estruktura/2#catalogo">Productos</a>
-            <a href="/propuestas/estruktura/2#promociones">Promociones</a>
-            <a href="/propuestas/estruktura/2#calculadora">Calculadora</a>
-          </nav>
+          <form class="dk-search" action="/propuestas/estruktura/2" method="get" role="search">
+            <input type="search" name="q" placeholder="Busca tu producto (Sika, Bituplast, tanques, termofusión...)" aria-label="Buscar productos" />
+            <button type="submit" class="dk-search__btn" aria-label="Buscar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+            </button>
+          </form>
 
-          <a href="/propuestas/estruktura/carrito" class="dk-cart-btn" aria-label="Carrito de cotización">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <a href="/propuestas/estruktura/carrito" class="dk-cart-btn" aria-label="Mi cotización" aria-current="page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="8" cy="21" r="1"></circle>
               <circle cx="19" cy="21" r="1"></circle>
               <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
             </svg>
+            <span class="dk-cart-btn__label">Mi cotización</span>
             <span class="dk-cart-badge" data-page-count>0</span>
           </a>
         </div>
       </div>
+      <nav class="dk-subnav" aria-label="Principal">
+        <div class="dk-wrap dk-subnav__row">
+          <a href="/propuestas/estruktura/2#catalogo">Productos</a>
+          <a href="/propuestas/estruktura/2#promociones">Promociones</a>
+          <a href="/propuestas/estruktura/2#populares">Más Populares</a>
+          <a href="/propuestas/estruktura/2#calculadora">Calculadora</a>
+          <a href="/propuestas/estruktura/2#nosotros">Nosotros</a>
+          <a href="/propuestas/estruktura/2#contacto">Contacto</a>
+        </div>
+      </nav>
     </header>
 
     <main class="dk-wrap cart-page">
       <nav class="crumb" aria-label="Ruta">
         <a href="/propuestas/estruktura/2">Inicio</a>
         <span>/</span>
-        <strong>Carrito de Cotización</strong>
+        <strong>Mi cotización</strong>
       </nav>
 
       <div class="cart-head">
-        <h1>Tu Carrito de Cotización</h1>
+        <h1>Mi cotización</h1>
         <a href="/propuestas/estruktura/2#catalogo" class="cart-back">&larr; Seguir explorando productos</a>
       </div>
 
       <!-- Empty State -->
       <div class="cart-empty" data-empty hidden>
-        <h2>Tu carrito de cotización está vacío</h2>
+        <h2>Tu cotización está vacía</h2>
         <p>Agrega los materiales que necesitas para tu obra desde el catálogo o la calculadora de rendimiento.</p>
         <a href="/propuestas/estruktura/2#catalogo" class="btn btn--black">Explorar catálogo &rarr;</a>
       </div>
@@ -98,12 +111,16 @@ const imgMap = Object.fromEntries(
           </div>
           <div class="sum-row sum-row--total">
             <span>Total referencial USD (+ IVA)</span>
-            <strong data-sum-usd>$0.00</strong>
+            <strong data-sum-usd>$0,00</strong>
           </div>
           <div class="sum-row">
             <span>Total referencial Bs</span>
             <strong data-sum-bs>Bs. 0,00</strong>
           </div>
+          <p class="sum-rate">
+            Tasa BCV Bs. {formatRate()} · actualizada {BCV_DATE}. Precios referenciales sujetos a confirmación de
+            disponibilidad.
+          </p>
 
           <form class="cart-form" data-page-form>
             <p class="cart-form__note">
@@ -121,11 +138,11 @@ const imgMap = Object.fromEntries(
               <span>Correo electrónico (opcional)</span>
               <input type="email" name="email" placeholder="nombre@empresa.com" />
             </label>
-            <label>
-              <span>Notas o dirección de despacho (opcional)</span>
-              <textarea name="notes" rows="2" placeholder="Ej. Despacho en Las Mercedes / Cotización al mayor"></textarea>
+            <label class="cart-form__consent">
+              <input type="checkbox" name="consent" required />
+              <span>Acepto que Estruktura 1242 use mis datos para responder esta cotización, según la <a href="/propuestas/estruktura/2#privacidad">política de privacidad</a>.</span>
             </label>
-            <button type="submit" class="btn btn--black btn--full">Solicitar Cotización</button>
+            <button type="submit" class="btn btn--black btn--full">Solicitar cotización</button>
           </form>
 
           <div class="cart-success" data-page-success hidden>
@@ -184,7 +201,7 @@ const imgMap = Object.fromEntries(
         const waBtn = document.querySelector('[data-page-wa]');
 
         const fmtUsd = (n) =>
-          '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          '$' + Number(n).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const fmtBs = (n) =>
           'Bs. ' + (Number(n) * bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -271,12 +288,11 @@ const imgMap = Object.fromEntries(
           e.preventDefault();
           const fd = new FormData(form);
           const name = String(fd.get('name') || 'Cliente');
-          const notes = String(fd.get('notes') || '').trim();
           const num = String(Math.floor(1000 + Math.random() * 9000));
           if (numEl) numEl.textContent = num;
           const totalUsd = items.reduce((a, b) => a + b.priceUsd * b.qty, 0);
           const lines = items.map((it) => `• ${it.qty}x ${it.name} [${it.sku}] (${fmtUsd(it.priceUsd * it.qty)})`).join('\n');
-          const msg = `Hola Estruktura 1242, soy ${name}. Solicito la Cotización #EST-2026-${num}:\n\n${lines}\n\nTotal referencial: ${fmtUsd(totalUsd)} (${fmtBs(totalUsd)})${notes ? `\nNotas: ${notes}` : ''}`;
+          const msg = `Hola Estruktura 1242, soy ${name}. Solicito la Cotización #EST-2026-${num}:\n\n${lines}\n\nTotal referencial: ${fmtUsd(totalUsd)} + IVA (${fmtBs(totalUsd)})`;
           if (waBtn) waBtn.setAttribute('href', `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`);
           form.hidden = true;
           if (successBox) successBox.hidden = false;
@@ -336,32 +352,77 @@ const imgMap = Object.fromEntries(
         padding: 12px 0;
       }
       .dk-header__row {
-        display: flex;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+        gap: 24px;
+      }
+      .dk-logo {
+        display: inline-flex;
+        justify-self: start;
+        background: #fff;
+        padding: 7px 14px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       }
       .dk-logo img {
-        height: 32px;
+        height: 30px;
         width: auto;
       }
-      .dk-top-links {
-        display: flex;
-        gap: 26px;
+      .dk-search {
+        display: grid;
+        grid-template-columns: 1fr 50px;
+        height: 44px;
+        background: #fff;
+        border-radius: 999px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
       }
-      .dk-top-links a {
+      .dk-search input {
+        border: 0;
+        padding: 0 18px;
+        font-family: inherit;
+        font-size: 13.5px;
+        outline: none;
+        min-width: 0;
+      }
+      .dk-search__btn {
+        border: 0;
+        background: var(--black);
+        color: var(--yellow);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dk-subnav {
+        background: var(--yellow-soft);
+        border-top: 1px solid rgba(17, 19, 21, 0.08);
+      }
+      .dk-subnav__row {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        height: 42px;
+        align-items: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .dk-subnav a {
         color: var(--black);
         text-decoration: none;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
+        white-space: nowrap;
       }
-      .dk-top-links a:hover {
+      .dk-subnav a:hover {
         text-decoration: underline;
       }
       .dk-cart-btn {
         position: relative;
-        width: 44px;
         height: 44px;
+        padding: 0 16px;
+        gap: 8px;
         border-radius: 12px;
         background: var(--black);
         color: var(--yellow);
@@ -369,6 +430,8 @@ const imgMap = Object.fromEntries(
         align-items: center;
         justify-content: center;
         text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 700;
       }
       .dk-cart-badge {
         position: absolute;
@@ -582,6 +645,30 @@ const imgMap = Object.fromEntries(
         font-weight: 600;
         margin-bottom: 4px;
       }
+      .sum-rate {
+        margin: 10px 0 0;
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .cart-form__consent {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .cart-form__consent input {
+        width: auto !important;
+        margin-top: 3px;
+        accent-color: var(--black);
+      }
+      .cart-form__consent span {
+        font-weight: 500 !important;
+        line-height: 1.45;
+      }
+      .cart-form__consent a {
+        color: var(--black);
+      }
+      .cart-form select,
       .cart-form input,
       .cart-form textarea {
         width: 100%;
@@ -675,7 +762,20 @@ const imgMap = Object.fromEntries(
         .dk-wrap {
           padding: 0 16px;
         }
-        .dk-top-links {
+        .dk-header__row {
+          grid-template-columns: 1fr auto;
+          gap: 10px;
+        }
+        .dk-search {
+          grid-column: 1 / -1;
+          order: 3;
+          height: 40px;
+        }
+        .dk-subnav__row {
+          justify-content: flex-start;
+          gap: 20px;
+        }
+        .dk-cart-btn__label {
           display: none;
         }
         .cart-layout {
