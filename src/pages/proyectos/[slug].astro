@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { caseStudies } from '../../data/caseStudies';
-import { WHATSAPP_URL } from '../../data/contact';
+import { WHATSAPP_URL, whatsappLink } from '../../data/contact';
 import meridianoImage from '../../images/project5.avif';
 import croplifeImage from '../../images/project16_1.avif';
 import miscaImage from '../../images/project19.avif';
@@ -65,11 +65,17 @@ const isPortrait = image ? image.height > image.width * 0.9 : false;
 const siteUrl = 'https://darwincd.com';
 const pageUrl = `${siteUrl}/proyectos/${study.slug}/`;
 
+const pageTitle = study.metaTitle ?? `${study.title} | Darwin Cedeño`;
+const pageDescription = study.metaDescription ?? study.summary;
+const caseWhatsappUrl = study.whatsappMessage ? whatsappLink(study.whatsappMessage) : WHATSAPP_URL;
+const caseCtaLabel = study.ctaLabel ?? 'Hablemos del tuyo por WhatsApp';
+const whatsappIsPrimary = !study.tryAssistant && !isPlayApp;
+
 const caseSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: study.title,
-  description: study.summary,
+  description: pageDescription,
   url: pageUrl,
   author: {
     '@type': 'Person',
@@ -80,7 +86,7 @@ const caseSchema = {
 };
 ---
 
-<Layout title={`${study.title} | Darwin Cedeño`} description={study.summary}>
+<Layout title={pageTitle} description={pageDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(caseSchema)} />
   <main class="case-page">
     <div class="container">
@@ -101,6 +107,12 @@ const caseSchema = {
       <p class="summary">{study.summary}</p>
       <p class="service-link">
         <a href={study.serviceHref}>{study.serviceLabel}</a>
+        {study.relatedBlog && (
+          <>
+            <span class="service-sep" aria-hidden="true"> · </span>
+            <a href={study.relatedBlog.href}>{study.relatedBlog.label}</a>
+          </>
+        )}
       </p>
 
       {image && (
@@ -155,19 +167,28 @@ const caseSchema = {
         {study.tryAssistant && (
           <button type="button" class="btn-primary btn-try" data-open-chat>Probar el asistente</button>
         )}
+        {whatsappIsPrimary && (
+          <a href={caseWhatsappUrl} class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <Icon name="fab fa-whatsapp me-1" /> {caseCtaLabel}
+          </a>
+        )}
         {study.link && (
           isPlayApp ? (
             <a href={study.link} class="play-badge" target="_blank" rel="noopener noreferrer" aria-label="Descargar en Google Play">
               <img src="/images/badges/google-play-es.png" alt="Disponible en Google Play" width="194" height="75" loading="lazy" />
             </a>
           ) : (
-            <a href={study.link} class="btn-primary" target="_blank" rel="noopener noreferrer">Ver el sitio</a>
+            <a href={study.link} class="btn-secondary" target="_blank" rel="noopener noreferrer">Ver el sitio</a>
           )
         )}
         {study.github && (
           <a href={study.github} class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
         )}
-        <a href={WHATSAPP_URL} class="btn-secondary" target="_blank" rel="noopener noreferrer">Hablemos del tuyo por WhatsApp</a>
+        {!whatsappIsPrimary && (
+          <a href={caseWhatsappUrl} class="btn-secondary" target="_blank" rel="noopener noreferrer">
+            <Icon name="fab fa-whatsapp me-1" /> {caseCtaLabel}
+          </a>
+        )}
       </div>
     </div>
   </main>

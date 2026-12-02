@@ -32,7 +32,3 @@ Una web vieja, una tienda, una app, una hoja de cálculo que hoy hace de sistema
 Una frase alcanza: «una persona puede pedir cita desde el celular» o «el equipo cierra un pedido sin salir del sistema». Sin eso, el proyecto se estira porque nadie comparte el mismo final.
 
 Con eso se puede hablar de [webs y sistemas a medida](/servicios/webs-y-sistemas/) sin empezar por la herramienta. Si el encargo encaja mejor en una tienda o en un módulo concreto, se dice en la conversación. No es el punto de partida.
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).

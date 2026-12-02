@@ -38,8 +38,4 @@ Tiene sentido cuando la persona va a usar el servicio como app instalada, no com
 
 Si el uso es entrar, leer y contactar, empieza por la web. Si hay un proceso o unos datos que una plantilla no cubre, es un sistema. Si el uso ocurre dentro de una app instalada, es móvil. A veces son dos de esas cosas a la vez.
 
-Si no está claro, en una consulta de 15 minutos se puede dejar dicho cuál es el encargo y cuál no.
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).
+Si no está claro, en una conversación corta o una llamada de 15 minutos se puede dejar dicho cuál es el encargo y cuál no.

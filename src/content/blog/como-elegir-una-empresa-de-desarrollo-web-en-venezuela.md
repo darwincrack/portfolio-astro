@@ -46,7 +46,7 @@ Antes de contratar, pregunta qué te van a entregar al terminar. La lista comple
 
 ## 5. Con quién vas a hablar
 
-En una empresa grande sueles hablar con un comercial o un gestor, y el trabajo pasa por varias manos. Con un desarrollador independiente hablas con quien escribe el código. Las dos opciones pueden funcionar; lo importante es saber cuál estás eligiendo. Lo comparo en [páginas web y desarrollo de software en Venezuela](/desarrollo-de-software-venezuela/).
+En una empresa grande sueles hablar con un comercial o un gestor, y el trabajo pasa por varias manos. Con un desarrollador independiente hablas con quien escribe el código. Las dos opciones pueden funcionar; lo importante es saber cuál estás eligiendo. Lo comparo en [desarrollo web y software en Venezuela](/desarrollo-de-software-venezuela/).
 
 ## 6. Cómo responde antes de que le pagues
 
@@ -67,7 +67,3 @@ Una web o una app necesita actualizaciones, copias de seguridad y alguien que la
 - ¿Qué pasa cuando el proyecto ya está publicado?
 
 Si quieres, aplícame esta misma lista. Pregúntame lo que necesites antes de decidir: te respondo en menos de 24 horas y te envío un presupuesto por escrito, sin compromiso.
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).

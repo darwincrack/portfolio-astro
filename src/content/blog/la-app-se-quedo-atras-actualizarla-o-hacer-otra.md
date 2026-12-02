@@ -26,7 +26,3 @@ Conviene cuando no hay una app que se pueda tomar de base, o cuando lo que hay y
 Empezar de cero «por si acaso» suele ser el camino largo. Si la app actual se puede poner al día, ese es el encargo.
 
 Los dos trabajos, la app nueva y la que hay que actualizar, están en [aplicaciones móviles](/servicios/aplicaciones-moviles/). Si además tiene que hablar con una web o con un sistema del negocio, se puede hacer junto.
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).

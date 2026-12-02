@@ -2,6 +2,10 @@
 export const prerender = true;
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { whatsappLink } from '../../data/contact';
+
+const CALENDLY_URL = import.meta.env.PUBLIC_CALENDLY_URL || 'https://calendly.com/darwinc-dev/consulta-15-min';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -33,6 +37,7 @@ const relatedPosts = allPosts
 // Construir URL del post
 const siteUrl = 'https://darwincd.com';
 const postUrl = `${siteUrl}/blog/${post.slug}/`;
+const postWhatsappUrl = whatsappLink(`Hola Darwin, leí "${post.data.title}" en tu web y quiero consultarte sobre un proyecto.`);
 const postImage = post.data.image?.url
   ? new URL(post.data.image.url, siteUrl).href
   : `${siteUrl}/og-default.jpg`;
@@ -143,6 +148,22 @@ const breadcrumbSchema = {
                 <Content />
             </div>
         </article>
+
+        <aside class="blog-cta" aria-label="Contacto directo">
+            <h2>¿Tienes un proyecto en mente?</h2>
+            <p>Cuéntame qué necesitas y te respondo en menos de 24 horas, sin compromiso.</p>
+            <div class="blog-cta-actions">
+                <a href={postWhatsappUrl} class="blog-btn-primary" target="_blank" rel="noopener noreferrer">
+                    <Icon name="fab fa-whatsapp me-1" /> Escríbeme por WhatsApp
+                </a>
+                <a href={CALENDLY_URL} class="blog-btn-secondary" target="_blank" rel="noopener noreferrer">
+                    Agendar 15 min
+                </a>
+            </div>
+            <p class="blog-cta-note">
+                Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes <a href="/#contact-section">dejar un mensaje</a>.
+            </p>
+        </aside>
         </div>
 
         {relatedPosts.length > 0 && (
@@ -198,6 +219,58 @@ const breadcrumbSchema = {
         }
         .content {
             line-height: 1.7;
+        }
+
+        .blog-cta {
+            margin-top: 3rem;
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--secondary-bg);
+            background: var(--secondary-bg);
+            text-align: center;
+        }
+        .blog-cta h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .blog-cta p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        .blog-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+        .blog-btn-primary,
+        .blog-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .blog-btn-primary {
+            background: linear-gradient(90deg, var(--gradient-3), var(--gradient-2), var(--gradient-1));
+            color: #f8fafc;
+        }
+        .blog-btn-secondary {
+            border: 1px solid var(--gradient-1);
+            color: inherit;
+        }
+        .blog-cta-note {
+            margin-top: 1rem !important;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+        .blog-cta-note a {
+            color: var(--gradient-1);
+            font-weight: 600;
         }
 
         /* Notas relacionadas: grid 2 filas x 4 columnas */

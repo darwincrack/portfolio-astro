@@ -42,7 +42,3 @@ Una web publicada necesita actualizaciones, copias de seguridad y alguien que co
 Escribí más sobre eso en [qué tener claro antes de pedir una web o un sistema](/blog/que-tener-claro-antes-de-pedir-una-web-o-un-sistema/).
 
 Después de una conversación de 15 minutos te envío un presupuesto por escrito, sin compromiso. Se puede pagar con PayPal, Payoneer, Binance o AirTM, y también en bolívares.
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).

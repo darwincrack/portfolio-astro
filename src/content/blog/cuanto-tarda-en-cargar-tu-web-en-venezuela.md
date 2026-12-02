@@ -44,8 +44,4 @@ Casi siempre son las mismas tres cosas:
 
 Una web lenta no siempre hay que rehacerla. Optimizar las imágenes, aligerar el código y ajustar la caché y el servidor suele bastar. Lo conté con un caso real en [la web carga lenta: qué hacer antes de rehacerla](/blog/la-web-carga-lenta-que-se-puede-hacer-antes-de-rehacerla/). En [Misca Studio](/proyectos/misca-studio/), la nota de Google en celular pasó de unos 40 a unos 80.
 
-Si tu negocio está en la capital, te cuento cómo trabajo en [desarrollo web en Caracas](/desarrollo-web-caracas/). Si estás en otra ciudad, en [páginas web en Venezuela](/desarrollo-de-software-venezuela/).
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-También puedes [escribirme](/#contact-section) y te digo qué está frenando la tuya.
+Si tu negocio está en la capital, te cuento cómo trabajo en [desarrollo web en Caracas](/desarrollo-web-caracas/). Si estás en otra ciudad, en [desarrollo web en Venezuela](/desarrollo-de-software-venezuela/). Escríbeme y te digo qué está frenando la tuya.

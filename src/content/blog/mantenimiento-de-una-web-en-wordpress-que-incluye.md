@@ -37,7 +37,3 @@ Además se cambió el slider de la portada, el vídeo de fondo pasó de unos 24 
 Si tu web tiene formularios, una tienda o cualquier cosa por la que te escriban clientes, sí. Si lleva meses sin que nadie la actualice, conviene una revisión antes que nada.
 
 Después de entregar un proyecto, puedo seguir con el mantenimiento: actualizaciones, copias de seguridad y corrección de fallos. También lo hago con webs que no hice yo. Ver [webs y sistemas a medida](/servicios/webs-y-sistemas/).
-
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
-
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).

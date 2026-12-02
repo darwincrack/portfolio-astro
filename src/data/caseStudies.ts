@@ -1,6 +1,8 @@
 export type CaseStudy = {
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   summary: string;
   problem: string;
   solution: string;
@@ -11,6 +13,9 @@ export type CaseStudy = {
   github: string;
   serviceHref: string;
   serviceLabel: string;
+  whatsappMessage?: string;
+  ctaLabel?: string;
+  relatedBlog?: { href: string; label: string };
   // Muestra un botón que abre el asistente de la web
   tryAssistant?: boolean;
 };
@@ -28,7 +33,12 @@ export const caseStudies: CaseStudy[] = [
     link: "",
     github: "",
     serviceHref: "/servicios/webs-y-sistemas/",
-    serviceLabel: "Ver webs y sistemas a medida"
+    serviceLabel: "Ver webs y sistemas a medida",
+    whatsappMessage: "Hola Darwin, necesito un sistema o app de socios para mi club o negocio.",
+    relatedBlog: {
+      href: "/blog/app-para-socios-de-un-club-pagos-reservas-y-qr/",
+      label: "Leer más sobre este tipo de app"
+    }
   },
   {
     slug: "croplife",
@@ -56,21 +66,34 @@ export const caseStudies: CaseStudy[] = [
     link: "https://miscastudio.com/",
     github: "",
     serviceHref: "/servicios/webs-y-sistemas/",
-    serviceLabel: "Ver webs y sistemas a medida"
+    serviceLabel: "Ver webs y sistemas a medida",
+    whatsappMessage: "Hola Darwin, quiero mejorar la velocidad y conversión de mi web.",
+    relatedBlog: {
+      href: "/blog/la-web-carga-lenta-que-se-puede-hacer-antes-de-rehacerla/",
+      label: "Qué hacer antes de rehacer una web lenta"
+    }
   },
   {
     slug: "pago-movil-woocommerce",
     title: "Pago Móvil para WooCommerce",
-    summary: "Cobrar con Pago Móvil en una tienda WooCommerce.",
-    problem: "Una tienda en Venezuela necesitaba cobrar con Pago Móvil, un método que WooCommerce no trae de serie.",
-    solution: "Plugin a medida para WordPress/WooCommerce, integrado con los principales bancos venezolanos.",
-    result: "El comercio puede recibir el pago por transferencia bancaria móvil desde la propia tienda.",
-    details: "Plugin para WordPress/WooCommerce que implementa Pago Móvil en Venezuela. El comercio recibe el pago por transferencia bancaria móvil, integrado con los principales bancos del país.",
-    tags: ["WordPress", "Plugins", "WooCommerce"],
+    metaTitle: "Pago Móvil para WooCommerce en Venezuela | Darwin Cedeño",
+    metaDescription: "Plugin de Pago Móvil para WooCommerce en Venezuela: cobra por transferencia bancaria móvil en tu tienda WordPress con los principales bancos del país.",
+    summary: "Plugin de Pago Móvil para WooCommerce en Venezuela: cobra por transferencia bancaria móvil desde tu tienda WordPress con los principales bancos del país.",
+    problem: "Una tienda online en Venezuela necesitaba cobrar con Pago Móvil directamente en el checkout, un método que WooCommerce no trae de serie y que los clientes locales usan a diario.",
+    solution: "Plugin a medida para WordPress/WooCommerce integrado con los principales bancos venezolanos, pensado para que el comprador reporte su Pago Móvil sin salir del proceso de compra y el comercio pueda validar cada pedido con orden.",
+    result: "El comercio puede recibir pagos por transferencia bancaria móvil desde la propia tienda, reduciendo los pedidos abandonados y evitando depender solo de capturas sueltas por WhatsApp.",
+    details: "Plugin propio para WordPress y WooCommerce que implementa Pago Móvil en Venezuela. Se integra con los principales bancos del país, funciona junto con precios en dólares o en bolívares con tasa BCV y puede adaptarse al flujo de validación o facturación de cada tienda.",
+    tags: ["WordPress", "Plugins", "WooCommerce", "Pago Móvil", "Venezuela"],
     link: "https://iqsalud.app/tienda/",
     github: "https://github.com/darwincrack/wp-payment-pago-movil",
     serviceHref: "/servicios/webs-y-sistemas/",
-    serviceLabel: "Ver webs y sistemas a medida"
+    serviceLabel: "Ver webs y sistemas a medida",
+    whatsappMessage: "Hola Darwin, quiero cobrar con Pago Móvil en mi tienda WooCommerce.",
+    ctaLabel: "Quiero Pago Móvil en mi tienda",
+    relatedBlog: {
+      href: "/blog/cobrar-con-pago-movil-en-una-tienda-online/",
+      label: "Cómo cobrar con Pago Móvil en una tienda online"
+    }
   },
   {
     slug: "meridiano-net",

@@ -1,32 +1,42 @@
 ---
 title: "Cobrar con Pago Móvil en una tienda online"
 pubDate: 2026-09-29
-description: "Pago Móvil no viene hecho en una tienda WooCommerce. Cómo se agrega ese cobro en Venezuela, como un módulo y no como el único tipo de trabajo."
+updatedDate: 2026-12-02
+description: "Cómo cobrar con Pago Móvil en WooCommerce y WordPress en Venezuela: bancos, tasa BCV, validación de pedidos y cuándo conviene un plugin o un sistema a medida."
 author: "Darwin Cedeño"
 tags:
   - para-contratar
   - webs
+  - venezuela
 image:
   url: "/images/blog/cobrar-con-pago-movil-en-una-tienda-online.jpg"
   alt: "Portada: Cobrar con Pago Móvil, con captura del formulario de Pago Móvil en una tienda WooCommerce"
 ---
 
-En Venezuela mucha gente paga con Pago Móvil. Una tienda armada con WooCommerce no trae ese método. El comercio se queda con un catálogo que no puede cobrar como cobran sus clientes.
+En Venezuela mucha gente paga con Pago Móvil. Una tienda armada con WooCommerce o WordPress no trae ese método de serie, y el comercio termina perdiendo ventas o pidiendo capturas de pantalla sueltas por WhatsApp para cada pedido.
 
-El encargo, en ese caso, no es «hacer otra tienda». Es agregar el cobro que falta.
+El encargo, en ese caso, no es «hacer otra tienda». Es agregar el cobro que falta para que el cliente pague como está acostumbrado y tu equipo pueda conciliar cada pedido sin desorden.
 
-## Qué se construye
+## Qué se construye para cobrar con Pago Móvil en WooCommerce
 
-Un módulo que recibe el pago por transferencia bancaria móvil desde la propia tienda, conectado con los principales bancos del país. El caso está en [Pago Móvil para WooCommerce](/proyectos/pago-movil-woocommerce/).
+Un módulo que suma Pago Móvil directamente al checkout de la tienda, conectado con los principales bancos del país. Puedes ver el caso real y el código publicado en [Pago Móvil para WooCommerce](/proyectos/pago-movil-woocommerce/).
 
-Es un trabajo concreto: la tienda ya existía y le faltaba esa forma de cobrar. WordPress entra porque la tienda estaba hecha ahí, no porque todo proyecto tenga que empezar por ahí.
+En la práctica, eso resuelve tres puntos que suelen dar dolor de cabeza en Venezuela:
 
-## Cuándo no es esto
+- **Pago dentro del checkout:** el cliente ve los datos de Pago Móvil del comercio, hace la transferencia desde su banco y reporta la referencia en el mismo pedido, sin tener que escribir aparte para preguntar a qué número transferir.
+- **Precios en dólares y monto en bolívares con tasa BCV:** si tu catálogo está en dólares, el cliente necesita saber cuánto transferir en bolívares al cambio del día. Eso se puede calcular automáticamente con la tasa BCV para evitar cuentas manuales y errores.
+- **Pedidos ordenados para validar:** cada referencia queda asociada al número de pedido dentro de WooCommerce, en lugar de perderse en un chat con cincuenta mensajes.
 
-Si todavía no hay tienda, o si el negocio necesita usuarios, inventario propio o un proceso que la plataforma no cubre, el encargo es otro. Puede ser una web, un sistema, o las dos cosas. Lo describo en [webs y sistemas a medida](/servicios/webs-y-sistemas/).
+Es un trabajo concreto: si tu tienda ya existe en WordPress, se instala y se adapta a tus bancos y a cómo validas los pagos.
 
-Pago Móvil es una pieza cuando la tienda en Venezuela la necesita. No es el único trabajo que hago.
+## ¿Y si cobras Pago Móvil fuera de una tienda WooCommerce?
 
-[Agendar una consulta de 15 minutos](https://calendly.com/darwinc-dev/consulta-15-min)
+No todo negocio vende con un carrito de compras clásico. En clubes, academias, gimnasios o servicios con cuotas recurrentes, el flujo es distinto: el cliente consulta su saldo, reporta su Pago Móvil y el sistema actualiza su estado.
 
-Trabajo con negocios en Venezuela, Latinoamérica y España. También puedes [escribirme](/#contact-section).
+Por ejemplo, en [la app de socios de un club social](/proyectos/app-socios-club/), los socios ven su saldo convertido automáticamente a la tasa BCV, reportan su Pago Móvil desde el celular y administración los valida desde un panel.
+
+## Cuándo conviene otra solución
+
+Si todavía no tienes tienda, o si tu negocio necesita usuarios, inventario propio, permisos por rol o conexión con un sistema administrativo como Profit, el encargo no es solo un plugin. Puede ser una web, una tienda completa o un sistema a medida. Lo describo en [webs y sistemas a medida](/servicios/webs-y-sistemas/) y en [desarrollo web y software en Venezuela](/desarrollo-de-software-venezuela/).
+
+Pago Móvil es una pieza clave cuando vendes en Venezuela, y conviene integrarlo bien desde el principio para no frenar las ventas.
