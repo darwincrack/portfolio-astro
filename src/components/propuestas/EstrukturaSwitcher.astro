@@ -1,8 +1,15 @@
 ---
 interface Props {
   active: 1 | 2 | 3;
+  yellowHref?: string;
+  darkHref?: string;
 }
-const { active } = Astro.props;
+const {
+  active,
+  yellowHref = '/propuestas/estruktura/2',
+  darkHref = '/propuestas/estruktura/2-negro',
+} = Astro.props;
+const isP2Family = active === 2 || active === 3;
 ---
 
 <div class="est-switcher" role="region" aria-label="Selector de propuestas visuales">
@@ -11,17 +18,37 @@ const { active } = Astro.props;
       <span class="est-switcher__dot">DC</span>
       <span class="est-switcher__label">Propuestas Estruktura 1242</span>
     </a>
-    <nav class="est-switcher__tabs" aria-label="Cambiar propuesta visual">
-      <a href="/propuestas/estruktura/1" class={active === 1 ? 'is-active' : ''}>
-        <strong>1</strong> <span>Catálogo Industrial Pro</span>
-      </a>
-      <a href="/propuestas/estruktura/2" class={active === 2 ? 'is-active' : ''}>
-        <strong>2</strong> <span>Amarillo &amp; Negro</span>
-      </a>
-      <a href="/propuestas/estruktura/3" class={active === 3 ? 'is-active' : ''}>
-        <strong>3</strong> <span>Negro &amp; Amarillo</span>
-      </a>
-    </nav>
+    <div class="est-switcher__center">
+      <nav class="est-switcher__tabs" aria-label="Cambiar propuesta visual">
+        <a href="/propuestas/estruktura/1" class={active === 1 ? 'is-active' : ''}>
+          <strong>1</strong> <span>Catálogo Industrial Pro</span>
+        </a>
+        <a href="/propuestas/estruktura/2" class={isP2Family ? 'is-active' : ''}>
+          <strong>2</strong> <span>Impacto Comercial (Amarillo &amp; Negro)</span>
+        </a>
+      </nav>
+      {isP2Family && (
+        <div class="est-switcher__palette" role="group" aria-label="Variación de color de la Propuesta 2">
+          <span class="est-switcher__palette-lbl">Color:</span>
+          <a
+            href={yellowHref}
+            class={`est-swatch ${active === 2 ? 'is-active' : ''}`}
+            title="Variación Amarillo primario"
+          >
+            <i class="est-swatch__dot est-swatch__dot--yellow" aria-hidden="true"></i>
+            <span>Amarillo</span>
+          </a>
+          <a
+            href={darkHref}
+            class={`est-swatch ${active === 3 ? 'is-active' : ''}`}
+            title="Variación Negro primario"
+          >
+            <i class="est-swatch__dot est-swatch__dot--dark" aria-hidden="true"></i>
+            <span>Negro</span>
+          </a>
+        </div>
+      )}
+    </div>
     <a href="/propuestas/estruktura/" class="est-switcher__back">Ver concepto</a>
   </div>
 </div>
@@ -43,6 +70,12 @@ const { active } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .est-switcher__center {
+    display: inline-flex;
+    align-items: center;
     gap: 10px;
     flex-wrap: wrap;
   }
@@ -95,6 +128,56 @@ const { active } = Astro.props;
     color: #fff;
     font-weight: 600;
   }
+  .est-switcher__palette {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 4px 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .est-switcher__palette-lbl {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-right: 2px;
+  }
+  .est-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .est-swatch:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .est-swatch.is-active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-weight: 600;
+  }
+  .est-swatch__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .est-swatch__dot--yellow {
+    background: #ffd000;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .est-swatch__dot--dark {
+    background: #111315;
+    border: 1.5px solid #ffd000;
+  }
   .est-switcher__back {
     color: #94a3b8;
     text-decoration: none;
@@ -106,12 +189,17 @@ const { active } = Astro.props;
   }
   @media (max-width: 680px) {
     .est-switcher__label,
-    .est-switcher__back {
+    .est-switcher__back,
+    .est-switcher__palette-lbl {
       display: none;
     }
     .est-switcher__tabs a {
-      padding: 5px 12px;
+      padding: 5px 10px;
       font-size: 12px;
+    }
+    .est-swatch {
+      padding: 3px 8px;
+      font-size: 11.5px;
     }
   }
 </style>

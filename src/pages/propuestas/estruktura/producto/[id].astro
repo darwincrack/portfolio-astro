@@ -12,14 +12,14 @@ import {
 
 const { id } = Astro.params;
 const pParam = Astro.url.searchParams.get('p');
-const activeProp: 1 | 2 | 3 = pParam === '3' ? 3 : pParam === '2' ? 2 : 1;
-const isP2 = activeProp === 2;
-const isP3 = activeProp === 3;
-const homeUrl = `/propuestas/estruktura/${activeProp}`;
-const qSuffix = activeProp === 1 ? '' : `?p=${activeProp}`;
+const isP3 = pParam === '2-negro' || pParam === '3';
+const isP2 = pParam === '2';
+const activeProp: 1 | 2 | 3 = isP3 ? 3 : isP2 ? 2 : 1;
+const homeUrl = isP3 ? '/propuestas/estruktura/2-negro' : isP2 ? '/propuestas/estruktura/2' : '/propuestas/estruktura/1';
+const qSuffix = isP3 ? '?p=2-negro' : isP2 ? '?p=2' : '';
 const logoSrc = isP3 ? '/propuestas/estruktura/logo-white.png' : '/propuestas/estruktura/logo-color.png';
 const cartPageUrl = isP3
-  ? '/propuestas/estruktura/carrito?p=3'
+  ? '/propuestas/estruktura/carrito?color=negro'
   : isP2
     ? '/propuestas/estruktura/carrito'
     : '';
@@ -48,7 +48,11 @@ const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
     />
   </head>
   <body class={isP3 ? 'theme-p3' : isP2 ? 'theme-p2' : 'theme-p1'}>
-    <EstrukturaSwitcher active={activeProp} />
+    <EstrukturaSwitcher
+      active={activeProp}
+      yellowHref={`/propuestas/estruktura/producto/${product.id}?p=2`}
+      darkHref={`/propuestas/estruktura/producto/${product.id}?p=2-negro`}
+    />
 
     <div class="bar">
       <div class="wrap bar__inner">

@@ -2,10 +2,10 @@
 import EstrukturaSwitcher from '../../../components/propuestas/EstrukturaSwitcher.astro';
 import { BCV_DATE, BCV_RATE, COMPANY, DEMO_PRODUCTS, formatRate } from '../../../data/estruktura-demo';
 
-const isP3 = Astro.url.searchParams.get('p') === '3';
+const isP3 = Astro.url.searchParams.get('color') === 'negro' || Astro.url.searchParams.get('p') === '3';
 const activeProp: 2 | 3 = isP3 ? 3 : 2;
-const homeUrl = isP3 ? '/propuestas/estruktura/3' : '/propuestas/estruktura/2';
-const cartUrl = isP3 ? '/propuestas/estruktura/carrito?p=3' : '/propuestas/estruktura/carrito';
+const homeUrl = isP3 ? '/propuestas/estruktura/2-negro' : '/propuestas/estruktura/2';
+const cartUrl = isP3 ? '/propuestas/estruktura/carrito?color=negro' : '/propuestas/estruktura/carrito';
 const logoSrc = isP3 ? '/propuestas/estruktura/logo-white.png' : '/propuestas/estruktura/logo-color.png';
 
 const imgMap = Object.fromEntries(
@@ -36,7 +36,11 @@ const imgMap = Object.fromEntries(
     />
   </head>
   <body class={isP3 ? 'theme-p3' : ''}>
-    <EstrukturaSwitcher active={activeProp} />
+    <EstrukturaSwitcher
+      active={activeProp}
+      yellowHref="/propuestas/estruktura/carrito"
+      darkHref="/propuestas/estruktura/carrito?color=negro"
+    />
 
     <header class="dk-header">
       <div class="dk-header__main">
