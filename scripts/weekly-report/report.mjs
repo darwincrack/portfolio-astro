@@ -20,8 +20,9 @@ import nodemailer from 'nodemailer';
 const SITE = 'sc-domain:darwincd.com';
 const GA_PROPERTY = '285655002';
 const MODEL = process.env.REPORT_MODEL || 'gemini-3.8-flash';
+const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
 // Fuentes de tráfico basura detectadas (bots de referencia)
-const SPAM_SOURCES = ['aocr.org', 'gipkd.com'];
+const SPAM_SOURCES = ['aocr.org', 'gipkd.com', 'serpcraft.online'];
 const DRY_RUN = process.argv.includes('--dry-run');
 
 // Artículos que existen hoy (el script corre dentro del repo). Las URLs del blog
@@ -264,26 +265,36 @@ async function siteState(data) {
 
 async function analyze(data) {
   if (!process.env.GEMINI_API_KEY) return null;
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: PROMPT }] },
-        contents: [{ role: 'user', parts: [{ text: JSON.stringify({ ...data, estadoActualDeLaWeb: await siteState(data) }) }] }],
-        // El razonamiento también consume tokens: margen amplio para que no se corte
-        generationConfig: { temperature: 0.3, maxOutputTokens: 12000, thinkingConfig: { thinkingLevel: 'low' } },
-      }),
-    });
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.error?.message || res.status);
-    if (json.candidates?.[0]?.finishReason === 'MAX_TOKENS') console.warn('Aviso: el análisis llegó al límite de longitud');
-    const text = (json.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text).join('');
-    return text.replace(/^```html\s*|\s*```$/g, '').trim() || null;
-  } catch (error) {
-    console.error('Gemini no respondió:', error.message);
-    return null;
+  const payload = JSON.stringify({ ...data, estadoActualDeLaWeb: await siteState(data) });
+  const models = [...new Set([MODEL, FALLBACK_MODEL])];
+
+  for (const model of models) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: PROMPT }] },
+          contents: [{ role: 'user', parts: [{ text: payload }] }],
+          // El razonamiento también consume tokens: margen amplio para que no se corte
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens: 12000,
+            thinkingConfig: { thinkingLevel: model.includes('lite') ? 'minimal' : 'low' },
+          },
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error?.message || res.status);
+      if (json.candidates?.[0]?.finishReason === 'MAX_TOKENS') console.warn('Aviso: el análisis llegó al límite de longitud');
+      const text = (json.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text).join('');
+      const clean = text.replace(/^```html\s*|\s*```$/g, '').trim();
+      if (clean) return clean;
+    } catch (error) {
+      console.error(`Gemini (${model}) no respondió:`, error.message);
+    }
   }
+  return null;
 }
 
 // ---------------------------------------------------------------------------
