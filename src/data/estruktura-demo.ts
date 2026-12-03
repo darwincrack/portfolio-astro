@@ -90,8 +90,8 @@ export const COMPANY = {
   instagramUrl: 'https://www.instagram.com/estruktura1242/reels/',
   followers: '+94.200',
   catalogCount: '+1.400',
-  logoUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/logoweb-e1643985954535-1.png',
-  logoWhiteUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/logowebheaderwhite-1.png',
+  logoUrl: '/propuestas/estruktura/logo-color.png',
+  logoWhiteUrl: '/propuestas/estruktura/logo-white.png',
 };
 
 export const BRAND_LOGOS: BrandLogo[] = [
@@ -101,27 +101,27 @@ export const BRAND_LOGOS: BrandLogo[] = [
   { name: 'Manpica' },
   {
     name: '3M',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/3m-300x150-1-1-qdfpnpghflju5b1af9k36m9onkyr9i2jzvjy6t0zj0.jpg',
+    logoUrl: '/propuestas/estruktura/marcas/3m.jpg',
   },
   {
     name: 'Bosch',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/bosh-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
+    logoUrl: '/propuestas/estruktura/marcas/bosch.jpg',
   },
   {
     name: 'DeWalt',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/dewalt-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
+    logoUrl: '/propuestas/estruktura/marcas/dewalt.jpg',
   },
   {
     name: 'Pintuco',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/pintuco-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
+    logoUrl: '/propuestas/estruktura/marcas/pintuco.jpg',
   },
   {
     name: 'Pinturas Montana',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/pinturas_montana-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
+    logoUrl: '/propuestas/estruktura/marcas/montana.jpg',
   },
   {
     name: 'CISA',
-    logoUrl: 'https://estruktura1242.net/wp-content/uploads/elementor/thumbs/cisa-300x150-1-1-qdfpnqebmfl4gwzx9rypr4158yu4h76ac07fo2zlcs.jpg',
+    logoUrl: '/propuestas/estruktura/marcas/cisa.jpg',
   },
 ];
 
@@ -133,42 +133,42 @@ export const CATEGORIES = [
     name: 'Todos',
     count: 1436,
     desc: 'Catálogo completo',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sikafill-20kg.png',
   },
   {
     id: 'Impermeabilización',
     name: 'Impermeabilización',
     count: 382,
     desc: 'SikaFill, Acril Techo, Sika-1 y Bituplast',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sikafill-20kg.png',
   },
   {
     id: 'Pinturas',
     name: 'Pinturas',
     count: 318,
     desc: 'Barnices, caucho, esmaltes y acabados',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Barniz-Brillante-Manpica-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/barniz-manpica.png',
   },
   {
     id: 'Termofusión',
     name: 'Plomería y Termofusión',
     count: 286,
     desc: 'Conexiones, sobrepasos y tuberías PPR',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TEE-CON-ROSCA-HEMBRA-TERMOFUSION-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/tee-rosca-hembra-termofusion.png',
   },
   {
     id: 'Tanques',
     name: 'Tanques Plásticos',
     count: 64,
     desc: 'Tanques cónicos y cilíndricos',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-CONICO-1200-LT-MARCA-Q´TANQUE-COLOR-AZUL-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/tanque-conico-1200.png',
   },
   {
     id: 'Ferretería',
     name: 'Ferretería y Herramientas',
     count: 245,
     desc: 'Herramientas de obra y accesorios',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Cortapernos-Surtek-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/cortapernos-surtek.png',
   },
 ];
 
@@ -177,61 +177,61 @@ export const SLIDER_CATEGORIES = [
     filterId: 'Impermeabilización',
     name: 'Impermeabilización',
     count: 214,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sikafill-20kg.png',
   },
   {
     filterId: 'Impermeabilización',
     name: 'Productos Sika',
     count: 168,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-ACRIL-TECHO-3-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sika-acril-techo.png',
   },
   {
     filterId: 'Pinturas',
     name: 'Pinturas y Barnices',
     count: 318,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Barniz-Brillante-Manpica-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/barniz-manpica.png',
   },
   {
     filterId: 'Termofusión',
     name: 'Plomería y Termofusión',
     count: 286,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TEE-CON-ROSCA-HEMBRA-TERMOFUSION-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/tee-rosca-hembra-termofusion.png',
   },
   {
     filterId: 'Tanques',
     name: 'Tanques Plásticos',
     count: 64,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-CONICO-1200-LT-MARCA-Q´TANQUE-COLOR-AZUL-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/tanque-conico-1200.png',
   },
   {
     filterId: 'Ferretería',
     name: 'Herramientas de Obra',
     count: 142,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Cortapernos-Surtek-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/cortapernos-surtek.png',
   },
   {
     filterId: 'Impermeabilización',
     name: 'Asfaltos y Mantos',
     count: 96,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
   },
   {
     filterId: 'Impermeabilización',
     name: 'Aditivos y Morteros',
     count: 124,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-1-M-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sika-1-m.png',
   },
   {
     filterId: 'Ferretería',
     name: 'Albañilería',
     count: 103,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Cepillo-plastico-de-albanil-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/cepillo-plastico-albanil.png',
   },
   {
     filterId: 'Termofusión',
     name: 'Conexiones PP-R',
     count: 118,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SOBREPASO-LARGO-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sobrepaso-largo.png',
   },
 ];
 
@@ -245,7 +245,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     unit: 'Cuñete 4 GL',
     priceUsd: 220.29,
     badge: 'Más cotizado',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sikafill-20kg.png',
     productUrl: 'https://estruktura1242.net/producto/pintura-impermeabilizante-sikafill-5-blanco/',
     description:
       'Recubrimiento elástico impermeable con fibras incorporadas para techos, terrazas y platabandas. Alta resistencia a la intemperie, rayos UV y puenteo de microfisuras.',
@@ -266,7 +266,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     unit: 'Cuñete 4 GL',
     priceUsd: 125.0,
     badge: 'Destacado',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-ACRIL-TECHO-3-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sika-acril-techo.png',
     productUrl: 'https://estruktura1242.net/producto/pintura-impermeabilizante-acril-techo-hogar-3-blanco/',
     description:
       'Impermeabilizante acrílico elastomérico base agua para cubiertas y techos residenciales. Forma una membrana continua flexible sin juntas.',
@@ -287,7 +287,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     unit: 'Cuñete 4 GL / Galón',
     priceUsd: 45.74,
     badge: 'Variaciones',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
     productUrl: 'https://estruktura1242.net/producto/asfalto-liquido-4-gl-bituplast/',
     description:
       'Asfalto líquido de secado rápido para imprimación de superficies, sellado de juntas, solapes de mantos asfálticos y reparación de filtraciones en cubiertas.',
@@ -302,13 +302,13 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
         sku: 'BIT-ASP-4GL',
         label: 'Cuñete 4 GL',
         priceUsd: 45.74,
-        imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
+        imageUrl: '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
       },
       {
         sku: 'BIT-ASP-1GL',
         label: 'Galón 1 GL',
         priceUsd: 16.35,
-        imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-galon-300x300.png',
+        imageUrl: '/propuestas/estruktura/productos/asfalto-bituplast-galon.png',
       },
     ],
   },
@@ -320,7 +320,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     category: 'Impermeabilización',
     unit: 'Cuñete',
     priceUsd: 110.97,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-1-M-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sika-1-m.png',
     productUrl: 'https://estruktura1242.net/producto/sika-1-paila/',
     description:
       'Aditivo líquido impermeabilizante de fraguado normal para morteros y frisos en tanques, sótanos, piscinas, muros de contención y fachadas.',
@@ -339,7 +339,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     category: 'Pinturas',
     unit: 'Galón',
     priceUsd: 31.0,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Barniz-Brillante-Manpica-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/barniz-manpica.png',
     productUrl: 'https://estruktura1242.net/producto/barniz-manpica-gl/',
     description:
       'Barniz transparente brillante de alta durabilidad para protección y embellecimiento de superficies de madera en interiores y exteriores techados.',
@@ -359,7 +359,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     unit: 'Unidad',
     priceUsd: 2.2,
     badge: 'Variaciones',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TEE-CON-ROSCA-HEMBRA-TERMOFUSION-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/tee-rosca-hembra-termofusion.png',
     productUrl: 'https://estruktura1242.net/producto/tee-con-rosca-hembra-20x1-2/',
     description:
       'Conexión Tee en polipropileno copolímero random (PP-R) con inserto metálico rosca hembra para instalaciones de agua fría y caliente por termofusión.',
@@ -383,7 +383,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     unit: 'Unidad',
     priceUsd: 207.0,
     badge: 'Variaciones',
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-CONICO-1200-LT-MARCA-Q´TANQUE-COLOR-AZUL-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/tanque-conico-1200.png',
     productUrl: 'https://estruktura1242.net/producto/tanque-conico-1200-lt-marca-qtanque-color-azul/',
     description:
       'Tanque de polietileno de alta densidad con protección UV para almacenamiento seguro de agua potable en viviendas, edificios y comercios.',
@@ -398,13 +398,13 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
         sku: 'QTQ-CON-1200',
         label: 'Cónico 1200 L',
         priceUsd: 207.0,
-        imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-CONICO-1200-LT-MARCA-Q´TANQUE-COLOR-AZUL-300x300.png',
+        imageUrl: '/propuestas/estruktura/productos/tanque-conico-1200.png',
       },
       {
         sku: 'TNQ-CIL-1000',
         label: 'Cilíndrico 1000 L',
         priceUsd: 156.0,
-        imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-DE-AGUA-CILINDRICO-1000-LTS-AZUL-300x300.png',
+        imageUrl: '/propuestas/estruktura/productos/tanque-cilindrico-1000.png',
       },
     ],
   },
@@ -416,7 +416,7 @@ export const DEMO_PRODUCTS: DemoProduct[] = [
     category: 'Ferretería',
     unit: 'Unidad',
     priceUsd: 46.96,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Cortapernos-Surtek-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/cortapernos-surtek.png',
     productUrl: 'https://estruktura1242.net/producto/cortapernos-de-18-marca-surtek/',
     description:
       'Cizalla cortapernos profesional de 18 pulgadas con mordazas de acero cromo-molibdeno y mangos ergonómicos de alta palanca para corte de cabillas, cadenas y pernos.',
@@ -438,7 +438,7 @@ export const CALC_PRODUCTS: CalcProduct[] = [
     unitLabel: 'cuñetes',
     coverageSqmPerUnit: 16,
     priceUsd: 220.29,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sikafill-20kg.png',
     note: 'Rendimiento estimado: 16 m² por cuñete de 4 GL en sistema completo a 2 manos.',
   },
   {
@@ -449,7 +449,7 @@ export const CALC_PRODUCTS: CalcProduct[] = [
     unitLabel: 'cuñetes',
     coverageSqmPerUnit: 20,
     priceUsd: 125.0,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-ACRIL-TECHO-3-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/sika-acril-techo.png',
     note: 'Rendimiento estimado: 20 m² por cuñete de 4 GL sobre platabanda imprimada.',
   },
   {
@@ -460,7 +460,7 @@ export const CALC_PRODUCTS: CalcProduct[] = [
     unitLabel: 'cuñetes',
     coverageSqmPerUnit: 24,
     priceUsd: 45.74,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
     note: 'Rendimiento estimado: 24 m² por cuñete de 4 GL como capa de imprimación.',
   },
   {
@@ -471,7 +471,7 @@ export const CALC_PRODUCTS: CalcProduct[] = [
     unitLabel: 'galones',
     coverageSqmPerUnit: 35,
     priceUsd: 31.0,
-    imageUrl: 'https://estruktura1242.net/wp-content/uploads/2022/11/Barniz-Brillante-Manpica-300x300.png',
+    imageUrl: '/propuestas/estruktura/productos/barniz-manpica.png',
     note: 'Rendimiento estimado: 35 m² por galón por mano sobre madera sellada.',
   },
 ];
@@ -517,8 +517,8 @@ export const PROMOS: DemoPromo[] = [
     format: 'imagen',
     theme: 'yellow',
     imageUrls: [
-      'https://estruktura1242.net/wp-content/uploads/2022/11/SIKAFILL-20KG-300x300.png',
-      'https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-Cunete-300x300.png',
+      '/propuestas/estruktura/productos/sikafill-20kg.png',
+      '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
     ],
     items: [
       { sku: 'SIK-F5-4GL', name: 'Pintura Impermeabilizante SikaFill 5 Blanco (4 GL)', priceUsd: 220.29, qty: 1 },
@@ -533,7 +533,7 @@ export const PROMOS: DemoPromo[] = [
     validUntil: '10/12/2026',
     format: 'video',
     theme: 'dark',
-    imageUrls: ['https://estruktura1242.net/wp-content/uploads/2022/11/SIKA-ACRIL-TECHO-3-300x300.png'],
+    imageUrls: ['/propuestas/estruktura/productos/sika-acril-techo.png'],
     items: [
       { sku: 'SIK-AT3-4GL', name: 'Pintura Impermeabilizante Sika Acril Techo Hogar 3 Blanco (4 GL)', priceUsd: 125, qty: 1 },
     ],
@@ -546,7 +546,7 @@ export const PROMOS: DemoPromo[] = [
     validUntil: '07/12/2026',
     format: 'imagen',
     theme: 'green',
-    imageUrls: ['https://estruktura1242.net/wp-content/uploads/2022/11/Asfalto-liquido-bituplast-galon-300x300.png'],
+    imageUrls: ['/propuestas/estruktura/productos/asfalto-bituplast-galon.png'],
     items: [{ sku: 'BIT-ASP-1GL', name: 'Asfalto Líquido Bituplast (Galón 1 GL)', priceUsd: 16.35, qty: 1 }],
   },
   {
@@ -558,7 +558,7 @@ export const PROMOS: DemoPromo[] = [
     format: 'imagen',
     theme: 'white',
     imageUrls: [
-      'https://estruktura1242.net/wp-content/uploads/2022/11/TANQUE-DE-AGUA-CILINDRICO-1000-LTS-AZUL-300x300.png',
+      '/propuestas/estruktura/productos/tanque-cilindrico-1000.png',
     ],
     items: [{ sku: 'TNQ-CIL-1000', name: "Tanque de Agua Q'Tanque (Cilíndrico 1000 L)", priceUsd: 156, qty: 1 }],
   },
