@@ -2,7 +2,7 @@
 import { PROMOS, formatBs, promoTotal } from '../../data/estruktura-demo';
 
 interface Props {
-  variant: 1 | 2;
+  variant: 1 | 2 | 3;
 }
 const { variant } = Astro.props;
 ---
@@ -62,6 +62,19 @@ const { variant } = Astro.props;
     --promo-cta-bg: #111315;
     --promo-cta-fg: #ffd000;
     --promo-cta-radius: 999px;
+  }
+  .est-promos--p3 {
+    --promo-yellow: #ffd000;
+    --promo-dark: #111315;
+    --promo-radius: 16px;
+    --promo-cta-bg: #111315;
+    --promo-cta-fg: #ffffff;
+    --promo-cta-radius: 999px;
+  }
+  .est-promos--p3 .est-promo__cta:hover {
+    background: #ffd000;
+    color: #111315;
+    filter: none;
   }
   .est-promos__track {
     display: grid;

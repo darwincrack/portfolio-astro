@@ -1,6 +1,6 @@
 ---
 interface Props {
-  active: 1 | 2;
+  active: 1 | 2 | 3;
 }
 const { active } = Astro.props;
 ---
@@ -16,7 +16,10 @@ const { active } = Astro.props;
         <strong>1</strong> <span>Catálogo Industrial Pro</span>
       </a>
       <a href="/propuestas/estruktura/2" class={active === 2 ? 'is-active' : ''}>
-        <strong>2</strong> <span>Impacto Comercial (Amarillo &amp; Negro)</span>
+        <strong>2</strong> <span>Amarillo &amp; Negro</span>
+      </a>
+      <a href="/propuestas/estruktura/3" class={active === 3 ? 'is-active' : ''}>
+        <strong>3</strong> <span>Negro &amp; Amarillo</span>
       </a>
     </nav>
     <a href="/propuestas/estruktura/" class="est-switcher__back">Ver concepto</a>

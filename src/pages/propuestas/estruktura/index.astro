@@ -26,7 +26,7 @@ import { COMPANY } from '../../../data/estruktura-demo';
         <span class="hub__kicker">PROPUESTAS VISUALES INTERACTIVAS</span>
         <h1>Rediseño Web · {COMPANY.name}</h1>
         <p class="hub__sub">
-          Presentamos <strong>2 prototipos visuales</strong> que muestran la dirección gráfica propuesta para la
+          Presentamos <strong>3 prototipos visuales</strong> que muestran las direcciones gráficas propuestas para la
           <strong>página de inicio (Home)</strong> y la <strong>ficha de detalle de producto</strong> de
           <strong>{COMPANY.legal}</strong>, para validar el estilo visual antes de pasar a la implementación en
           WordPress.
@@ -145,6 +145,43 @@ import { COMPANY } from '../../../data/estruktura-demo';
             <a href="/propuestas/estruktura/2" class="card__cta card__cta--2">Abrir Propuesta 2 &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card__preview">
+            <img src="/propuestas/estruktura/preview-3.jpg" alt="Vista previa de la Propuesta 3: negro primario y amarillo secundario" />
+            <span class="card__badge card__badge--3">Opción 3</span>
+          </div>
+          <div class="card__body">
+            <div class="card__swatches">
+              <span style="background:#111315;border:1px solid #475569" title="Negro Primario"></span>
+              <span style="background:#1d2126;border:1px solid #475569" title="Grafito"></span>
+              <span style="background:#ffd000" title="Amarillo Secundario"></span>
+              <span style="background:#ffffff;border:1px solid #cbd5e1" title="Blanco"></span>
+            </div>
+            <h2>Impacto Industrial (Negro &amp; Amarillo)</h2>
+            <p class="card__for">Misma estructura de la Opción 2, con <strong>jerarquía invertida más sobria y técnica</strong>.</p>
+            <p>
+              Invierte la paleta: el <strong>negro y grafito</strong> dominan la cabecera (con el logo blanco limpio),
+              el hero y los contenedores de producto, dejando el <strong>amarillo como acento secundario</strong> solo
+              para precios, carrito, búsqueda y llamados a la acción.
+            </p>
+            <div class="card__why card__why--3">
+              <strong>¿Por qué invertir a negro primario?</strong>
+              <p>
+                Conserva el mismo impacto comercial de la Opción 2 pero con un acabado más serio y menos saturado de
+                amarillo. El negro en la cabecera permite usar el logo blanco sin recuadro, hace que los productos
+                recortados resalten con más contraste y guía la vista directamente hacia los botones amarillos de
+                cotización.
+              </p>
+            </div>
+            <ul>
+              <li>Cabecera negra con logo blanco + barra secundaria grafito</li>
+              <li>Hero y tarjetas de producto en grafito con acento amarillo</li>
+              <li>Misma experiencia ágil con página completa de “Mi cotización”</li>
+            </ul>
+            <a href="/propuestas/estruktura/3" class="card__cta card__cta--3">Abrir Propuesta 3 &rarr;</a>
+          </div>
+        </article>
       </section>
 
       <p class="hub__note">
@@ -169,7 +206,7 @@ import { COMPANY } from '../../../data/estruktura-demo';
         min-height: 100vh;
       }
       .hub {
-        max-width: 1180px;
+        max-width: 1320px;
         margin: 0 auto;
         padding: 44px 20px 60px;
       }
@@ -267,8 +304,8 @@ import { COMPANY } from '../../../data/estruktura-demo';
       /* Cards */
       .hub__grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
       }
       .card {
         background: #141c18;
@@ -312,6 +349,11 @@ import { COMPANY } from '../../../data/estruktura-demo';
       .card__badge--2 {
         background: #ffd000;
         color: #111315;
+      }
+      .card__badge--3 {
+        background: #111315;
+        color: #ffd000;
+        border: 1px solid #ffd000;
       }
       .card__body {
         padding: 26px;
@@ -382,6 +424,10 @@ import { COMPANY } from '../../../data/estruktura-demo';
         background: rgba(255, 208, 0, 0.1);
         border-left-color: #ffd000;
       }
+      .card__why--3 {
+        background: rgba(255, 255, 255, 0.05);
+        border-left-color: #94a3b8;
+      }
       .card__why strong {
         display: block;
         font-size: 14px;
@@ -404,6 +450,11 @@ import { COMPANY } from '../../../data/estruktura-demo';
         background: #ffd000;
         color: #111315;
       }
+      .card__cta--3 {
+        background: #111315;
+        color: #ffd000;
+        border: 1.5px solid #ffd000;
+      }
       .card__cta:hover {
         filter: brightness(1.08);
       }
@@ -413,7 +464,7 @@ import { COMPANY } from '../../../data/estruktura-demo';
         font-size: 13px;
         color: #94a3b8;
       }
-      @media (max-width: 860px) {
+      @media (max-width: 1020px) {
         .concept__grid,
         .hub__grid {
           grid-template-columns: 1fr;

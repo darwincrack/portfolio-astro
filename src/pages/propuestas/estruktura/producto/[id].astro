@@ -11,10 +11,18 @@ import {
 } from '../../../../data/estruktura-demo';
 
 const { id } = Astro.params;
-const isP2 = Astro.url.searchParams.get('p') === '2';
-const activeProp = isP2 ? 2 : 1;
-const homeUrl = isP2 ? '/propuestas/estruktura/2' : '/propuestas/estruktura/1';
-const qSuffix = isP2 ? '?p=2' : '';
+const pParam = Astro.url.searchParams.get('p');
+const activeProp: 1 | 2 | 3 = pParam === '3' ? 3 : pParam === '2' ? 2 : 1;
+const isP2 = activeProp === 2;
+const isP3 = activeProp === 3;
+const homeUrl = `/propuestas/estruktura/${activeProp}`;
+const qSuffix = activeProp === 1 ? '' : `?p=${activeProp}`;
+const logoSrc = isP3 ? '/propuestas/estruktura/logo-white.png' : '/propuestas/estruktura/logo-color.png';
+const cartPageUrl = isP3
+  ? '/propuestas/estruktura/carrito?p=3'
+  : isP2
+    ? '/propuestas/estruktura/carrito'
+    : '';
 
 const product = DEMO_PRODUCTS.find((p) => p.id === id) || DEMO_PRODUCTS[0];
 const firstVar = product.variations?.[0];
@@ -39,7 +47,7 @@ const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
       rel="stylesheet"
     />
   </head>
-  <body class={isP2 ? 'theme-p2' : 'theme-p1'}>
+  <body class={isP3 ? 'theme-p3' : isP2 ? 'theme-p2' : 'theme-p1'}>
     <EstrukturaSwitcher active={activeProp} />
 
     <div class="bar">
@@ -54,7 +62,7 @@ const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
     <header class="hdr">
       <div class="wrap hdr__inner">
         <a href={homeUrl} class="hdr__logo">
-          <img src="/propuestas/estruktura/logo-color.png" alt="Estruktura 1242" width="184" height="32" />
+          <img src={logoSrc} alt="Estruktura 1242" width="184" height="32" />
         </a>
 
         <form class="hdr__search" action={homeUrl} method="get" role="search">
@@ -292,7 +300,7 @@ const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
       </section>
     </main>
 
-    <EstrukturaInteractive cartPageUrl={isP2 ? '/propuestas/estruktura/carrito' : ''} />
+    <EstrukturaInteractive cartPageUrl={cartPageUrl} />
 
     <script>
       (() => {
@@ -939,6 +947,112 @@ const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
         border-color: #f0d75c;
       }
 
+      /* Propuesta 3 Theme Override (Black #111315 Primary + Yellow #FFD000 Secondary + Poppins) */
+      body.theme-p3 {
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        --est-submit-bg: #ffd000;
+        --est-submit-fg: #111315;
+      }
+      body.theme-p3 h1,
+      body.theme-p3 h2,
+      body.theme-p3 h3,
+      body.theme-p3 .pdp__price strong {
+        font-family: 'Poppins', sans-serif;
+      }
+      body.theme-p3 .bar {
+        background: #ffd000;
+        color: #111315;
+        border-bottom: 0;
+        font-weight: 600;
+      }
+      body.theme-p3 .bar a {
+        color: #111315;
+        text-decoration: underline;
+      }
+      body.theme-p3 .hdr {
+        background: #111315;
+      }
+      body.theme-p3 .hdr__logo img {
+        height: 32px;
+      }
+      body.theme-p3 .hdr__search {
+        border: 0;
+        border-radius: 999px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+      body.theme-p3 .hdr__search input {
+        padding-left: 18px;
+      }
+      body.theme-p3 .hdr__search button {
+        background: #ffd000;
+        color: #111315;
+      }
+      body.theme-p3 .hdr__nav {
+        background: #1d2126;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 2px solid #ffd000;
+      }
+      body.theme-p3 .hdr__nav-row {
+        justify-content: center;
+      }
+      body.theme-p3 .hdr__nav a {
+        color: #f3f4f6;
+      }
+      body.theme-p3 .hdr__nav a.is-active,
+      body.theme-p3 .hdr__nav a:hover {
+        color: #ffd000;
+      }
+      body.theme-p3 .hdr__cart {
+        background: #ffd000;
+        color: #111315;
+        border-radius: 12px;
+      }
+      body.theme-p3 .hdr__cart-count {
+        background: #111315;
+        color: #ffd000;
+      }
+      body.theme-p3 .pdp__brand,
+      body.theme-p3 .rel__brand {
+        color: #111315;
+      }
+      body.theme-p3 .var-btn.is-selected {
+        background: #111315;
+        border-color: #111315;
+        color: #ffd000;
+      }
+      body.theme-p3 .btn--primary {
+        background: #111315;
+        color: #fff;
+      }
+      body.theme-p3 .btn--primary:hover {
+        background: #ffd000;
+        color: #111315;
+      }
+      body.theme-p3 .sheet__tabs button.is-active,
+      body.theme-p3 .sheet__tabs button:hover {
+        color: #111315;
+      }
+      body.theme-p3 .sheet__tabs button.is-active {
+        border-bottom-color: #ffd000;
+      }
+      body.theme-p3 .sheet__side {
+        background: #111315;
+        border-color: #111315;
+        border-top: 3px solid #ffd000;
+        color: #fff;
+      }
+      body.theme-p3 .sheet__side p,
+      body.theme-p3 .sheet__side span {
+        color: #cbd5e1;
+      }
+      body.theme-p3 .sheet__side .btn--primary {
+        background: #ffd000;
+        color: #111315;
+      }
+      body.theme-p3 .sheet__side .btn--primary:hover {
+        background: #ecc000;
+      }
+
       @media (max-width: 900px) {
         .wrap {
           padding: 0 16px;
@@ -957,7 +1071,8 @@ const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
           height: 40px;
         }
         .hdr__nav-row,
-        body.theme-p2 .hdr__nav-row {
+        body.theme-p2 .hdr__nav-row,
+        body.theme-p3 .hdr__nav-row {
           gap: 20px;
           justify-content: flex-start;
         }

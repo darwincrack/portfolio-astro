@@ -1,0 +1,2062 @@
+---
+import EstrukturaSwitcher from '../../../components/propuestas/EstrukturaSwitcher.astro';
+import EstrukturaInteractive from '../../../components/propuestas/EstrukturaInteractive.astro';
+import EstrukturaPromos from '../../../components/propuestas/EstrukturaPromos.astro';
+import {
+  BCV_DATE,
+  BRAND_LOGOS,
+  CALC_PRODUCTS,
+  CATEGORIES,
+  COMPANY,
+  DEMO_PRODUCTS,
+  DEMO_REELS,
+  SLIDER_CATEGORIES,
+  formatBs,
+  formatRate,
+  formatUsd,
+} from '../../../data/estruktura-demo';
+
+const heroCards = [
+  {
+    title: 'Impermeabilización',
+    priceFrom: 45.74,
+    imageUrl: '/propuestas/estruktura/productos/sikafill-20kg.png',
+    href: '/propuestas/estruktura/producto/sikafill-5?p=3',
+  },
+  {
+    title: 'Asfaltos Bituplast',
+    priceFrom: 16.35,
+    imageUrl: '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
+    href: '/propuestas/estruktura/producto/asfalto-liquido-bituplast?p=3',
+  },
+  {
+    title: 'Termofusión',
+    priceFrom: 2.2,
+    imageUrl: '/propuestas/estruktura/productos/tee-rosca-hembra-termofusion.png',
+    href: '/propuestas/estruktura/producto/tee-rosca-hembra-termofusion?p=3',
+  },
+  {
+    title: 'Tanques Plásticos',
+    priceFrom: 156,
+    imageUrl: '/propuestas/estruktura/productos/tanque-conico-1200.png',
+    href: '/propuestas/estruktura/producto/tanque-conico-1200?p=3',
+  },
+];
+
+const heroSlides = [
+  {
+    kicker: 'Impermeabilización Sika',
+    title: ['Protección de ', 'alta resistencia', ' para tu techo'],
+    text: 'SikaFill 5 Blanco y Sika Acril Techo Hogar 3 con asesoría técnica directa.',
+    price: 'Desde $125,00',
+    cta: 'Cotizar SikaFill 5',
+    href: '/propuestas/estruktura/producto/sikafill-5?p=3',
+    images: [
+      '/propuestas/estruktura/productos/sikafill-20kg.png',
+      '/propuestas/estruktura/productos/sika-acril-techo.png',
+    ],
+  },
+  {
+    kicker: 'Ventas al mayor y detal',
+    title: ['Materiales para ', 'obra civil', ' y construcción'],
+    text: 'Arma tu cotización en USD y Bs sin registro obligatorio. Precio por volumen para constructoras.',
+    price: 'Desde $16,35',
+    cta: 'Explorar productos',
+    href: '#catalogo',
+    images: [
+      '/propuestas/estruktura/productos/asfalto-bituplast-cunete.png',
+      '/propuestas/estruktura/productos/sika-1-m.png',
+    ],
+  },
+  {
+    kicker: 'Termofusión y almacenamiento',
+    title: ['Plomería PP-R y ', "tanques Q'Tanque", ''],
+    text: 'Conexiones en 1/2" y 3/4" y tanques de 1.000 L y 1.200 L disponibles hoy.',
+    price: 'Desde $2,20',
+    cta: 'Ver tanques',
+    href: '/propuestas/estruktura/producto/tanque-conico-1200?p=3',
+    images: [
+      '/propuestas/estruktura/productos/tanque-conico-1200.png',
+      '/propuestas/estruktura/productos/tee-rosca-hembra-termofusion.png',
+    ],
+  },
+];
+const bulkQuoteUrl = `https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, soy constructor/contratista y quiero cotizar esta lista de materiales:')}`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Estruktura 1242 — Propuesta 3 Negro &amp; Amarillo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <EstrukturaSwitcher active={3} />
+
+    <!-- Sticky Industrial Header (Black Primary + Yellow Secondary Accent + Poppins) -->
+    <header class="dk-header" data-mega-root>
+      <div class="dk-header__main">
+        <div class="dk-wrap dk-header__row">
+          <a href="/propuestas/estruktura/3" class="dk-logo" aria-label="Estruktura 1242">
+            <img src="/propuestas/estruktura/logo-white.png" alt="Estruktura 1242" width="184" height="30" />
+          </a>
+
+          <!-- Pill Search Bar with Category Selector + Yellow Accent Search Button -->
+          <div class="dk-search">
+            <select aria-label="Categorías" data-header-cat>
+              {CATEGORIES.map((c) => <option value={c.id}>{c.name}</option>)}
+            </select>
+            <input
+              type="search"
+              placeholder="Busca tu producto (Sika, Bituplast, tanques, termofusión...)"
+              data-catalog-search
+            />
+            <button type="button" class="dk-search__btn" aria-label="Buscar" data-search-go>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="dk-header__actions">
+            <a href={`https://wa.me/${COMPANY.whatsappMain}`} target="_blank" rel="noopener noreferrer" class="dk-action-link">
+              <span>Ventas Mayor y Detal</span>
+              <strong>Asesoría Técnica</strong>
+            </a>
+
+            <button type="button" class="dk-cart-btn" data-open-quote aria-label="Abrir mi cotización">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+              </svg>
+              <span class="dk-cart-btn__label">Mi cotización</span>
+              <span class="dk-cart-badge" data-quote-count>0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charcoal Secondary Bar + Yellow Bottom Accent + Interactive Mega Menu -->
+      <nav class="dk-subnav" aria-label="Navegación principal">
+        <div class="dk-wrap dk-subnav__row">
+          <button type="button" class="dk-mega-btn" data-mega-toggle aria-expanded="false">
+            <span>Por Categoría</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <a href="#promociones">Promociones</a>
+          <a href="#catalogo">Más Populares</a>
+          <a href="#calculadora">Calculadora</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <!-- Mega Menu Dropdown -->
+        <div class="dk-mega" data-mega-panel hidden>
+          <div class="dk-wrap dk-mega__grid">
+            <ul class="dk-mega__cats">
+              <li><button type="button" class="is-active" data-mega-cat="imp">Impermeabilización <span>›</span></button></li>
+              <li><button type="button" data-mega-cat="pin">Pinturas y Revestimientos <span>›</span></button></li>
+              <li><button type="button" data-mega-cat="plo">Plomería y Termofusión <span>›</span></button></li>
+              <li><button type="button" data-mega-cat="tan">Tanques y Almacenamiento <span>›</span></button></li>
+              <li><button type="button" data-mega-cat="fer">Ferretería y Construcción <span>›</span></button></li>
+            </ul>
+            <div class="dk-mega__cols">
+              <div class="dk-mega__pane" data-mega-pane="imp">
+                <div class="dk-mega__col">
+                  <a href="/propuestas/estruktura/producto/sikafill-5?p=3">SikaFill 5 Blanco (4 GL)</a>
+                  <a href="/propuestas/estruktura/producto/sika-acril-techo-3?p=3">Sika Acril Techo Hogar 3</a>
+                  <a href="/propuestas/estruktura/producto/sika-1-cunete?p=3">Sika®-1 Aditivo Impermeabilizante</a>
+                  <a href="/propuestas/estruktura/producto/asfalto-liquido-bituplast?p=3">Asfalto Líquido Bituplast</a>
+                </div>
+                <div class="dk-mega__col">
+                  <a href="#catalogo" data-cat-filter="Impermeabilización">Mantos Asfálticos y Selladores</a>
+                  <a href="#calculadora">Calculadora de Impermeabilización</a>
+                  <a href="#catalogo" data-cat-filter="Impermeabilización"><strong>Ver toda Impermeabilización →</strong></a>
+                </div>
+              </div>
+              <div class="dk-mega__pane" data-mega-pane="pin" hidden>
+                <div class="dk-mega__col">
+                  <a href="/propuestas/estruktura/producto/barniz-manpica-gl?p=3">Barniz Brillante Manpica</a>
+                  <a href="#catalogo" data-cat-filter="Pinturas">Pinturas de Caucho y Cancha</a>
+                </div>
+                <div class="dk-mega__col">
+                  <a href="#catalogo" data-cat-filter="Pinturas">Pintuco, Montana y Brochas</a>
+                  <a href="#catalogo" data-cat-filter="Pinturas"><strong>Ver todas las Pinturas →</strong></a>
+                </div>
+              </div>
+              <div class="dk-mega__pane" data-mega-pane="plo" hidden>
+                <div class="dk-mega__col">
+                  <a href="/propuestas/estruktura/producto/tee-rosca-hembra-termofusion?p=3">Tee Rosca Hembra 20×1/2" y 25×3/4"</a>
+                  <a href="#catalogo" data-cat-filter="Termofusión">Tuberías PP-R y Sobrepasos</a>
+                </div>
+                <div class="dk-mega__col">
+                  <a href="#catalogo" data-cat-filter="Termofusión">Hidroneumáticos y Sanitario</a>
+                  <a href="#catalogo" data-cat-filter="Termofusión"><strong>Ver toda Plomería →</strong></a>
+                </div>
+              </div>
+              <div class="dk-mega__pane" data-mega-pane="tan" hidden>
+                <div class="dk-mega__col">
+                  <a href="/propuestas/estruktura/producto/tanque-conico-1200?p=3">Tanque Cónico Q'Tanque 1.200 L</a>
+                  <a href="/propuestas/estruktura/producto/tanque-conico-1200?p=3">Tanque Cilíndrico 1.000 L Azul</a>
+                </div>
+                <div class="dk-mega__col">
+                  <a href="#catalogo" data-cat-filter="Tanques"><strong>Ver todos los Tanques →</strong></a>
+                </div>
+              </div>
+              <div class="dk-mega__pane" data-mega-pane="fer" hidden>
+                <div class="dk-mega__col">
+                  <a href="/propuestas/estruktura/producto/cortapernos-surtek-18?p=3">Cortapernos 18" Surtek</a>
+                  <a href="#catalogo" data-cat-filter="Ferretería">Acero, Drywall y Electricidad</a>
+                </div>
+                <div class="dk-mega__col">
+                  <a href="#catalogo" data-cat-filter="Ferretería">DeWalt, Bosch, 3M y CISA</a>
+                  <a href="#catalogo" data-cat-filter="Ferretería"><strong>Ver toda Ferretería →</strong></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Yellow Secondary Promo Strip with Black Primary Tags -->
+    <div class="dk-promo-strip">
+      <div class="dk-wrap dk-promo-strip__row">
+        <span class="dk-promo-tag">PROMO SEMANAL</span>
+        <p>Combo techo seco SikaFill 5 + Asfalto Líquido por $266,03 + IVA · vigente hasta el 07/12</p>
+        <a href="#promociones" class="dk-promo-pill">VER OFERTAS &rarr;</a>
+      </div>
+    </div>
+
+    <h1 class="dk-sr-only">Estruktura 1242: materiales de construcción con asesoría técnica en Caracas</h1>
+
+    <section id="inicio" class="dk-stage">
+      <div class="dk-wrap">
+        <div class="dk-hero" data-hero-slider>
+          <div class="dk-hero__track">
+            {heroSlides.map((s, i) => (
+              <article class={`dk-slide ${i === 0 ? 'is-active' : ''}`} data-slide={i}>
+                <div class="dk-slide__copy">
+                  <span class="dk-slide__kicker">{s.kicker}</span>
+                  <h2>{s.title[0]}<span>{s.title[1]}</span>{s.title[2]}</h2>
+                  <p>{s.text}</p>
+                  <a href={s.href} class="dk-btn dk-btn--yellow">{s.cta} &rarr;</a>
+                </div>
+                <div class="dk-slide__art" aria-hidden="true">
+                  {s.images.map((src) => (
+                    <img src={src} alt="" />
+                  ))}
+                  <span class="dk-slide__price">{s.price}<small>+ IVA</small></span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <button type="button" class="dk-hero__arrow dk-hero__arrow--prev" data-slide-prev aria-label="Anterior">&#10094;</button>
+          <button type="button" class="dk-hero__arrow dk-hero__arrow--next" data-slide-next aria-label="Siguiente">&#10095;</button>
+        </div>
+
+        <div class="dk-overlap-grid">
+          {heroCards.map((hc) => (
+            <a href={hc.href} class="dk-overlap-card">
+              <h3>{hc.title}</h3>
+              <div class="dk-overlap-card__box">
+                <img src={hc.imageUrl} alt={hc.title} />
+              </div>
+              <span class="dk-overlap-card__price">Desde <strong>${formatUsd(hc.priceFrom)}</strong></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="dk-assist" aria-label="Servicio">
+      <div class="dk-wrap dk-assist__row">
+        <a href={`https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, necesito asesoría técnica.')}`} target="_blank" rel="noopener noreferrer">
+          <span class="dk-assist__icon" aria-hidden="true">✓</span>
+          <div><strong>Asesoría técnica gratis</strong><span>Te ayudamos a elegir el sistema correcto</span></div>
+        </a>
+        <a href={bulkQuoteUrl} target="_blank" rel="noopener noreferrer">
+          <span class="dk-assist__icon" aria-hidden="true">✓</span>
+          <div><strong>¿Constructora o contratista?</strong><span>Envía tu lista y cotiza por volumen</span></div>
+        </a>
+        <a href="#contacto">
+          <span class="dk-assist__icon" aria-hidden="true">✓</span>
+          <div><strong>Despacho en obra o retiro</strong><span>Caracas · Tasa BCV {formatRate()} ({BCV_DATE})</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="promociones" class="dk-sec">
+      <div class="dk-wrap">
+        <div class="dk-sec-head">
+          <h2>PROMOCIONES DE LA SEMANA</h2>
+        </div>
+        <EstrukturaPromos variant={3} />
+      </div>
+    </section>
+
+    <!-- Los Más Populares (grid filtrable del catálogo) -->
+    <section id="catalogo" class="dk-sec dk-sec--gray">
+      <div class="dk-wrap">
+        <div class="dk-sec-head">
+          <h2>LOS MÁS POPULARES</h2>
+          <div class="dk-tabs">
+            {CATEGORIES.map((cat, idx) => (
+              <button
+                type="button"
+                class={`dk-tab ${idx === 0 ? 'is-active' : ''}`}
+                data-cat-filter={cat.id}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="dk-grid">
+          {DEMO_PRODUCTS.map((p) => {
+            const firstVar = p.variations?.[0];
+            const activeSku = firstVar ? firstVar.sku : p.sku;
+            const activePrice = firstVar ? firstVar.priceUsd : p.priceUsd;
+            const activeImg = firstVar?.imageUrl || p.imageUrl;
+            const activeName = firstVar ? `${p.name} (${firstVar.label})` : p.name;
+            const detailUrl = `/propuestas/estruktura/producto/${p.id}?p=3`;
+            return (
+              <article
+                class="dk-card"
+                data-product-card
+                data-category={p.category}
+                data-base-name={p.name}
+              >
+                <a href={detailUrl} class="dk-card__media">
+                  {p.badge && <span class="dk-card__badge">{p.badge}</span>}
+                  <img src={activeImg} alt={p.name} loading="lazy" data-card-img />
+                </a>
+
+                <div class="dk-card__body">
+                  <div class="dk-card__meta">
+                    <span>{p.brand}</span>
+                    <small data-card-sku>{activeSku}</small>
+                  </div>
+                  <h3>
+                    <a href={detailUrl}>{p.name}</a>
+                  </h3>
+
+                  {p.variations && (
+                    <div class="dk-card__vars">
+                      {p.variations.map((v, i) => (
+                        <button
+                          type="button"
+                          class={`dk-var ${i === 0 ? 'is-selected' : ''}`}
+                          data-variation-btn
+                          data-var-sku={v.sku}
+                          data-var-label={v.label}
+                          data-var-price={v.priceUsd}
+                          data-var-img={v.imageUrl || p.imageUrl}
+                        >
+                          {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="dk-card__price">
+                    <strong data-card-price-usd>${formatUsd(activePrice)}</strong>
+                    <span>+ IVA</span>
+                    <small data-card-price-bs>Bs. {formatBs(activePrice)}</small>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="dk-card__add"
+                    data-add-quote
+                    data-sku={activeSku}
+                    data-name={activeName}
+                    data-price={activePrice}
+                  >
+                    Agregar a cotización
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Slider -->
+    <section class="dk-sec">
+      <div class="dk-wrap">
+        <div class="dk-sec-head">
+          <h2>EXPLORA POR CATEGORÍA</h2>
+          <div class="dk-slider-arrows">
+            <button type="button" data-cat-prev aria-label="Anterior">&#10094;</button>
+            <button type="button" data-cat-next aria-label="Siguiente">&#10095;</button>
+          </div>
+        </div>
+        <div class="dk-cat-slider" data-cat-slider>
+          {SLIDER_CATEGORIES.map((cat) => (
+            <a href="#catalogo" class="dk-cat" data-cat-filter={cat.filterId}>
+              <div class="dk-cat__img">
+                <img src={cat.imageUrl} alt={cat.name} loading="lazy" />
+              </div>
+              <strong>{cat.name}</strong>
+              <span>{cat.count} productos</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Instagram Reels -->
+    <section class="dk-sec dk-sec--gray">
+      <div class="dk-wrap">
+        <div class="dk-sec-head">
+          <h2>ÚLTIMOS REELS DE {COMPANY.instagram}</h2>
+          <a href={COMPANY.instagramUrl} target="_blank" rel="noopener noreferrer" class="dk-link">
+            Ver todos en Instagram &rarr;
+          </a>
+        </div>
+        <div class="dk-reels">
+          {DEMO_REELS.map((r) => (
+            <a href={r.href} target="_blank" rel="noopener noreferrer" class="dk-reel">
+              <img src={r.imageUrl} alt={r.title} loading="lazy" />
+              <div class="dk-reel__scrim">
+                <span class="dk-reel__play">&#9654;</span>
+                <div>
+                  <small>▶ {r.views}</small>
+                  <strong>{r.title}</strong>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section id="calculadora" class="dk-sec">
+      <div class="dk-wrap">
+        <div class="dk-sec-head">
+          <h2>CALCULADORA DE RENDIMIENTO</h2>
+        </div>
+        <div class="dk-calc" data-calc-root>
+          <div class="dk-calc__form">
+            <label>
+              <span>1. Selecciona el producto</span>
+              <select data-calc-product>
+                {CALC_PRODUCTS.map((cp) => (
+                  <option
+                    value={cp.id}
+                    data-cov={cp.coverageSqmPerUnit}
+                    data-unit={cp.unitLabel}
+                    data-price={cp.priceUsd}
+                    data-sku={cp.sku}
+                    data-img={cp.imageUrl}
+                    data-note={cp.note}
+                  >
+                    {cp.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>2. Superficie a cubrir (m²)</span>
+              <input type="number" min="1" value="65" data-calc-area />
+            </label>
+            <div class="dk-calc__dims">
+              <span>¿No tienes el área? Ingresa largo × ancho:</span>
+              <div>
+                <input type="number" min="1" placeholder="Largo (m)" aria-label="Largo en metros" data-calc-length />
+                <span aria-hidden="true">×</span>
+                <input type="number" min="1" placeholder="Ancho (m)" aria-label="Ancho en metros" data-calc-width />
+              </div>
+            </div>
+            <label class="dk-calc__check">
+              <input type="checkbox" checked data-calc-waste />
+              <span>Sumar 10 % por desperdicio y solapes</span>
+            </label>
+          </div>
+
+          <div class="dk-calc__result">
+            <img src={CALC_PRODUCTS[0].imageUrl} alt="Producto" data-calc-img />
+            <div>
+              <span>Cantidad recomendada</span>
+              <strong class="dk-calc__val" data-calc-units>—</strong>
+              <span style="margin-top:8px">Total referencial (+ IVA)</span>
+              <strong class="dk-calc__cost" data-calc-cost>—</strong>
+              <p data-calc-note></p>
+              <button type="button" class="dk-btn dk-btn--yellow" style="width:100%;" data-calc-add>
+                Agregar cantidad a cotización
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Brand Logos -->
+    <section id="nosotros" class="dk-sec dk-sec--gray">
+      <div class="dk-wrap">
+        <div class="dk-sec-head">
+          <h2>MARCAS DISPONIBLES</h2>
+        </div>
+        <div class="dk-brands">
+          {BRAND_LOGOS.map((b) => (
+            <div class="dk-brand" title={b.name}>
+              {b.logoUrl ? <img src={b.logoUrl} alt={b.name} loading="lazy" /> : <span class="dk-brand__word">{b.name}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Black + Yellow Accent Footer -->
+    <footer id="contacto" class="dk-footer">
+      <div class="dk-wrap dk-footer__grid">
+        <div>
+          <img src={COMPANY.logoWhiteUrl} alt="Estruktura 1242" class="dk-footer__logo" />
+          <p>{COMPANY.tagline}</p>
+          <p class="dk-footer__muted">{COMPANY.address}</p>
+        </div>
+        <div>
+          <h4>Ventas al Mayor y Detal</h4>
+          <p>Suministro a particulares, contratistas y constructoras con cotizaciones por volumen.</p>
+          <a
+            href={`https://wa.me/${COMPANY.whatsappMain}?text=${encodeURIComponent('Hola Estruktura 1242, solicito cotización al mayor.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dk-footer__cta"
+          >
+            Cotizar al mayor por WhatsApp &rarr;
+          </a>
+        </div>
+        <div>
+          <h4>Contacto Directo</h4>
+          <p><a href="#nosotros" class="dk-footer__link">Nosotros</a></p>
+          <p>WhatsApp: {COMPANY.whatsappDisplay} / {COMPANY.whatsappAlt}</p>
+          <p>Teléfonos: {COMPANY.phones}</p>
+          <p>Correo: {COMPANY.email}</p>
+        </div>
+      </div>
+      <div class="dk-wrap dk-footer__bot">
+        <span>&copy; 2026 {COMPANY.legal}. Todos los derechos reservados.</span>
+        <nav class="dk-footer__legal" aria-label="Información legal">
+          <a href="#privacidad" id="privacidad">Política de privacidad</a>
+          <a href="#terminos">Términos y condiciones</a>
+          <a href="#despacho">Despacho y retiro</a>
+        </nav>
+        <span>Propuesta Visual #3 (Negro &amp; Amarillo) · darwincd.com</span>
+      </div>
+    </footer>
+
+    <EstrukturaInteractive cartPageUrl="/propuestas/estruktura/carrito?p=3" />
+
+    <script>
+      (() => {
+        // Auto-advancing Hero Slider (every 4.5s)
+        const root = document.querySelector('[data-hero-slider]');
+        if (root) {
+          const slides = Array.from(root.querySelectorAll('[data-slide]'));
+          const prev = root.querySelector('[data-slide-prev]');
+          const next = root.querySelector('[data-slide-next]');
+          let idx = 0;
+          let timer;
+          const go = (n) => {
+            idx = (n + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          };
+          const start = () => {
+            clearInterval(timer);
+            timer = setInterval(() => go(idx + 1), 4500);
+          };
+          prev?.addEventListener('click', () => { go(idx - 1); start(); });
+          next?.addEventListener('click', () => { go(idx + 1); start(); });
+          start();
+        }
+
+        // Header category select + search go
+        const hdrSelect = document.querySelector('[data-header-cat]');
+        hdrSelect?.addEventListener('change', () => {
+          const val = hdrSelect.value;
+          document.querySelector(`[data-cat-filter="${val}"]`)?.click();
+          document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+        });
+        document.querySelector('[data-search-go]')?.addEventListener('click', () => {
+          document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Mega Menu
+        const megaRoot = document.querySelector('[data-mega-root]');
+        const megaToggle = document.querySelector('[data-mega-toggle]');
+        const megaPanel = document.querySelector('[data-mega-panel]');
+        const megaCatBtns = document.querySelectorAll('[data-mega-cat]');
+        const megaPanes = document.querySelectorAll('[data-mega-pane]');
+        const openMega = () => {
+          if (!megaPanel || !megaToggle) return;
+          megaPanel.hidden = false;
+          megaToggle.setAttribute('aria-expanded', 'true');
+        };
+        const closeMega = () => {
+          if (!megaPanel || !megaToggle) return;
+          megaPanel.hidden = true;
+          megaToggle.setAttribute('aria-expanded', 'false');
+        };
+        const megaCols = megaPanel?.querySelector('.dk-mega__cols');
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const megaMobile = window.matchMedia('(max-width: 860px)');
+        const showPane = (key) => {
+          megaCatBtns.forEach((b) => {
+            const on = b.getAttribute('data-mega-cat') === key;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-expanded', String(on));
+          });
+          megaPanes.forEach((p) => { p.hidden = p.getAttribute('data-mega-pane') !== key; });
+        };
+        const placePanes = () => {
+          megaPanes.forEach((p) => {
+            const key = p.getAttribute('data-mega-pane');
+            const li = megaPanel?.querySelector(`[data-mega-cat="${key}"]`)?.parentElement;
+            if (megaMobile.matches) li?.appendChild(p);
+            else megaCols?.appendChild(p);
+          });
+          showPane(megaMobile.matches ? null : megaCatBtns[0]?.getAttribute('data-mega-cat'));
+        };
+        placePanes();
+        megaMobile.addEventListener('change', placePanes);
+        megaToggle?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (megaPanel?.hidden) openMega();
+          else closeMega();
+        });
+        megaToggle?.addEventListener('mouseenter', () => { if (canHover.matches) openMega(); });
+        megaRoot?.addEventListener('mouseleave', () => { if (canHover.matches) closeMega(); });
+        document.addEventListener('click', (e) => {
+          if (megaRoot && !megaRoot.contains(e.target)) closeMega();
+        });
+        megaCatBtns.forEach((btn) => {
+          const key = btn.getAttribute('data-mega-cat');
+          btn.addEventListener('mouseenter', () => {
+            if (canHover.matches && !megaMobile.matches) showPane(key);
+          });
+          btn.addEventListener('click', () => {
+            if (megaMobile.matches && btn.classList.contains('is-active')) showPane(null);
+            else showPane(key);
+          });
+        });
+        megaPanel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMega));
+
+        // Category Slider
+        const catTrack = document.querySelector('[data-cat-slider]');
+        const catPrev = document.querySelector('[data-cat-prev]');
+        const catNext = document.querySelector('[data-cat-next]');
+        if (catTrack) {
+          let catTimer;
+          const step = () => Math.max(240, Math.round(catTrack.clientWidth * 0.45));
+          const slideNext = () => {
+            const atEnd = catTrack.scrollLeft + catTrack.clientWidth >= catTrack.scrollWidth - 8;
+            catTrack.scrollTo({ left: atEnd ? 0 : catTrack.scrollLeft + step(), behavior: 'smooth' });
+          };
+          const slidePrev = () => {
+            const atStart = catTrack.scrollLeft <= 8;
+            catTrack.scrollTo({ left: atStart ? catTrack.scrollWidth : catTrack.scrollLeft - step(), behavior: 'smooth' });
+          };
+          const startCat = () => {
+            clearInterval(catTimer);
+            catTimer = setInterval(slideNext, 4200);
+          };
+          catNext?.addEventListener('click', () => { slideNext(); startCat(); });
+          catPrev?.addEventListener('click', () => { slidePrev(); startCat(); });
+          catTrack.addEventListener('mouseenter', () => clearInterval(catTimer));
+          catTrack.addEventListener('mouseleave', startCat);
+          startCat();
+        }
+      })();
+    </script>
+
+    <style>
+      :root {
+        --black: #111315;
+        --black-deep: #0b0d0f;
+        --charcoal: #1d2126;
+        --yellow: #ffd000;
+        --yellow-hover: #ecc000;
+        --ink: #141618;
+        --muted: #5b636a;
+        --line: #e5e7eb;
+        --soft: #f5f6f7;
+        --est-submit-bg: #ffd000;
+        --est-submit-fg: #111315;
+      }
+      .dk-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: #fff;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .dk-wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* Sticky Black Primary + Yellow Secondary Header */
+      .dk-header {
+        position: sticky;
+        top: 0;
+        z-index: 800;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      }
+      .dk-header__main {
+        background: var(--black);
+        padding: 14px 0;
+      }
+      .dk-header__row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+      .dk-logo {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        justify-self: start;
+        padding: 4px 2px;
+      }
+      .dk-logo img {
+        height: 32px;
+        width: auto;
+        object-fit: contain;
+      }
+      .dk-search {
+        display: grid;
+        grid-template-columns: 165px 1fr 50px;
+        height: 44px;
+        background: #fff;
+        border-radius: 999px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      }
+      .dk-search select {
+        border: 0;
+        border-right: 1px solid #e5e7eb;
+        padding: 0 14px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        background: #fff;
+        outline: none;
+      }
+      .dk-search input {
+        border: 0;
+        padding: 0 16px;
+        font-family: inherit;
+        font-size: 13.5px;
+        outline: none;
+        color: var(--ink);
+      }
+      .dk-search__btn {
+        border: 0;
+        background: var(--yellow);
+        color: var(--black);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s;
+      }
+      .dk-search__btn:hover {
+        background: var(--yellow-hover);
+      }
+      .dk-header__actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .dk-action-link {
+        text-decoration: none;
+        color: #fff;
+        line-height: 1.2;
+      }
+      .dk-action-link span {
+        display: block;
+        font-size: 11px;
+        font-weight: 500;
+        color: #b8bec6;
+      }
+      .dk-action-link strong {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .dk-action-link:hover strong {
+        color: var(--yellow);
+      }
+      .dk-cart-btn {
+        position: relative;
+        height: 44px;
+        padding: 0 16px;
+        gap: 8px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        border-radius: 12px;
+        background: var(--yellow);
+        color: var(--black);
+        border: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .dk-cart-btn:hover {
+        background: var(--yellow-hover);
+      }
+      .dk-cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: var(--black);
+        color: var(--yellow);
+        border: 2px solid var(--yellow);
+        font-size: 11px;
+        font-weight: 800;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Charcoal Subnav */
+      .dk-subnav {
+        position: relative;
+        background: var(--charcoal);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 2px solid var(--yellow);
+      }
+      .dk-subnav__row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        height: 42px;
+      }
+      .dk-subnav a,
+      .dk-mega-btn {
+        color: #f3f4f6;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 0;
+        transition: color 0.15s;
+      }
+      .dk-subnav a:hover,
+      .dk-mega-btn:hover {
+        color: var(--yellow);
+      }
+
+      /* Mega menu */
+      .dk-mega {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: #fff;
+        border-bottom: 2px solid var(--yellow);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      }
+      .dk-mega__grid {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        min-height: 250px;
+      }
+      .dk-mega__cats {
+        list-style: none;
+        margin: 0;
+        padding: 14px 0;
+        border-right: 1px solid var(--line);
+      }
+      .dk-mega__cats button {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 11px 18px;
+        background: transparent;
+        border: 0;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .dk-mega__cats button.is-active,
+      .dk-mega__cats button:hover {
+        background: var(--black);
+        color: var(--yellow);
+      }
+      .dk-mega__cols {
+        padding: 22px 34px;
+      }
+      .dk-mega__pane {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(220px, 320px));
+        gap: 32px;
+      }
+      .dk-mega__pane[hidden] {
+        display: none;
+      }
+      .dk-mega__col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .dk-mega__col a {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #374151;
+      }
+      .dk-mega__col a:hover {
+        color: var(--black);
+        text-decoration: underline;
+      }
+      @media (max-width: 860px) {
+        .dk-mega {
+          max-height: calc(100vh - 190px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+        .dk-mega__grid {
+          display: block;
+          min-height: 0;
+          padding: 0;
+        }
+        .dk-mega__cols {
+          display: none;
+        }
+        .dk-mega__cats {
+          border-right: 0;
+          padding: 0;
+        }
+        .dk-mega__cats > li {
+          border-bottom: 1px solid var(--line);
+        }
+        .dk-mega__cats > li:last-child {
+          border-bottom: 0;
+        }
+        .dk-mega__cats button {
+          padding: 15px 16px;
+          font-size: 15px;
+        }
+        .dk-mega__cats button span {
+          font-size: 18px;
+          transition: transform 0.2s ease;
+        }
+        .dk-mega__cats button.is-active span {
+          transform: rotate(90deg);
+        }
+        .dk-mega__cats .dk-mega__pane {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          padding: 2px 16px 10px 28px;
+          background: #f5f6f7;
+        }
+        .dk-mega__cats .dk-mega__pane[hidden] {
+          display: none;
+        }
+        .dk-mega__col {
+          gap: 0;
+        }
+        .dk-subnav .dk-mega__col a {
+          display: block;
+          white-space: normal;
+          padding: 12px 0;
+          font-size: 14.5px;
+          color: #1f2937;
+          border-bottom: 1px solid #e5e7eb;
+        }
+        .dk-subnav .dk-mega__col:last-child a:last-child {
+          border-bottom: 0;
+        }
+      }
+
+      /* Inverted Yellow Secondary Promo Strip */
+      .dk-promo-strip {
+        background: var(--yellow);
+        color: var(--black);
+        padding: 10px 0;
+      }
+      .dk-promo-strip__row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+      .dk-promo-strip p {
+        margin: 0;
+      }
+      .dk-promo-tag {
+        background: var(--black);
+        color: var(--yellow);
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 6px;
+        letter-spacing: 0.05em;
+      }
+      .dk-promo-pill {
+        background: var(--black);
+        color: var(--yellow);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      /* Contained Black-Dominant Hero + 4 Overlapping Cards */
+      .dk-stage {
+        padding: 18px 0 42px;
+        background: linear-gradient(180deg, #f3f4f6 0%, #ffffff 100%);
+      }
+      .dk-hero {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--black);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      }
+      .dk-hero__track {
+        position: relative;
+        height: 410px;
+      }
+      .dk-slide {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+        padding: 0 84px 76px;
+        color: #fff;
+        background:
+          linear-gradient(115deg, transparent 0 55.2%, var(--yellow) 55.2% 56.3%, #1e2329 56.3% 100%),
+          radial-gradient(circle at 78% 45%, rgba(255, 208, 0, 0.14) 0%, transparent 52%),
+          radial-gradient(circle at 18% 20%, #242930 0%, var(--black) 62%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+      }
+      .dk-slide.is-active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .dk-slide__copy {
+        max-width: 560px;
+      }
+      .dk-slide__kicker {
+        display: inline-block;
+        background: rgba(255, 208, 0, 0.14);
+        color: var(--yellow);
+        border: 1px solid rgba(255, 208, 0, 0.45);
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        padding: 5px 11px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+      }
+      .dk-slide h2 {
+        font-size: clamp(28px, 3.4vw, 46px);
+        font-weight: 900;
+        line-height: 1.04;
+        margin: 0 0 12px;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+      }
+      .dk-slide h2 span {
+        color: var(--yellow);
+      }
+      .dk-slide p {
+        font-size: 15px;
+        color: #d1d5db;
+        margin: 0 0 22px;
+        max-width: 460px;
+      }
+      .dk-slide__art {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4%;
+      }
+      .dk-slide__art img {
+        max-height: 250px;
+        max-width: 46%;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+      }
+      .dk-slide__art img:nth-child(2) {
+        max-height: 165px;
+        max-width: 34%;
+        margin-top: 80px;
+      }
+      .dk-slide__price {
+        position: absolute;
+        top: 34px;
+        right: 4px;
+        background: var(--yellow);
+        color: var(--black);
+        font-size: 30px;
+        font-weight: 900;
+        line-height: 1;
+        padding: 12px 16px 10px;
+        border-radius: 12px;
+        transform: rotate(-4deg);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+      .dk-slide__price small {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--black);
+        opacity: 0.78;
+        margin-top: 4px;
+      }
+      .dk-hero__arrow {
+        position: absolute;
+        top: 42%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(17, 19, 21, 0.82);
+        color: var(--yellow);
+        font-size: 15px;
+        cursor: pointer;
+        z-index: 4;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+      .dk-hero__arrow:hover {
+        background: var(--yellow);
+        color: var(--black);
+      }
+      .dk-hero__arrow--prev {
+        left: 16px;
+      }
+      .dk-hero__arrow--next {
+        right: 16px;
+      }
+
+      /* Overlapping 4 Product Cards with Dark Graphite Showcase Boxes */
+      .dk-overlap-grid {
+        position: relative;
+        z-index: 5;
+        margin: -88px 44px 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .dk-overlap-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 16px;
+        text-decoration: none;
+        color: var(--black);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        border: 1px solid #e5e7eb;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .dk-overlap-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--black);
+      }
+      .dk-overlap-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 12px;
+      }
+      .dk-overlap-card__box {
+        background: linear-gradient(180deg, #2b313a 0%, #111315 100%);
+        border-bottom: 3px solid var(--yellow);
+        border-radius: 10px;
+        height: 168px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dk-overlap-card__box img {
+        max-height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+      }
+      .dk-overlap-card__price {
+        display: block;
+        margin-top: 10px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .dk-overlap-card__price strong {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--black);
+      }
+
+      /* Service strip (Crisp Light Contrast with Black Primary Icons + Yellow Check) */
+      .dk-assist {
+        background: var(--soft);
+        color: var(--black);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .dk-assist__row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .dk-assist a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px;
+        color: inherit;
+        text-decoration: none;
+        border-right: 1px solid var(--line);
+      }
+      .dk-assist a:last-child {
+        border-right: 0;
+      }
+      .dk-assist a:hover .dk-assist__icon {
+        background: var(--yellow);
+        color: var(--black);
+      }
+      .dk-assist__icon {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--black);
+        color: var(--yellow);
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s, color 0.15s;
+      }
+      .dk-assist strong {
+        display: block;
+        font-size: 14px;
+      }
+      .dk-assist span:not(.dk-assist__icon) {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* Buttons */
+      .dk-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.15s, color 0.15s;
+      }
+      .dk-btn--yellow {
+        background: var(--yellow);
+        color: var(--black);
+      }
+      .dk-btn--yellow:hover {
+        background: var(--yellow-hover);
+      }
+      .dk-btn--black {
+        background: var(--black);
+        color: #fff;
+      }
+      .dk-btn--black:hover {
+        background: var(--yellow);
+        color: var(--black);
+      }
+
+      /* Sections */
+      .dk-sec {
+        padding: 54px 0;
+      }
+      .dk-sec--gray {
+        background: var(--soft);
+      }
+      .dk-sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+      .dk-sec-head h2 {
+        font-size: 24px;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: 0.02em;
+        position: relative;
+        padding-left: 14px;
+      }
+      .dk-sec-head h2::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 4px;
+        width: 4px;
+        border-radius: 2px;
+        background: var(--yellow);
+      }
+      .dk-link {
+        color: var(--black);
+        font-weight: 700;
+        font-size: 13.5px;
+        text-decoration: none;
+      }
+      .dk-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Tabs & Product Cards */
+      .dk-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .dk-tab {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 15px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s;
+      }
+      .dk-tab.is-active,
+      .dk-tab:hover {
+        background: var(--black);
+        border-color: var(--black);
+        color: var(--yellow);
+      }
+      .dk-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .dk-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      }
+      .dk-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--black);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.09);
+      }
+      .dk-card__media {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fafafa;
+      }
+      .dk-card__media img {
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform 0.25s;
+      }
+      .dk-card:hover .dk-card__media img {
+        transform: scale(1.04);
+      }
+      .dk-card__badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: var(--black);
+        color: var(--yellow);
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 6px;
+      }
+      .dk-card__body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .dk-card__meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        margin-bottom: 6px;
+      }
+      .dk-card__meta span {
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--black);
+      }
+      .dk-card__meta small {
+        color: #848d95;
+      }
+      .dk-card h3 {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0 0 10px;
+        flex: 1;
+      }
+      .dk-card h3 a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .dk-card h3 a:hover {
+        text-decoration: underline;
+      }
+      .dk-card__vars {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .dk-var {
+        border: 1px solid #d1d5db;
+        background: #fff;
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .dk-var.is-selected {
+        background: var(--black);
+        border-color: var(--black);
+        color: var(--yellow);
+      }
+      .dk-card__price {
+        margin-bottom: 12px;
+      }
+      .dk-card__price strong {
+        font-size: 19px;
+        font-weight: 800;
+      }
+      .dk-card__price span {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-left: 3px;
+      }
+      .dk-card__price small {
+        display: block;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .dk-card__add {
+        width: 100%;
+        background: var(--black);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.15s, color 0.15s;
+      }
+      .dk-card__add:hover {
+        background: var(--yellow);
+        color: var(--black);
+      }
+
+      /* Category Slider */
+      .dk-slider-arrows {
+        display: flex;
+        gap: 8px;
+      }
+      .dk-slider-arrows button {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1.5px solid var(--black);
+        background: var(--black);
+        color: var(--yellow);
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+      .dk-slider-arrows button:hover {
+        background: var(--yellow);
+        color: var(--black);
+      }
+      .dk-cat-slider {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-bottom: 8px;
+      }
+      .dk-cat-slider::-webkit-scrollbar {
+        display: none;
+      }
+      .dk-cat {
+        flex: 0 0 185px;
+        scroll-snap-align: start;
+        text-decoration: none;
+        color: inherit;
+        text-align: center;
+      }
+      .dk-cat__img {
+        height: 155px;
+        border-radius: 14px;
+        background: #f1f3f5;
+        border: 1px solid #e2e6ea;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      }
+      .dk-cat:hover .dk-cat__img {
+        transform: translateY(-3px);
+        background: var(--black);
+        border-color: var(--yellow);
+      }
+      .dk-cat__img img {
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .dk-cat strong {
+        display: block;
+        font-size: 13.5px;
+      }
+      .dk-cat span {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      /* Calculator (Dark Primary Result Box + Yellow Secondary CTA) */
+      .dk-calc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        border: 2px solid var(--black);
+        border-radius: 16px;
+        padding: 28px;
+        align-items: center;
+      }
+      .dk-calc__form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .dk-calc__form label span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .dk-calc__form select,
+      .dk-calc__form input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .dk-calc__dims > span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .dk-calc__dims > div {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px;
+        align-items: center;
+      }
+      .dk-calc__dims input {
+        width: 100%;
+      }
+      .dk-calc__check {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .dk-calc__check input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--black);
+      }
+      .dk-calc__check span {
+        margin: 0 !important;
+      }
+      .dk-calc__result {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        background: var(--black);
+        color: #fff;
+        padding: 22px;
+        border-radius: 12px;
+        border-top: 3px solid var(--yellow);
+      }
+      .dk-calc__result img {
+        width: 104px;
+        height: 104px;
+        object-fit: contain;
+        background: #1d2126;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        padding: 8px;
+        flex-shrink: 0;
+      }
+      .dk-calc__result span {
+        display: block;
+        font-size: 11.5px;
+        color: #b8bec6;
+      }
+      .dk-calc__val {
+        display: block;
+        font-size: 20px;
+        color: var(--yellow);
+      }
+      .dk-calc__cost {
+        display: block;
+        font-size: 15px;
+        color: #fff;
+      }
+      .dk-calc__result p {
+        font-size: 12px;
+        color: #cbd5e1;
+        margin: 8px 0 14px;
+      }
+
+      /* Reels */
+      .dk-reels {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .dk-reel {
+        position: relative;
+        aspect-ratio: 9 / 15;
+        border-radius: 14px;
+        overflow: hidden;
+        color: #fff;
+        text-decoration: none;
+        background: #111;
+      }
+      .dk-reel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+      }
+      .dk-reel:hover img {
+        transform: scale(1.03);
+      }
+      .dk-reel__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.78) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 14px;
+      }
+      .dk-reel__play {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(17, 19, 21, 0.88);
+        border: 2px solid var(--yellow);
+        color: var(--yellow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+      }
+      .dk-reel small {
+        display: block;
+        color: var(--yellow);
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .dk-reel strong {
+        font-size: 13.5px;
+        line-height: 1.35;
+      }
+
+      /* Brands */
+      .dk-brands {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      .dk-brand {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        height: 68px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dk-brand img {
+        max-height: 42px;
+        object-fit: contain;
+        filter: grayscale(100%);
+        opacity: 0.78;
+        transition: all 0.2s;
+      }
+      .dk-brand:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+      .dk-brand__word {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: #4b5563;
+      }
+      .dk-brand:hover .dk-brand__word {
+        color: var(--black);
+      }
+
+      /* Footer */
+      .dk-footer {
+        background: var(--black-deep);
+        border-top: 3px solid var(--yellow);
+        color: #d1d5db;
+        padding: 50px 0 26px;
+        font-size: 13.5px;
+      }
+      .dk-footer__grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1.1fr 1fr;
+        gap: 36px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .dk-footer__logo {
+        height: 30px;
+        width: auto;
+        margin-bottom: 12px;
+      }
+      .dk-footer h4 {
+        color: var(--yellow);
+        margin: 0 0 10px;
+        font-size: 15px;
+      }
+      .dk-footer p {
+        margin: 0 0 8px;
+        line-height: 1.55;
+      }
+      .dk-footer__muted {
+        color: #9ca3af;
+        font-size: 12.5px;
+      }
+      .dk-footer__cta {
+        display: inline-block;
+        margin-top: 6px;
+        color: var(--yellow);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .dk-footer__legal {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .dk-footer__legal a,
+      .dk-footer__link {
+        color: inherit;
+        text-decoration: none;
+      }
+      .dk-footer__legal a:hover,
+      .dk-footer__link:hover {
+        color: var(--yellow);
+      }
+      .dk-footer__bot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      @media (max-width: 1080px) {
+        .dk-wrap {
+          padding: 0 16px;
+        }
+        .dk-header__row {
+          grid-template-columns: 1fr auto;
+          gap: 10px;
+        }
+        .dk-search {
+          grid-column: 1 / -1;
+          order: 3;
+          height: 40px;
+        }
+        .dk-action-link {
+          display: none;
+        }
+        .dk-subnav__row {
+          justify-content: flex-start;
+          overflow-x: auto;
+          gap: 20px;
+          scrollbar-width: none;
+        }
+        .dk-subnav__row::-webkit-scrollbar {
+          display: none;
+        }
+        .dk-subnav a,
+        .dk-mega-btn {
+          white-space: nowrap;
+          font-size: 12.5px;
+        }
+        .dk-overlap-grid {
+          margin: -48px 12px 0;
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .dk-grid,
+        .dk-reels {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .dk-slide {
+          padding: 0 56px 64px;
+          grid-template-columns: 1.2fr 1fr;
+        }
+        .dk-slide__art img {
+          max-height: 190px;
+        }
+        .dk-slide__art img:nth-child(2) {
+          max-height: 150px;
+        }
+        .dk-assist__row {
+          grid-template-columns: 1fr;
+        }
+        .dk-assist a {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 12px 4px;
+        }
+        .dk-calc,
+        .dk-footer__grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 580px) {
+        .dk-logo img {
+          height: 24px;
+        }
+        .dk-cart-btn {
+          padding: 0 12px;
+        }
+        .dk-cart-btn__label {
+          display: none;
+        }
+        .dk-promo-strip__row {
+          font-size: 12px;
+          gap: 8px;
+          text-align: center;
+        }
+        .dk-hero__track {
+          height: 380px;
+        }
+        .dk-slide {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 1fr;
+          align-content: start;
+          gap: 0;
+          padding: 22px 20px 52px;
+          background:
+            linear-gradient(170deg, transparent 0 56.5%, var(--yellow) 56.5% 57.5%, #1e2329 57.5% 100%),
+            radial-gradient(circle at 18% 20%, #242930 0%, var(--black) 62%);
+        }
+        .dk-slide h2 {
+          font-size: 24px;
+        }
+        .dk-slide p {
+          display: none;
+        }
+        .dk-slide__kicker {
+          margin-bottom: 8px;
+        }
+        .dk-slide__copy .dk-btn {
+          padding: 9px 16px;
+          font-size: 13px;
+        }
+        .dk-slide__art {
+          justify-content: flex-start;
+          padding-top: 8px;
+        }
+        .dk-slide__art img {
+          max-height: 118px;
+        }
+        .dk-slide__art img:nth-child(2) {
+          max-height: 92px;
+          margin-top: 30px;
+        }
+        .dk-slide__price {
+          top: auto;
+          bottom: 4px;
+          right: 0;
+          font-size: 22px;
+          padding: 9px 12px 7px;
+        }
+        .dk-hero__arrow {
+          display: none;
+        }
+        .dk-overlap-grid {
+          margin: -34px 0 0;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .dk-overlap-card {
+          padding: 10px;
+          border-radius: 10px;
+        }
+        .dk-overlap-card h3 {
+          font-size: 13px;
+          margin-bottom: 8px;
+        }
+        .dk-overlap-card__box {
+          height: 110px;
+          padding: 10px;
+        }
+        .dk-sec {
+          padding: 36px 0;
+        }
+        .dk-sec-head h2 {
+          font-size: 20px;
+        }
+        .dk-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .dk-card__body {
+          padding: 10px;
+        }
+        .dk-card h3 {
+          font-size: 12.5px;
+        }
+        .dk-card__price strong {
+          font-size: 16px;
+        }
+        .dk-card__add {
+          padding: 8px;
+          font-size: 12px;
+        }
+        .dk-reels {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .dk-brands {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .dk-search {
+          grid-template-columns: 1fr 44px;
+        }
+        .dk-search select {
+          display: none;
+        }
+        .dk-calc {
+          padding: 18px;
+        }
+        .dk-calc__result {
+          flex-direction: column;
+          text-align: center;
+        }
+        .dk-promo-tag,
+        .dk-promo-pill {
+          display: none;
+        }
+        .dk-overlap-card__price strong {
+          font-size: 14px;
+        }
+        .dk-footer {
+          padding-bottom: 84px;
+        }
+      }
+    </style>
+  </body>
+</html>
